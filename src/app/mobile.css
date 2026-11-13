@@ -257,7 +257,7 @@
   .right-rail,
   .home-insights {
     content-visibility: auto;
-    contain-intrinsic-size: auto 520px;
+    contain-intrinsic-size: auto none auto 520px;
   }
 
   .source-banner a,
