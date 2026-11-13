@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
+import { isProductionAnalyticsHost } from '@/lib/analytics';
 
 const analyticsId = 'G-B3WSHE5NLH';
 
@@ -9,6 +10,7 @@ export function DeferredAnalytics() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    if (!isProductionAnalyticsHost(window.location.hostname)) return;
     const enable = () => setEnabled(true);
     const timer = window.setTimeout(enable, 60_000);
     const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'scroll'];

@@ -7,6 +7,12 @@ export type AnalyticsEvent =
   | 'search'
   | 'favorite_added'
   | 'shared';
+
+/** The production property must never receive local or preview test traffic. */
+export function isProductionAnalyticsHost(hostname: string) {
+  return hostname === 'proba-match.com';
+}
+
 /** Local integration boundary: no network, identifier, query text or storage. */
 export function emitAnalytics(name: AnalyticsEvent) {
   if (typeof window !== 'undefined')
