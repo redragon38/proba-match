@@ -34,9 +34,20 @@ describe('SEO contract', () => {
     expect(() => siteOrigin('http://localhost:3000')).toThrow();
     expect(() => siteOrigin('https://preview.vercel.app')).toThrow();
     expect(siteOrigin('https://proba-match.vercel.app')).toBe('https://proba-match.vercel.app');
-    expect(siteOrigin('https://probamatch.com')).toBe('https://proba-match.vercel.app');
+    expect(siteOrigin('https://probamatch.com')).toBe('https://proba-match.com');
     vi.stubEnv('APP_ENV', 'staging');
     expect(isPreviewDeployment()).toBe(true);
+  });
+  it('uses the current public origin when production configuration is missing or legacy', () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
+    vi.stubEnv('APP_ENV', 'production');
+    expect(siteOrigin()).toBe('https://proba-match.com');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    expect(siteOrigin()).toBe('https://proba-match.com');
+    expect(siteOrigin('https://www.probamatch.com/')).toBe('https://proba-match.com');
+    expect(() => siteOrigin('http://localhost:3000')).toThrow();
+    vi.stubEnv('VERCEL_ENV', '');
+    expect(() => siteOrigin('http://localhost:3000')).toThrow();
   });
   it('normalizes one HTTPS origin and rejects credentials, paths and insecure public hosts', () => {
     expect(siteOrigin('https://football.example/')).toBe('https://football.example');
