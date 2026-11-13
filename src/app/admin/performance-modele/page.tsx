@@ -11,6 +11,7 @@ import { walkForwardBacktest } from '@/prediction-engine/backtest';
 import { Performance } from '@/features/performance/performance';
 import { cache } from '@/services/cache';
 import { MODEL_VERSION } from '@/prediction-engine';
+import { performanceData } from '@/lib/performance-payload';
 export default async function Page() {
   if (!verifyAdminSession((await cookies()).get('ms-admin')?.value)) redirect('/admin');
   const data = await getDataset();
@@ -25,13 +26,10 @@ export default async function Page() {
   const evaluated = new Set(rows.map((row) => row.prediction.matchId));
   return (
     <Performance
-      data={{
-        ...data,
-        players: [],
-        injuries: [],
-        standings: {},
-        matches: data.matches.filter((m) => evaluated.has(m.id)),
-      }}
+      data={performanceData(
+        { ...data, matches: data.matches.filter((m) => evaluated.has(m.id)) },
+        evaluated,
+      )}
       rows={rows}
       demo={demo}
     />
