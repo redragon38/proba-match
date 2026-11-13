@@ -148,6 +148,24 @@ export function Catalog({
         </>
       )}
       {count > 24 && (
+        <details className="card padded space-top">
+          <summary>Accéder à une page du catalogue</summary>
+          <nav className="filter-panel" aria-label="Pages du catalogue">
+            {Array.from({ length: Math.ceil(count / 24) }, (_, index) => index + 1).map((n) => (
+              <Link
+                key={n}
+                className="button secondary"
+                href={pageHref(n)}
+                prefetch={false}
+                aria-current={n === page ? 'page' : undefined}
+              >
+                {n}
+              </Link>
+            ))}
+          </nav>
+        </details>
+      )}
+      {count > 24 && (
         <div className="pagination">
           {(total !== undefined || !search) && page > 1 ? (
             <Link className="button secondary" href={pageHref(page - 1)}>
