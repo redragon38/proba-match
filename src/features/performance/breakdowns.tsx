@@ -1,8 +1,9 @@
-import type { Dataset, EvaluatedPrediction } from '@/types/football';
+import type { EvaluatedPrediction } from '@/types/football';
+import type { PerformanceData } from '@/lib/performance-payload';
 import { metrics } from '@/prediction-engine/evaluation';
 import { TrendChart } from '@/components/charts';
 import { number, percent } from '@/lib/format';
-export function Breakdowns({ rows, data }: { rows: EvaluatedPrediction[]; data: Dataset }) {
+export function Breakdowns({ rows, data }: { rows: EvaluatedPrediction[]; data: PerformanceData }) {
   const groups = [
     {
       title: 'Par compétition',

@@ -5,6 +5,7 @@ import { walkForwardBacktest } from '@/prediction-engine/backtest';
 import { MODEL_VERSION } from '@/prediction-engine';
 import { Performance } from '@/features/performance/performance';
 import { publicMetadata } from '@/lib/seo';
+import { performanceData } from '@/lib/performance-payload';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,15 +30,7 @@ export default async function PredictionReportPage() {
   const evaluated = new Set(rows.map((row) => row.prediction.matchId));
   return (
     <Performance
-      data={{
-        ...data,
-        players: [],
-        injuries: [],
-        standings: {},
-        matches: data.matches.filter(
-          (match) => match.status === 'finished' || evaluated.has(match.id),
-        ),
-      }}
+      data={performanceData(data, evaluated)}
       rows={rows}
       demo={demo}
       publicReport

@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import type { Dataset, EvaluatedPrediction } from '@/types/football';
+import type { EvaluatedPrediction } from '@/types/football';
+import type { PerformanceData } from '@/lib/performance-payload';
 import { metrics } from '@/prediction-engine/evaluation';
 import { Metric, Empty, SectionTitle } from '@/components/ui';
 import { SourceBanner } from '@/components/source-banner';
@@ -14,7 +15,7 @@ export function Performance({
   demo,
   publicReport = false,
 }: {
-  data: Dataset;
+  data: PerformanceData;
   rows: EvaluatedPrediction[];
   demo: boolean;
   publicReport?: boolean;
