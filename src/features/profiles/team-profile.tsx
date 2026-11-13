@@ -13,6 +13,7 @@ import { countryLabel, number } from '@/lib/format';
 import { MatchCard } from '@/features/matches/match-card';
 import { upcomingTeamMatches } from '@/services/football/match-selection';
 import { competitionSeason } from '@/lib/competition-season';
+import { matchDateLabel } from '@/lib/match-facts';
 const documentedMatches = (sample: number) =>
   sample === 0
     ? 'Aucun match documenté'
@@ -40,6 +41,9 @@ export function TeamProfile({
   const upcoming = upcomingTeamMatches(data, team.id);
   const nextMatch = upcoming[0];
   const lastMatch = teamSummary(data, team.id).matches[0];
+  const archive = data.matches
+    .filter((match) => match.homeId === team.id || match.awayId === team.id)
+    .sort((a, b) => b.kickoff.localeCompare(a.kickoff));
   return (
     <div className="page">
       <SourceBanner data={data} />
@@ -218,6 +222,24 @@ export function TeamProfile({
             competitions={data.competitions}
             predictions={predictions}
           />
+          {archive.length > 0 && (
+            <details className="card padded space-top">
+              <summary>Parcourir tous les matchs de {team.name}</summary>
+              <nav aria-label="Archives et calendrier de l’équipe">
+                <ul>
+                  {archive.map((match) => (
+                    <li key={match.id}>
+                      <Link href={`/match/${match.slug}`} prefetch={false}>
+                        {matchDateLabel(match, false) ?? 'Date à confirmer'} :{' '}
+                        {data.teams.find((t) => t.id === match.homeId)?.name ?? 'Domicile'} –{' '}
+                        {data.teams.find((t) => t.id === match.awayId)?.name ?? 'Extérieur'}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
+          )}
         </div>
         <aside>
           <div id="effectif">
