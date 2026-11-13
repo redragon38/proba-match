@@ -171,6 +171,24 @@ export function teamDataset(data: Dataset, ids: string[]): Dataset {
     injuries: data.injuries.filter((i) => ids.includes(i.teamId)),
   };
 }
+/** Match tabs use historical results and red cards, not other fixtures' rosters.
+ * The current fixture remains complete in MatchDetail's separate match prop. */
+export function matchDetailDataset(data: Dataset, match: Match): Dataset {
+  const scoped = teamDataset(data, [match.homeId, match.awayId]);
+  return {
+    ...scoped,
+    standings: {},
+    matches: scoped.matches
+      .filter((row) => row.id !== match.id)
+      .map((row) => ({
+        ...row,
+        events: row.events.filter((event) => event.type === 'red'),
+        lineups: [],
+        statistics: [],
+        performances: undefined,
+      })),
+  };
+}
 export function competitionDataset(data: Dataset, id: string): Dataset {
   const matches = data.matches.filter((m) => m.competitionId === id);
   const teams = new Set(matches.flatMap((m) => [m.homeId, m.awayId]));
