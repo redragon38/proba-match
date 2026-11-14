@@ -13,6 +13,11 @@ export function isProductionAnalyticsHost(hostname: string) {
   return hostname === 'proba-match.com';
 }
 
+/** Measurement only: do not activate advertising join beacons. */
+export function analyticsPrivacyConfig() {
+  return { allow_google_signals: false, allow_ad_personalization_signals: false };
+}
+
 /** Local integration boundary: no network, identifier, query text or storage. */
 export function emitAnalytics(name: AnalyticsEvent) {
   if (typeof window !== 'undefined')

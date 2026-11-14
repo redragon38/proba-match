@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
-import { isProductionAnalyticsHost } from '@/lib/analytics';
+import { analyticsPrivacyConfig, isProductionAnalyticsHost } from '@/lib/analytics';
 
 const analyticsId = 'G-B3WSHE5NLH';
 
@@ -32,7 +32,7 @@ export function DeferredAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${analyticsId}');
+          gtag('config', '${analyticsId}', ${JSON.stringify(analyticsPrivacyConfig())});
         `}
       </Script>
     </>
