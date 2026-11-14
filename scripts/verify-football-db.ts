@@ -329,11 +329,11 @@ try {
     assert.equal((await originalFetch('http://localhost:3001/api/cron/live')).status, 401);
     assert.equal(
       (
-        await originalFetch('http://localhost:3001/api/cron/live', {
+        await originalFetch('http://localhost:3001/api/cron/sync?date=invalid', {
           headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
         })
       ).status,
-      200,
+      400, // A valid credential reaches validation without starting an uncontrolled provider import.
     );
   }
   process.env.FOOTBALL_API_KEY = 'controlled-test-key';
@@ -426,12 +426,14 @@ try {
   assert.equal(data.matches[0].statistics.find((s) => s.label === 'Possession')?.home, 60);
   assert.equal(data.matches[0].lineups.length, 2);
   if (page) {
-    const live = await (await originalFetch('http://localhost:3001/api/live')).json();
-    assert.equal(
-      live.matches.find((m: { id: string }) => m.id === id)?.homeScore,
-      1,
-      'Internal live API receives updated score',
-    );
+    await expect(async () => {
+      const live = await (await originalFetch('http://localhost:3001/api/live')).json();
+      assert.equal(
+        live.matches.find((m: { id: string }) => m.id === id)?.homeScore,
+        1,
+        'Internal live API receives updated score after the server revision cache expires',
+      );
+    }).toPass({ timeout: 45000, intervals: [1000, 3000] });
     await expectPublished(() => expect(page!.locator('.score-block > strong')).toHaveText('1 : 0'));
     await expect(page.getByText('Integration Scorer', { exact: true })).toBeVisible();
     assert.equal(
@@ -625,6 +627,85 @@ try {
     });
     await expectPublished(() => expect(status).toContainText('Actif'));
     await page.screenshot({ path: 'artifacts/worker-health.png', fullPage: true });
+  }
+  if (page && server && process.env.ADMIN_SECRET) {
+    // Close only the synthetic fixtures so the real realtime endpoint performs a no-op.
+    // This exercises its actual SyncRun publication without contacting a provider.
+    const closed = await readLocalDataset();
+    closed.matches = closed.matches.map((match) => ({
+      ...match,
+      status: 'finished',
+      homeScore: match.homeScore ?? 0,
+      awayScore: match.awayScore ?? 0,
+    }));
+    await persistDataset(closed, new Set(closed.matches.map((match) => match.id)));
+    assert.ok((await readLocalDataset()).matches.every((match) => match.status === 'finished'));
+    server.kill();
+    await new Promise((resolve) => server!.once('exit', resolve));
+    server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', '3001'], {
+      env: { ...process.env, FOOTBALL_API_KEY: '', FOOTBALL_SCHEDULER_MODE: 'http-cron' },
+      stdio: 'ignore',
+    });
+    await expect(async () => {
+      assert.ok((await originalFetch('http://localhost:3001/api/updates')).ok);
+    }).toPass({ timeout: 30000 });
+    const cron = await originalFetch('http://localhost:3001/api/cron/realtime', {
+      headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
+    });
+    assert.equal(cron.status, 200);
+    assert.equal((await cron.json()).selected, 0);
+    const observed = await db.syncRun.findFirstOrThrow({
+      where: { provider: 'fotmob-live' },
+      orderBy: { startedAt: 'desc' },
+    });
+    assert.equal(observed.status, 'success');
+    assert.equal(observed.requests, 0);
+    await page.goto('http://localhost:3001/admin');
+    const scheduler = page
+      .locator('.metric')
+      .filter({ has: page.getByText('Planificateur', { exact: true }) });
+    await expect(scheduler).toContainText('Actif');
+    await expect(scheduler).toContainText('Exécution du cron temps réel observée');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(
+        await page.evaluate(() => window.document.documentElement.scrollWidth > innerWidth),
+        false,
+        'Cron administration fits the viewport',
+      );
+    }
+    const auth = { headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` } };
+    assert.equal((await originalFetch('http://localhost:3001/api/health')).status, 401);
+    const active = await (await originalFetch('http://localhost:3001/api/health', auth)).json();
+    assert.equal(active.worker.mode, 'http-cron');
+    assert.equal(active.worker.state, 'active');
+    // No recent execution may remain when simulating an inactive scheduler.
+    await db.syncRun.updateMany({
+      where: { provider: 'fotmob-live' },
+      data: {
+        startedAt: new Date(Date.now() - 16 * 60000),
+        finishedAt: new Date(Date.now() - 16 * 60000),
+      },
+    });
+    const late = await originalFetch('http://localhost:3001/api/health', auth);
+    assert.equal(late.status, 503);
+    const lateBody = await late.json();
+    assert.ok(
+      lateBody.issues.includes('WORKER_INACTIVE'),
+      JSON.stringify({
+        issues: lateBody.issues,
+        worker: lateBody.worker,
+        observed: await db.syncRun.findUnique({
+          where: { id: observed.id },
+          select: { startedAt: true, finishedAt: true, status: true },
+        }),
+      }),
+    );
+    await expectPublished(() => expect(scheduler).toContainText('En retard'));
+    console.log(
+      'HTTP cron integration PASS: actual authenticated no-op job, persisted execution, admin at three widths, noindex, protected health and stale execution rejection.',
+    );
   }
   console.log(
     'PostgreSQL integration PASS: failed lease recovery, two automatic scheduler imports (accelerated clock), imports, idempotence, reschedule, new fixtures, no key, live score/minute/events/statistics/lineups, injuries/recovery, final score/standings, quota fallback, source outage' +
