@@ -9,7 +9,11 @@ import { DataControls } from '@/features/admin/data-controls';
 import { secondaryBudget } from '@/services/football/quota';
 import { workerHealth } from '@/services/football/worker-health';
 import { openScopes } from '@/services/football/openfootball-sync';
-import { footballSchedulerPolicy, readSchedulerHealth } from '@/services/football/scheduler-health';
+import {
+  footballSchedulerPolicy,
+  readSchedulerHealth,
+  schedulerSourcesLate,
+} from '@/services/football/scheduler-health';
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } };
 export default async function Page() {
   const allowed = verifyAdminSession((await cookies()).get('ms-admin')?.value);
@@ -86,15 +90,7 @@ export default async function Page() {
     openScopes().map((scope) => `openfootball:${scope.league}:${scope.season}`),
   );
   const sources = extra?.[0].filter((source) => scopeIds.has(source.id)) ?? [];
-  const now = Date.now();
-  const syncLate =
-    sources.length !== scopeIds.size ||
-    sources.some(
-      (source) =>
-        !source.lastSyncedAt ||
-        source.lastSyncedAt.getTime() > now ||
-        now - source.lastSyncedAt.getTime() > policy.adminSourceMaxAgeMs,
-    );
+  const syncLate = schedulerSourcesLate(sources, scopeIds.size);
   return (
     <div className="page">
       <span className="eyebrow">OBSERVABILITÉ</span>

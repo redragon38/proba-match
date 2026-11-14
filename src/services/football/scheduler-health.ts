@@ -12,7 +12,26 @@ export function footballSchedulerPolicy() {
     adminSourceMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 6 * 3600000 + 5 * 60000,
     secondaryMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 5 * 60000,
     signalMaxAgeMs: mode === 'http-cron' ? 15 * 60000 : 2 * 60000,
-  };
+  } as const;
+}
+
+/** Source age is evaluated at the request, independently of the last successful job. */
+export function schedulerSourcesLate(
+  sources: { lastSyncedAt: Date | null }[],
+  expected: number,
+  now = Date.now(),
+) {
+  const maxAge = footballSchedulerPolicy().adminSourceMaxAgeMs;
+  return (
+    sources.length !== expected ||
+    sources.some(
+      (source) =>
+        !source.lastSyncedAt ||
+        !Number.isFinite(source.lastSyncedAt.getTime()) ||
+        source.lastSyncedAt.getTime() > now ||
+        now - source.lastSyncedAt.getTime() > maxAge,
+    )
+  );
 }
 
 function nextDailyOpenSlot(now: number) {
