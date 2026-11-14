@@ -12,6 +12,15 @@ testUrl.pathname = `/${name}`;
 const originalFetch = globalThis.fetch;
 let client: PrismaClient | undefined;
 let server: ChildProcess | undefined, browser: Browser | undefined, page: Page | undefined;
+// The browser clock does not expire the server's short revision cache.
+// Advance polling repeatedly and allow real cache expiry before asserting publication.
+async function expectPublished(check: () => Promise<unknown>) {
+  await expect(async () => {
+    assert.ok(page);
+    await page.clock.fastForward(31000);
+    await check();
+  }).toPass({ timeout: 60000, intervals: [1000, 3000] });
+}
 try {
   await admin.$executeRawUnsafe(`CREATE DATABASE "${name}"`);
   process.env.DATABASE_URL = testUrl.toString();
@@ -91,19 +100,13 @@ try {
   await db.cacheEntry.delete({ where: { key: 'football:dataset' } });
   const { allowAdminAttempt } = await import('../src/services/admin-throttle');
   const { allowVitalsReport } = await import('../src/services/vitals-limit');
-  const attempts = await Promise.all(
-    Array.from({ length: 20 }, () =>
-      allowAdminAttempt(),
-    ),
-  );
+  const attempts = await Promise.all(Array.from({ length: 20 }, () => allowAdminAttempt()));
   assert.equal(
     attempts.filter(Boolean).length,
     10,
     'PostgreSQL atomically limits concurrent admin attempts',
   );
-  const measurements = await Promise.all(
-    Array.from({ length: 65 }, () => allowVitalsReport()),
-  );
+  const measurements = await Promise.all(Array.from({ length: 65 }, () => allowVitalsReport()));
   assert.equal(
     measurements.filter(Boolean).length,
     60,
@@ -429,8 +432,7 @@ try {
       1,
       'Internal live API receives updated score',
     );
-    await page.clock.fastForward(31000);
-    await expect(page.locator('.score-block > strong')).toHaveText('1 : 0');
+    await expectPublished(() => expect(page!.locator('.score-block > strong')).toHaveText('1 : 0'));
     await expect(page.getByText('Integration Scorer', { exact: true })).toBeVisible();
     assert.equal(
       await page.evaluate(() => window.document.documentElement.dataset.testDocument),
@@ -452,8 +454,7 @@ try {
   );
   assert.equal((await db.standing.findFirstOrThrow({ where: { teamId: match.homeId } })).points, 3);
   if (page) {
-    await page.clock.fastForward(31000);
-    await expect(page.locator('.score-block > strong')).toHaveText('2 : 0');
+    await expectPublished(() => expect(page!.locator('.score-block > strong')).toHaveText('2 : 0'));
   }
   const day = new Date().toISOString().slice(0, 10);
   await db.apiQuota.update({ where: { day }, data: { count: 10 } });
@@ -482,10 +483,11 @@ try {
   await run();
   assert.equal(await db.match.count(), 2);
   if (page) {
-    await page.clock.fastForward(31000);
-    await expect(
-      page.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
-    ).toBeVisible();
+    await expectPublished(() =>
+      expect(
+        page!.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
+      ).toBeVisible(),
+    );
     await page.screenshot({ path: 'artifacts/automatic-sync.png' });
   }
   const added = (await readLocalDataset()).matches.find((m) => m.id !== id)!;
@@ -498,10 +500,8 @@ try {
   assert.equal(Date.parse(rescheduled.kickoff) - Date.parse(added.kickoff), 3600000);
   assert.equal(await db.match.count(), 2);
   if (page) {
-    await page.clock.fastForward(31000);
-    await expect(page.locator('.score-block time')).toHaveAttribute(
-      'datetime',
-      rescheduled.kickoff,
+    await expectPublished(() =>
+      expect(page!.locator('.score-block time')).toHaveAttribute('datetime', rescheduled.kickoff),
     );
   }
   await db.apiQuota.update({ where: { day }, data: { count: 0 } });
@@ -559,9 +559,13 @@ try {
     for (const profile of profiles) {
       for (const width of [320, 390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        const response = await page.goto(`http://localhost:3001/joueur/${profile.slug}`);
-        assert.equal(response?.status(), 200);
-        await expect(page.getByRole('heading', { name: profile.name, exact: true })).toBeVisible();
+        await expect(async () => {
+          const response = await page!.goto(`http://localhost:3001/joueur/${profile.slug}`);
+          assert.equal(response?.status(), 200);
+          await expect(
+            page!.getByRole('heading', { name: profile.name, exact: true }),
+          ).toBeVisible();
+        }).toPass({ timeout: 60000, intervals: [1000, 3000] });
         assert.ok(
           (await page.title()).includes(profile.name),
           'Player title uses observed identity',
@@ -619,8 +623,7 @@ try {
       where: { key: 'football:worker' },
       data: { payload: { ...heartbeat, checkedAt: new Date().toISOString() } },
     });
-    await page.clock.fastForward(31000);
-    await expect(status).toContainText('Actif');
+    await expectPublished(() => expect(status).toContainText('Actif'));
     await page.screenshot({ path: 'artifacts/worker-health.png', fullPage: true });
   }
   console.log(
