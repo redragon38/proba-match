@@ -66,4 +66,14 @@ describe('Security and canonical host configuration', () => {
         permanent: true,
       });
   });
+  it('redirects the former Vercel production hostname while leaving preview hosts alone', async () => {
+    const redirects = await config.redirects!();
+    expect(redirects).toContainEqual({
+      source: '/:path*',
+      has: [{ type: 'host', value: 'proba-match.vercel.app' }],
+      destination: 'https://proba-match.com/:path*',
+      permanent: true,
+    });
+    expect(redirects.some((r) => r.has?.some((h) => h.type === 'host' && h.value === '*.vercel.app'))).toBe(false);
+  });
 });
