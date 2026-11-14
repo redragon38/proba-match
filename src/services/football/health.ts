@@ -2,7 +2,7 @@ import { db } from '@/database/client';
 import { expandedScopes } from './providers/espn';
 import { openScopes } from './openfootball-sync';
 import { secondaryBudget } from './quota';
-import { workerHealth } from './worker-health';
+import { footballSchedulerPolicy, readSchedulerHealth } from './scheduler-health';
 import { healthSnapshot } from './health-snapshot';
 import { cache, datasetCache } from '@/services/cache';
 import { telemetrySnapshot, timed } from '@/services/telemetry';
@@ -11,10 +11,11 @@ import { telemetrySnapshot, timed } from '@/services/telemetry';
 export async function footballHealth(now = Date.now()) {
   if (!process.env.DATABASE_URL)
     return { status: 'fail' as const, issues: ['DATABASE_NOT_CONFIGURED'] };
-  const [snapshot, heartbeat, sources, latest, quota] = await timed('db:health', () =>
+  const policy = footballSchedulerPolicy();
+  const [snapshot, worker, sources, latest, quota] = await timed('db:health', () =>
     Promise.all([
       healthSnapshot(now),
-      db.cacheEntry.findUnique({ where: { key: 'football:worker' }, select: { payload: true } }),
+      readSchedulerHealth(now),
       db.dataSource.findMany({
         where: {
           id: {
@@ -54,9 +55,7 @@ export async function footballHealth(now = Date.now()) {
     if (metrics.count >= 5 && metrics.p95Ms != null && metrics.p95Ms > 1000)
       warnings.push(`SLOW_OPERATION:${operation}`);
   }
-  const worker = workerHealth(heartbeat?.payload, now);
-  // VPS scheduler refreshes sources every six hours with one hour of tolerance.
-  const maxSourceAge = 7 * 3600000;
+  const maxSourceAge = policy.sourceMaxAgeMs;
   if (!snapshot) issues.push('DATASET_MISSING');
   if (snapshot?.lateResults) warnings.push('OPENFOOTBALL_RESULTS_LATE');
   if (
@@ -84,7 +83,14 @@ export async function footballHealth(now = Date.now()) {
     issues.push('ESPN_STALE');
   if (worker.state !== 'active') issues.push('WORKER_INACTIVE');
   if (worker.status === 'DEGRADED') warnings.push('WORKER_DEGRADED');
-  const providers = ['openfootball', 'api-football', 'espn', 'espn-players', 'thesportsdb'];
+  const providers = [
+    'openfootball',
+    'api-football',
+    'espn',
+    'espn-players',
+    'thesportsdb',
+    'fotmob-live',
+  ];
   const providerStatus = Object.fromEntries(
     providers.map((provider) => {
       const runs = latest.filter((r) => r.provider === provider && r.status !== 'running');
@@ -130,7 +136,10 @@ export async function footballHealth(now = Date.now()) {
     if (!remaining) warnings.push('SECONDARY_QUOTA_EXHAUSTED');
     const secondaryRun = latest.find((r) => r.provider === 'api-football');
     if (!secondaryRun) warnings.push('SECONDARY_SYNC_MISSING');
-    else if (now - (secondaryRun.finishedAt ?? secondaryRun.startedAt).getTime() > 5 * 60000)
+    else if (
+      now - (secondaryRun.finishedAt ?? secondaryRun.startedAt).getTime() >
+      policy.secondaryMaxAgeMs
+    )
       warnings.push('SECONDARY_SYNC_LATE');
   }
   return {
@@ -152,7 +161,7 @@ export async function footballHealth(now = Date.now()) {
     cache: cache.stats(),
     telemetry,
     datasetUpdatedAt: snapshot?.updatedAt.toISOString() ?? null,
-    worker: worker,
+    worker,
     sources,
     recentRuns: latest,
     secondary: { configured: secondaryEnabled, remaining },

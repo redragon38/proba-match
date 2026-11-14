@@ -9,7 +9,7 @@ import { DataControls } from '@/features/admin/data-controls';
 import { secondaryBudget } from '@/services/football/quota';
 import { workerHealth } from '@/services/football/worker-health';
 import { openScopes } from '@/services/football/openfootball-sync';
-import { openSyncLate } from '@/services/football/worker-loop';
+import { footballSchedulerPolicy, readSchedulerHealth } from '@/services/football/scheduler-health';
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } };
 export default async function Page() {
   const allowed = verifyAdminSession((await cookies()).get('ms-admin')?.value);
@@ -77,15 +77,24 @@ export default async function Page() {
           where: { provider: 'api-football', requests: { gt: 0 } },
           orderBy: { startedAt: 'desc' },
         }),
-        db.cacheEntry.findUnique({ where: { key: 'football:worker' }, select: { payload: true } }),
+        readSchedulerHealth(),
       ]).catch(() => null)
     : null;
-  const worker = workerHealth(extra?.[5]?.payload);
+  const policy = footballSchedulerPolicy();
+  const worker = extra?.[5] ?? { ...workerHealth(null), mode: policy.mode };
   const scopeIds = new Set(
     openScopes().map((scope) => `openfootball:${scope.league}:${scope.season}`),
   );
   const sources = extra?.[0].filter((source) => scopeIds.has(source.id)) ?? [];
-  const syncLate = openSyncLate(sources, scopeIds.size, 5 * 60000);
+  const now = Date.now();
+  const syncLate =
+    sources.length !== scopeIds.size ||
+    sources.some(
+      (source) =>
+        !source.lastSyncedAt ||
+        source.lastSyncedAt.getTime() > now ||
+        now - source.lastSyncedAt.getTime() > policy.adminSourceMaxAgeMs,
+    );
   return (
     <div className="page">
       <span className="eyebrow">OBSERVABILITÉ</span>
@@ -105,8 +114,11 @@ export default async function Page() {
       <AdminControls />
       <SectionTitle title="Synchronisation automatique" />
       <p className="data-note">
-        Lecture de la base toutes les 30 secondes. OpenFootball : contrôle serveur toutes les 6
-        heures .
+        Lecture de la base toutes les 30 secondes. OpenFootball :{' '}
+        {policy.mode === 'http-cron'
+          ? 'créneau quotidien à 05:15 UTC'
+          : 'contrôle serveur toutes les 6 heures'}
+        .
       </p>
       {(syncLate || worker.status === 'DEGRADED') && (
         <p className="warning" role="status">
@@ -115,7 +127,7 @@ export default async function Page() {
       )}
       <div className="metrics three">
         <Metric
-          label="Worker"
+          label={policy.mode === 'http-cron' ? 'Planificateur' : 'Worker'}
           value={
             worker.state === 'active'
               ? 'Actif'
@@ -125,7 +137,9 @@ export default async function Page() {
           }
           note={
             worker.state === 'active'
-              ? 'Signal de vie reçu depuis moins de 2 minutes'
+              ? policy.mode === 'http-cron'
+                ? 'Exécution du cron temps réel observée depuis moins de 15 minutes'
+                : 'Signal de vie reçu depuis moins de 2 minutes'
               : 'Vérifier le planificateur et les journaux du serveur'
           }
         />
@@ -135,7 +149,11 @@ export default async function Page() {
           note="Cette page se met à jour toutes les 30 secondes"
         />
         <Metric
-          label="Prochain contrôle OpenFootball"
+          label={
+            policy.mode === 'http-cron'
+              ? 'Prochain créneau OpenFootball'
+              : 'Prochain contrôle OpenFootball'
+          }
           value={
             worker.nextOpen ? new Date(worker.nextOpen).toLocaleString('fr-FR') : 'Non disponible'
           }

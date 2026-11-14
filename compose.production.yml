@@ -12,6 +12,8 @@ services:
       context: .
       target: runner
     env_file: .env.vps
+    environment:
+      FOOTBALL_SCHEDULER_MODE: http-cron
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -31,6 +33,8 @@ services:
       context: .
       target: runner
     env_file: .env.vps
+    environment:
+      FOOTBALL_SCHEDULER_MODE: http-cron
     restart: unless-stopped
     cpus: 0.35
     # Background imports can monopolize their own CPU allocation; they must not
