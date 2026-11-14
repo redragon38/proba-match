@@ -5,6 +5,7 @@ import type { Dataset, Match } from '@/types/football';
 import { observeResult } from '@/prediction-engine/availability';
 import { slugify } from '@/lib/format';
 import { playerPerformance } from '@/prediction-engine/player';
+import { footballSnapshotLifetime } from './scheduler-policy';
 const json = (value: unknown) => JSON.parse(JSON.stringify(value));
 async function inBatches<T>(rows: T[], write: (row: T) => Promise<unknown>) {
   // Bound concurrent writes so remote PostgreSQL latency does not turn an import
@@ -376,18 +377,12 @@ async function persistDatasetTransaction(
     create: {
       key: 'football:dataset',
       payload: json(data),
-      expiresAt: new Date(
-        Date.now() +
-          (data.source !== 'api-football' && data.source !== 'demo' ? 7 * 3600_000 : 120_000),
-      ),
+      expiresAt: new Date(Date.now() + footballSnapshotLifetime(data.source, 'dataset')),
       staleUntil: new Date(Date.now() + 7 * 86400_000),
     },
     update: {
       payload: json(data),
-      expiresAt: new Date(
-        Date.now() +
-          (data.source !== 'api-football' && data.source !== 'demo' ? 7 * 3600_000 : 120_000),
-      ),
+      expiresAt: new Date(Date.now() + footballSnapshotLifetime(data.source, 'dataset')),
       staleUntil: new Date(Date.now() + 7 * 86400_000),
     },
   });
@@ -488,12 +483,12 @@ export async function persistPlayerProfiles(data: Dataset, profileIds: Set<strin
         create: {
           key: 'football:dataset',
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
+          expiresAt: new Date(Date.now() + footballSnapshotLifetime(working.source, 'partial')),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
+          expiresAt: new Date(Date.now() + footballSnapshotLifetime(working.source, 'partial')),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });
@@ -608,12 +603,12 @@ export async function persistMatchDetails(
         create: {
           key: 'football:dataset',
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
+          expiresAt: new Date(Date.now() + footballSnapshotLifetime(working.source, 'partial')),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
+          expiresAt: new Date(Date.now() + footballSnapshotLifetime(working.source, 'partial')),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });

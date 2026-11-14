@@ -1,19 +1,8 @@
 import { db } from '@/database/client';
 import { workerHealth } from './worker-health';
 
-/** Select the deployed scheduler explicitly; never infer liveness from configuration alone. */
-export function footballSchedulerPolicy() {
-  const mode = process.env.FOOTBALL_SCHEDULER_MODE || 'worker-loop';
-  if (mode !== 'worker-loop' && mode !== 'http-cron')
-    throw new Error('INVALID_FOOTBALL_SCHEDULER_MODE');
-  return {
-    mode,
-    sourceMaxAgeMs: (mode === 'http-cron' ? 26 : 7) * 3600000,
-    adminSourceMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 6 * 3600000 + 5 * 60000,
-    secondaryMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 5 * 60000,
-    signalMaxAgeMs: mode === 'http-cron' ? 15 * 60000 : 2 * 60000,
-  } as const;
-}
+import { footballSchedulerPolicy } from './scheduler-policy';
+export { footballSchedulerPolicy } from './scheduler-policy';
 
 /** Source age is evaluated at the request, independently of the last successful job. */
 export function schedulerSourcesLate(
