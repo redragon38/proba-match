@@ -6,7 +6,7 @@ import { z } from 'zod';
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: 'Origine refusée' }, { status: 403 });
   try {
-    if (!(await allowAdminAttempt(request)))
+    if (!(await allowAdminAttempt()))
       return Response.json(
         { error: 'Trop de tentatives. Réessayez dans dix minutes.' },
         { status: 429, headers: { 'Retry-After': '600' } },

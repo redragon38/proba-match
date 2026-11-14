@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const parsed = input.safeParse(body.value);
   if (!parsed.success) return new Response(null, { status: 400, headers });
   try {
-    if (!(await allowVitalsReport(request)))
+    if (!(await allowVitalsReport()))
       return new Response(null, { status: 429, headers: { ...headers, 'Retry-After': '60' } });
     // Technical hosting logs; activation requires a real retention policy and log access.
     console.info(

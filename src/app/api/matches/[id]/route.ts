@@ -4,8 +4,6 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   if (!id || id.length > 200)
     return Response.json({ error: 'Identifiant invalide' }, { status: 400 });
   const row = await localEntity('match', id);
-  const status = row && 'status' in row ? row.status : undefined;
-  const ttl = status === 'live' ? 5 : status === 'finished' ? 3600 : 30;
   return Response.json(row ?? { error: 'Match introuvable' }, {
     status: row ? 200 : 404,
     headers: row

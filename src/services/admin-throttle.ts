@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 import { db } from '@/database/client';
 import { WindowLimiter } from '@/lib/rate-limit';
 const local = new WindowLimiter();
-export async function allowAdminAttempt(_request: Request) {
+export async function allowAdminAttempt() {
   // The VPS uses a shared bucket; forwarded addresses are not trusted.
   const address = 'local';
   const key =

@@ -3,7 +3,7 @@ import { db } from '@/database/client';
 import { WindowLimiter } from '@/lib/rate-limit';
 const local = new WindowLimiter(60, 60000);
 /** Shared VPS bucket. Never trust a caller-supplied forwarded address. */
-export async function allowVitalsReport(_request: Request) {
+export async function allowVitalsReport() {
   const address = 'local';
   const key =
     'vitals-attempt:' +
