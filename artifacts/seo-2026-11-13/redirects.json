@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://proba-match.com/equipes?page=2",
+    "status": 308,
+    "location": "https://proba-match.com/equipes?page=2",
+    "xRobots": null
+  },
+  {
+    "url": "https://www.proba-match.com/equipes?page=2",
+    "status": 301,
+    "location": "https://proba-match.com/equipes?page=2",
+    "xRobots": null
+  },
+  {
+    "url": "https://proba-match.vercel.app/",
+    "status": 402,
+    "location": null,
+    "xRobots": null
+  },
+  {
+    "url": "https://proba-match.com/equipes/",
+    "status": 308,
+    "location": "/equipes",
+    "xRobots": null
+  },
+  {
+    "url": "https://proba-match.com/seo-audit-absent-20261113",
+    "status": 404,
+    "location": null,
+    "xRobots": null
+  },
+  {
+    "url": "https://proba-match.com/equipes?page=999999",
+    "status": 404,
+    "location": null,
+    "xRobots": null
+  }
+]

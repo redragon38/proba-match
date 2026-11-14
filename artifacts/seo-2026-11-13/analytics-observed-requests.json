@@ -1,0 +1,8 @@
+{
+  "scope": "Initial local E2E failure trace; collector requests and responses do not prove ingestion into Analytics reporting.",
+  "requests": {
+    "www.googletagmanager.com/gtag/js status=200": 1,
+    "www.google.fr/ads/ga-audiences status=-1": 1,
+    "stats.g.doubleclick.net/g/collect status=204": 1
+  }
+}

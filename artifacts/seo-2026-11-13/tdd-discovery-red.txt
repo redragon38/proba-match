@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/catalogue-discovery.test.ts (2 tests | 2 failed) 2160ms
+     × links every page from the first page instead of requiring 84 next-page clicks 2133ms
+     × preserves the search term in direct page links 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/catalogue-discovery.test.ts > Catalogue discovery without JavaScript > links every page from the first page instead of requiring 84 next-page clicks
+AssertionError: page 3 has an HTML link: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/catalogue-discovery.test.ts:16:94
+     14|     );
+     15|     for (let page = 2; page <= 85; page++)
+     16|       expect(html.includes(`href="/joueurs?page=${page}"`), `page ${pa…
+       |                                                                                              ^
+     17|     expect(html).toContain('aria-label="Pages du catalogue"');
+     18|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/catalogue-discovery.test.ts > Catalogue discovery without JavaScript > preserves the search term in direct page links
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/catalogue-discovery.test.ts:24:66
+     22|       createElement(Catalog, { data, kind: 'teams', total: 240, initia…
+     23|     );
+     24|     expect(html.includes('href="/equipes?page=10&amp;q=Paris"')).toBe(…
+       |                                                                  ^
+     25|     expect(html.includes('href="/equipes?q=Paris"')).toBe(true);
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:58:05
+   Duration  15.44s (transform 2.53s, setup 0ms, import 7.72s, tests 2.16s, environment 0ms)
+

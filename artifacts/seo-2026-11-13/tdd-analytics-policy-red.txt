@@ -1,0 +1,39 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/analytics-host.test.ts (2 tests | 2 failed) 7ms
+   × keeps production Analytics enabled on the canonical public hostname 5ms
+   × excludes localhost, previews and lookalike domains from the production property 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/analytics-host.test.ts > keeps production Analytics enabled on the canonical public hostname
+TypeError: isProductionAnalyticsHost is not a function
+ ❯ tests/analytics-host.test.ts:5:10
+      3|
+      4| it('keeps production Analytics enabled on the canonical public hostnam…
+      5|   expect(isProductionAnalyticsHost('proba-match.com')).toBe(true);
+       |          ^
+      6| });
+      7|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/analytics-host.test.ts > excludes localhost, previews and lookalike domains from the production property
+TypeError: isProductionAnalyticsHost is not a function
+ ❯ tests/analytics-host.test.ts:12:13
+     10|     'localhost', '127.0.0.1', '[::1]', 'proba-match.vercel.app',
+     11|     'preview-proba-match.vercel.app', 'proba-match.com.example.org',
+     12|   ]) expect(isProductionAnalyticsHost(hostname)).toBe(false);
+       |             ^
+     13| });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:12:45
+   Duration  452ms (transform 41ms, setup 0ms, import 59ms, tests 7ms, environment 0ms)
+

@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+(node:19236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/e2e/analytics-isolation.spec.ts:3:1 › local interactions never load the production Analytics collector (5.2s)
+
+
+  1) [desktop] › tests/e2e/analytics-isolation.spec.ts:3:1 › local interactions never load the production Analytics collector 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      12 |   await expect(page.getByRole('combobox', { name: 'Rechercher partout' })).toBeVisible();
+      13 |   await page.waitForTimeout(1500);
+    > 14 |   expect(attempts).toBe(0);
+         |                    ^
+      15 |   await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+      16 | });
+      17 |
+        at /Users/lucas/Documents/ChatGPT/walbourg/proba-match/tests/e2e/analytics-isolation.spec.ts:14:20
+
+    Error Context: test-results/analytics-isolation-local--303d1-duction-Analytics-collector-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/analytics-isolation-local--303d1-duction-Analytics-collector-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/analytics-isolation-local--303d1-duction-Analytics-collector-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests/e2e/analytics-isolation.spec.ts:3:1 › local interactions never load the production Analytics collector 

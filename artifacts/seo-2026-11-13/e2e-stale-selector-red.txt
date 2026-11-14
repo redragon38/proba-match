@@ -1,0 +1,38 @@
+
+Running 1 test using 1 worker
+
+(node:17581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/e2e/improvements.spec.ts:7:1 › recherche clavier et catalogue (45.6s)
+
+
+  1) [desktop] › tests/e2e/improvements.spec.ts:7:1 › recherche clavier et catalogue ───────────────
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Rechercher une équipe ou un joueur' })
+
+
+       9 |   const item = page.locator('.catalog-item h2').first();
+      10 |   const name = (await item.count()) ? await item.innerText() : 'inexistant';
+    > 11 |   await page.getByRole('button', { name: 'Rechercher une équipe ou un joueur' }).click();
+         |                                                                                  ^
+      12 |   await page.getByRole('combobox', { name: 'Rechercher partout' }).fill(name);
+      13 |   if (name !== 'inexistant') await expect(page.getByRole('option').first()).toBeVisible();
+      14 |   await page.keyboard.press('Escape');
+        at /Users/lucas/Documents/ChatGPT/walbourg/proba-match/tests/e2e/improvements.spec.ts:11:82
+
+    Error Context: test-results/improvements-recherche-clavier-et-catalogue-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/improvements-recherche-clavier-et-catalogue-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/improvements-recherche-clavier-et-catalogue-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests/e2e/improvements.spec.ts:7:1 › recherche clavier et catalogue ────────────────

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/performance-payload.test.ts (3 tests | 1 failed) 622ms
+     × keeps the shared administrative report compatible and excludes unevaluated matches 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/performance-payload.test.ts > Public prediction report payload > keeps the shared administrative report compatible and excludes unevaluated matches
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/performance-payload.test.ts:27:80
+     25|     const page = await AdminReportPage();
+     26|     const props = page.props as Parameters<typeof Performance>[0];
+     27|     expect(JSON.stringify(props.data).includes('DETAILS_MUST_STAY_ON_S…
+       |                                                                                ^
+     28|     expect(props.data.matches.map((m) => m.id)).toEqual([data.matches[…
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:10:30
+   Duration  4.69s (transform 1.89s, setup 0ms, import 2.69s, tests 622ms, environment 0ms)
+

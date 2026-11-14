@@ -1,0 +1,219 @@
+{
+  "pages": 599,
+  "checks": 8987,
+  "passes": 8986,
+  "warnings": [
+    {
+      "category": "HTTPS",
+      "status": "WARNING",
+      "detail": "Public HTTPS origin required at launch"
+    }
+  ],
+  "failures": [],
+  "links": {
+    "discovered": 3213,
+    "additionalChecked": 2615,
+    "broken": [],
+    "redirects": []
+  },
+  "browser": [
+    {
+      "width": 390,
+      "path": "/",
+      "errors": [],
+      "lcp": 356,
+      "cls": 5.698005698005699e-05,
+      "overflow": false,
+      "resources": 34,
+      "jsBytes": 171321,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/equipes",
+      "errors": [],
+      "lcp": 100,
+      "cls": 0,
+      "overflow": false,
+      "resources": 38,
+      "jsBytes": 165176,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/classements",
+      "errors": [],
+      "lcp": 140,
+      "cls": 0,
+      "overflow": false,
+      "resources": 27,
+      "jsBytes": 164913,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/parametres",
+      "errors": [],
+      "lcp": 144,
+      "cls": 0,
+      "overflow": false,
+      "resources": 28,
+      "jsBytes": 164030,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/comprendre-probabilites",
+      "errors": [],
+      "lcp": 188,
+      "cls": 0,
+      "overflow": false,
+      "resources": 28,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/lexique-football",
+      "errors": [],
+      "lcp": 216,
+      "cls": 0,
+      "overflow": false,
+      "resources": 28,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/sources-donnees",
+      "errors": [],
+      "lcp": 124,
+      "cls": 0,
+      "overflow": false,
+      "resources": 26,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/equipe/paris-saint-germain",
+      "errors": [],
+      "lcp": 372,
+      "cls": 0,
+      "overflow": false,
+      "resources": 34,
+      "jsBytes": 171467,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "path": "/match/paris-saint-germain-olympique-de-marseille-history--4-0",
+      "errors": [],
+      "lcp": 140,
+      "cls": 0,
+      "overflow": false,
+      "resources": 38,
+      "jsBytes": 183774,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "errors": [],
+      "lcp": 1084,
+      "cls": 0,
+      "overflow": false,
+      "resources": 56,
+      "jsBytes": 171321,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/equipes",
+      "errors": [],
+      "lcp": 288,
+      "cls": 0,
+      "overflow": false,
+      "resources": 87,
+      "jsBytes": 165176,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/classements",
+      "errors": [],
+      "lcp": 484,
+      "cls": 0,
+      "overflow": false,
+      "resources": 77,
+      "jsBytes": 164913,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/parametres",
+      "errors": [],
+      "lcp": 384,
+      "cls": 0,
+      "overflow": false,
+      "resources": 49,
+      "jsBytes": 164030,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/comprendre-probabilites",
+      "errors": [],
+      "lcp": 416,
+      "cls": 0,
+      "overflow": false,
+      "resources": 51,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/lexique-football",
+      "errors": [],
+      "lcp": 184,
+      "cls": 0,
+      "overflow": false,
+      "resources": 51,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/sources-donnees",
+      "errors": [],
+      "lcp": 272,
+      "cls": 0,
+      "overflow": false,
+      "resources": 49,
+      "jsBytes": 161696,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/equipe/paris-saint-germain",
+      "errors": [],
+      "lcp": 228,
+      "cls": 0,
+      "overflow": false,
+      "resources": 57,
+      "jsBytes": 171467,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "path": "/match/paris-saint-germain-olympique-de-marseille-history--4-0",
+      "errors": [],
+      "lcp": 224,
+      "cls": 0,
+      "overflow": false,
+      "resources": 60,
+      "jsBytes": 183774,
+      "violations": []
+    }
+  ]
+}

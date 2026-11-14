@@ -1,0 +1,54 @@
+
+> match-score@1.0.0 db:migrate
+> prisma migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "proba_match_ci_seo", schema "public" at "localhost:55439"
+
+5 migrations found in prisma/migrations
+
+Applying migration `202609110001_init`
+Applying migration `202609110002_integrity`
+Applying migration `202609120001_read_indexes`
+Applying migration `202609130001_openfootball`
+Applying migration `202610060001_result_observations`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202609110001_init/
+    └─ migration.sql
+  └─ 202609110002_integrity/
+    └─ migration.sql
+  └─ 202609120001_read_indexes/
+    └─ migration.sql
+  └─ 202609130001_openfootball/
+    └─ migration.sql
+  └─ 202610060001_result_observations/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+
+> match-score@1.0.0 test:seed
+> node --conditions=react-server --import tsx scripts/seed-e2e.ts
+
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:40.207Z","code":"prediction:compute","durationMs":1803,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:42.786Z","code":"prediction:compute","durationMs":2009,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:44.514Z","code":"prediction:compute","durationMs":1308,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:46.447Z","code":"prediction:compute","durationMs":1595,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:49.106Z","code":"prediction:compute","durationMs":1134,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:50.979Z","code":"prediction:compute","durationMs":1041,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:52.469Z","code":"prediction:compute","durationMs":1072,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:54.832Z","code":"prediction:compute","durationMs":1897,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:16:57.376Z","code":"prediction:compute","durationMs":1916,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:00.237Z","code":"prediction:compute","durationMs":2284,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:02.318Z","code":"prediction:compute","durationMs":1578,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:04.062Z","code":"prediction:compute","durationMs":1220,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:05.738Z","code":"prediction:compute","durationMs":1401,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:07.473Z","code":"prediction:compute","durationMs":1164,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:09.958Z","code":"prediction:compute","durationMs":2001,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:12.658Z","code":"prediction:compute","durationMs":1987,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:15.678Z","code":"prediction:compute","durationMs":1923,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:18.296Z","code":"prediction:compute","durationMs":1650,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-13T17:17:20.696Z","code":"prediction:compute","durationMs":1934,"count":0}
+{"status":"PASS","fixtures":288,"players":256,"scope":"isolated_test_database"}

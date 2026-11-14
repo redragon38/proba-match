@@ -1,0 +1,47 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/seo.test.ts (10 tests | 2 failed) 2184ms
+     × prevents preview metadata from overriding noindex and omits its public sitemap 331ms
+     × uses the current public origin when production configuration is missing or legacy 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/seo.test.ts > SEO contract > prevents preview metadata from overriding noindex and omits its public sitemap
+AssertionError: expected 'https://proba-match.vercel.app' to be 'https://proba-match.com' // Object.is equality
+
+Expected: "https://proba-match.com"
+Received: "https://proba-match.vercel.app"
+
+ ❯ tests/seo.test.ts:37:50
+     35|     expect(() => siteOrigin('https://preview.vercel.app')).toThrow();
+     36|     expect(siteOrigin('https://proba-match.vercel.app')).toBe('https:/…
+     37|     expect(siteOrigin('https://probamatch.com')).toBe('https://proba-m…
+       |                                                  ^
+     38|     vi.stubEnv('APP_ENV', 'staging');
+     39|     expect(isPreviewDeployment()).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/seo.test.ts > SEO contract > uses the current public origin when production configuration is missing or legacy
+AssertionError: expected 'http://localhost:3000' to be 'https://proba-match.com' // Object.is equality
+
+Expected: "https://proba-match.com"
+Received: "http://localhost:3000"
+
+ ❯ tests/seo.test.ts:44:26
+     42|     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
+     43|     vi.stubEnv('APP_ENV', 'production');
+     44|     expect(siteOrigin()).toBe('https://proba-match.com');
+       |                          ^
+     45|     vi.stubEnv('VERCEL_ENV', 'production');
+     46|     expect(siteOrigin()).toBe('https://proba-match.com');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  17:54:44
+   Duration  10.99s (transform 2.22s, setup 0ms, import 3.09s, tests 2.18s, environment 0ms)
+

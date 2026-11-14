@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-11-13T17:04:16.956Z",
+  "scope": "Production, laboratory measurements from this computer; not CrUX field data. No INP measurement.",
+  "views": [
+    {
+      "url": "https://proba-match.com/",
+      "width": 390,
+      "status": 200,
+      "errors": [],
+      "lcp": 2296,
+      "cls": 0,
+      "ttfb": 1376.5999999977648,
+      "encodedHtmlBytes": 59948,
+      "decodedHtmlBytes": 499477,
+      "title": "Scores, calendrier et analyses football | Proba Match",
+      "description": "Consultez les matchs de football, les résultats confirmés, les calendriers et les analyses disponibles. Sources et limites des données sont indiquées.",
+      "robots": "index, follow",
+      "canonical": [
+        "https://proba-match.com/"
+      ],
+      "h1": [
+        "Matchs de football : scores, calendrier et analyses"
+      ],
+      "mainWords": 346,
+      "overflow": true,
+      "scriptBytes": 171285,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/joueurs?page=85",
+      "width": 390,
+      "status": 200,
+      "errors": [],
+      "lcp": 484,
+      "cls": 0,
+      "ttfb": 286.8999999985099,
+      "encodedHtmlBytes": 12019,
+      "decodedHtmlBytes": 79581,
+      "title": "Joueurs — profils et performances individuelles — page 85 | Proba Match",
+      "description": "Consultez les profils, les statistiques et les performances des joueurs disponibles dans le catalogue synchronisé Proba Match. Page 85 sur 85.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/joueurs?page=85"
+      ],
+      "h1": [
+        "Les acteurs du jeu."
+      ],
+      "mainWords": 135,
+      "overflow": false,
+      "scriptBytes": 165483,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/bilan-predictions",
+      "width": 390,
+      "status": 200,
+      "errors": [],
+      "lcp": 2296,
+      "cls": 0,
+      "ttfb": 2171.400000002235,
+      "encodedHtmlBytes": 1066237,
+      "decodedHtmlBytes": 20747831,
+      "title": "Bilan public des prédictions football | Proba Match",
+      "description": "Consultez l’évaluation transparente des prédictions publiées avant les matchs : Brier Score, Log Loss, calibration, précision et limites statistiques.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/bilan-predictions"
+      ],
+      "h1": [
+        "Notre modèle, à livre ouvert."
+      ],
+      "mainWords": 217,
+      "overflow": false,
+      "scriptBytes": 168780,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/equipe/olympique-de-marseille-55d90959",
+      "width": 390,
+      "status": 200,
+      "errors": [],
+      "lcp": 552,
+      "cls": 0,
+      "ttfb": 421.69999999925494,
+      "encodedHtmlBytes": 44681,
+      "decodedHtmlBytes": 416488,
+      "title": "OM : prochain match, résultats et statistiques | Proba Match",
+      "description": "Olympique de Marseille en Ligue 1 : 39 résultats terminés avec un score confirmé et le prochain match disponible. Statistiques calculées uniquement à partir des données documentées ; cette couverture peut être partielle et ne garantit pas un historique complet.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/equipe/olympique-de-marseille-55d90959"
+      ],
+      "h1": [
+        "Olympique de Marseille"
+      ],
+      "mainWords": 320,
+      "overflow": false,
+      "scriptBytes": 170775,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204",
+      "width": 390,
+      "status": 200,
+      "errors": [],
+      "lcp": 428,
+      "cls": 0.000322193287037037,
+      "ttfb": 334.3999999985099,
+      "encodedHtmlBytes": 47914,
+      "decodedHtmlBytes": 514815,
+      "title": "Sunderland AFC–Manchester City FC : match du 30 mai 2027 | Proba Match",
+      "description": "Sunderland AFC – Manchester City FC, Premier League, le 30 mai 2027. Rencontre programmée. Consultez l’horaire, la forme disponible et les informations confirmées.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204"
+      ],
+      "h1": [
+        "Sunderland AFC – Manchester City FC"
+      ],
+      "mainWords": 252,
+      "overflow": false,
+      "scriptBytes": 183794,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/",
+      "width": 1440,
+      "status": 200,
+      "errors": [],
+      "lcp": 1188,
+      "cls": 0.0001897394627700617,
+      "ttfb": 151.19999999925494,
+      "encodedHtmlBytes": 59948,
+      "decodedHtmlBytes": 499477,
+      "title": "Scores, calendrier et analyses football | Proba Match",
+      "description": "Consultez les matchs de football, les résultats confirmés, les calendriers et les analyses disponibles. Sources et limites des données sont indiquées.",
+      "robots": "index, follow",
+      "canonical": [
+        "https://proba-match.com/"
+      ],
+      "h1": [
+        "Matchs de football : scores, calendrier et analyses"
+      ],
+      "mainWords": 1076,
+      "overflow": false,
+      "scriptBytes": 171285,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/joueurs?page=85",
+      "width": 1440,
+      "status": 200,
+      "errors": [],
+      "lcp": 588,
+      "cls": 0,
+      "ttfb": 252.59999999776483,
+      "encodedHtmlBytes": 12019,
+      "decodedHtmlBytes": 79581,
+      "title": "Joueurs — profils et performances individuelles — page 85 | Proba Match",
+      "description": "Consultez les profils, les statistiques et les performances des joueurs disponibles dans le catalogue synchronisé Proba Match. Page 85 sur 85.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/joueurs?page=85"
+      ],
+      "h1": [
+        "Les acteurs du jeu."
+      ],
+      "mainWords": 135,
+      "overflow": false,
+      "scriptBytes": 165483,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/bilan-predictions",
+      "width": 1440,
+      "status": 200,
+      "errors": [],
+      "lcp": 252,
+      "cls": 0,
+      "ttfb": 150.69999999925494,
+      "encodedHtmlBytes": 1066237,
+      "decodedHtmlBytes": 20747831,
+      "title": "Bilan public des prédictions football | Proba Match",
+      "description": "Consultez l’évaluation transparente des prédictions publiées avant les matchs : Brier Score, Log Loss, calibration, précision et limites statistiques.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/bilan-predictions"
+      ],
+      "h1": [
+        "Notre modèle, à livre ouvert."
+      ],
+      "mainWords": 217,
+      "overflow": false,
+      "scriptBytes": 168780,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/equipe/olympique-de-marseille-55d90959",
+      "width": 1440,
+      "status": 200,
+      "errors": [],
+      "lcp": 512,
+      "cls": 0,
+      "ttfb": 152.69999999925494,
+      "encodedHtmlBytes": 44681,
+      "decodedHtmlBytes": 416488,
+      "title": "OM : prochain match, résultats et statistiques | Proba Match",
+      "description": "Olympique de Marseille en Ligue 1 : 39 résultats terminés avec un score confirmé et le prochain match disponible. Statistiques calculées uniquement à partir des données documentées ; cette couverture peut être partielle et ne garantit pas un historique complet.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/equipe/olympique-de-marseille-55d90959"
+      ],
+      "h1": [
+        "Olympique de Marseille"
+      ],
+      "mainWords": 529,
+      "overflow": false,
+      "scriptBytes": 170775,
+      "jsonLdValid": true
+    },
+    {
+      "url": "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204",
+      "width": 1440,
+      "status": 200,
+      "errors": [],
+      "lcp": 324,
+      "cls": 0.00020967585559735082,
+      "ttfb": 146.90000000223517,
+      "encodedHtmlBytes": 47914,
+      "decodedHtmlBytes": 514815,
+      "title": "Sunderland AFC–Manchester City FC : match du 30 mai 2027 | Proba Match",
+      "description": "Sunderland AFC – Manchester City FC, Premier League, le 30 mai 2027. Rencontre programmée. Consultez l’horaire, la forme disponible et les informations confirmées.",
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "canonical": [
+        "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204"
+      ],
+      "h1": [
+        "Sunderland AFC – Manchester City FC"
+      ],
+      "mainWords": 252,
+      "overflow": false,
+      "scriptBytes": 183794,
+      "jsonLdValid": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://proba-match.com/bilan-predictions",
+    "bytes": 20747831,
+    "titleOffset": 3503,
+    "canonicalOffset": 3922,
+    "robotsOffset": 3814,
+    "h1Offset": 38265,
+    "mainEndOffset": 42053,
+    "first2MB": {
+      "title": "Bilan public des prédictions football | Proba Match",
+      "canonical": [
+        "https://proba-match.com/bilan-predictions"
+      ],
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "h1": "Notre modèle, à livre ouvert."
+    }
+  },
+  {
+    "url": "https://proba-match.com/match/16d4e219-94ff-81c1-ab00-74e84ee4503f",
+    "bytes": 2917482,
+    "titleOffset": 78284,
+    "canonicalOffset": 78684,
+    "robotsOffset": 78576,
+    "h1Offset": 45715,
+    "mainEndOffset": 75999,
+    "first2MB": {
+      "title": "Gil Vicente–FC Porto : résultat 0–1, Liga Portugal, 24 octobre 2026 | Proba Match",
+      "canonical": [
+        "https://proba-match.com/match/16d4e219-94ff-81c1-ab00-74e84ee4503f"
+      ],
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "h1": "Gil Vicente  –  FC Porto"
+    }
+  },
+  {
+    "url": "https://proba-match.com/match/779cd01f-769c-879d-954d-fb6aa2711300",
+    "bytes": 2906985,
+    "titleOffset": 78353,
+    "canonicalOffset": 78779,
+    "robotsOffset": 78671,
+    "h1Offset": 45734,
+    "mainEndOffset": 76068,
+    "first2MB": {
+      "title": "Gil Vicente–Vitória de Guimaraes : résultat 0–0, Liga Portugal, 2 novembre 2026 | Proba Match",
+      "canonical": [
+        "https://proba-match.com/match/779cd01f-769c-879d-954d-fb6aa2711300"
+      ],
+      "robots": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "h1": "Gil Vicente  –  Vitória de Guimaraes"
+    }
+  }
+]

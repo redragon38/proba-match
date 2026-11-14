@@ -1,0 +1,103 @@
+
+> match-score@1.0.0 build
+> prisma generate && next build
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 1.82s
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+▲ Next.js 16.3.8 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in /Users/lucas/Documents/ChatGPT/walbourg because it is outside the current Git repository (/Users/lucas/Documents/ChatGPT/walbourg/proba-match).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 534ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 101s
+  Running TypeScript ...
+  Finished TypeScript in 24.3s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/31) ...
+  Generating static pages using 3 workers (7/31) 
+  Generating static pages using 3 workers (15/31) 
+  Generating static pages using 3 workers (23/31) 
+✓ Generating static pages using 3 workers (31/31) in 2.8s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /[legal]
+├ ƒ /a-propos
+├ ƒ /admin
+├ ƒ /admin/performance-modele
+├ ƒ /analyses
+├ ƒ /api/admin/mapping
+├ ƒ /api/admin/reconstruct-aiven
+├ ƒ /api/admin/reconstruct-aiven-direct
+├ ƒ /api/admin/session
+├ ƒ /api/admin/sync
+├ ƒ /api/competitions/[id]
+├ ƒ /api/contact
+├ ƒ /api/cron/api-football
+├ ƒ /api/cron/espn
+├ ƒ /api/cron/espn-details
+├ ƒ /api/cron/espn-players
+├ ƒ /api/cron/fixtures
+├ ƒ /api/cron/fotmob
+├ ƒ /api/cron/live
+├ ƒ /api/cron/match-window
+├ ƒ /api/cron/openfootball
+├ ƒ /api/cron/players
+├ ƒ /api/cron/predictions
+├ ƒ /api/cron/realtime
+├ ƒ /api/cron/standings
+├ ƒ /api/cron/statsbomb
+├ ƒ /api/cron/sync
+├ ƒ /api/health
+├ ƒ /api/live
+├ ƒ /api/matches
+├ ƒ /api/matches/[id]
+├ ƒ /api/matches/today
+├ ƒ /api/search
+├ ƒ /api/teams/[id]
+├ ƒ /api/updates
+├ ƒ /api/vitals
+├ ○ /apple-icon.png
+├ ƒ /bilan-predictions
+├ ƒ /classements
+├ ƒ /comparateur/[kind]
+├ ƒ /competition/[slug]
+├ ƒ /competitions
+├ ƒ /comprendre-probabilites
+├ ƒ /contact
+├ ƒ /equipe/[slug]
+├ ƒ /equipe/[slug]/calendrier
+├ ƒ /equipes
+├ ƒ /favoris
+├ ○ /icon.png
+├ ƒ /joueur/[slug]
+├ ƒ /joueurs
+├ ƒ /lexique-football
+├ ƒ /live
+├ ○ /manifest.webmanifest
+├ ƒ /match/[id]
+├ ƒ /match/[id]/calendrier
+├ ƒ /match/[id]/opengraph-image
+├ ƒ /matchs
+├ ƒ /methodologie
+├ ○ /opengraph-image
+├ ƒ /parametres
+├ ƒ /recherche
+├ ƒ /robots.txt
+├ ƒ /sitemap.xml
+└ ƒ /sources-donnees
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

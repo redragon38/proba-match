@@ -1,0 +1,49 @@
+{
+  "sitemapUrls": 6856,
+  "sitemapUniqueUrls": 6856,
+  "sitemapBytes": 802635,
+  "analyzedUrls": 6856,
+  "remainingUrls": [],
+  "statusCounts": {
+    "200": 6856
+  },
+  "byType": {
+    "home": 1,
+    "matchs": 1,
+    "live": 1,
+    "equipes": 8,
+    "joueurs": 85,
+    "competitions": 1,
+    "classements": 1,
+    "analyses": 1,
+    "bilan-predictions": 1,
+    "a-propos": 1,
+    "methodologie": 1,
+    "lexique-football": 1,
+    "sources-donnees": 1,
+    "comprendre-probabilites": 1,
+    "equipe": 179,
+    "joueur": 593,
+    "competition": 8,
+    "match": 5971
+  },
+  "errors": [],
+  "redirects": [],
+  "noindex": [],
+  "canonicalMismatch": [],
+  "missingMetadata": [],
+  "duplicates": {
+    "title": [],
+    "description": [],
+    "textHash": []
+  },
+  "under100MainWords": [],
+  "over2MbCount": 994,
+  "titleOver60CharactersCount": 6528,
+  "descriptionOver160CharactersCount": 1757,
+  "htmlMedianBytes": 478139.5,
+  "httpMedianSeconds": 1.193,
+  "withoutIncomingLinkFromSitemapPages": [],
+  "maximumSitemapGraphDepth": 85
+}
+Additional internal paths: 7655
