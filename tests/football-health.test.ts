@@ -131,14 +131,14 @@ describe('Operational readiness', () => {
     });
     expect(mocks.snapshot).toHaveBeenCalledTimes(1);
   });
-  it('allows the documented daily Vercel cadence without requiring a local worker', async () => {
+  it('keeps VPS freshness and worker checks even with obsolete platform variables', async () => {
     vi.stubEnv('VERCEL', '1');
     mocks.snapshot.mockResolvedValue({ updatedAt: new Date(now) });
     mocks.sources.mockResolvedValue([
       { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 25 * 3600000) },
       { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 25 * 3600000) },
     ]);
-    expect(await footballHealth(now)).toMatchObject({ status: 'warning', issues: [] });
+    expect(await footballHealth(now)).toMatchObject({ status: 'fail', issues: expect.arrayContaining(['OPENFOOTBALL_STALE', 'ESPN_STALE']) });
   });
   it('reports quota exhaustion and refuses database errors without leaking details', async () => {
     vi.stubEnv('FOOTBALL_API_KEY', 'test-only');

@@ -61,7 +61,7 @@ describe('Data quality and publisher honesty', () => {
     expect(legalConfig({ CONTACT_EMAIL: 'javascript:alert(1)' })).toMatchObject({
       editor: null,
       contact: null,
-      host: 'Vercel',
+      host: null,
     });
     expect(
       legalConfig({ LEGAL_EDITOR_NAME: 'Actual Publisher', CONTACT_EMAIL: 'contact@example.org' }),

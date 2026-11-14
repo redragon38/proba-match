@@ -4,7 +4,7 @@ import config from '../next.config';
 beforeEach(() => {
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://proba-match.com');
-  vi.stubEnv('VERCEL_ENV', 'production');
+  vi.stubEnv('APP_ENV', 'production');
   vi.stubEnv('APP_ENV', 'production');
 });
 afterEach(() => vi.unstubAllEnvs());
@@ -41,7 +41,7 @@ describe('Security and canonical host configuration', () => {
   });
   it('adds global noindex to preview without blocking production', async () => {
     expect((await globalHeaders()).some((header) => header.key === 'X-Robots-Tag')).toBe(false);
-    vi.stubEnv('VERCEL_ENV', 'preview');
+    vi.stubEnv('APP_ENV', 'preview');
     expect(
       (await globalHeaders()).find((h) => h.key === 'Content-Security-Policy')!.value,
     ).not.toContain('upgrade-insecure-requests');
@@ -66,14 +66,8 @@ describe('Security and canonical host configuration', () => {
         permanent: true,
       });
   });
-  it('redirects the former Vercel production hostname while leaving preview hosts alone', async () => {
+  it('does not configure deployment redirects for an excluded hosting platform', async () => {
     const redirects = await config.redirects!();
-    expect(redirects).toContainEqual({
-      source: '/:path*',
-      has: [{ type: 'host', value: 'proba-match.vercel.app' }],
-      destination: 'https://proba-match.com/:path*',
-      permanent: true,
-    });
-    expect(redirects.some((r) => r.has?.some((h) => h.type === 'host' && h.value === '*.vercel.app'))).toBe(false);
+    expect(JSON.stringify(redirects)).not.toContain('vercel.app');
   });
 });

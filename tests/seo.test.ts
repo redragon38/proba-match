@@ -24,16 +24,16 @@ import { teamSummary } from '@/services/statistics';
 describe('SEO contract', () => {
   afterEach(() => vi.unstubAllEnvs());
   it('prevents preview metadata from overriding noindex and omits its public sitemap', () => {
-    vi.stubEnv('VERCEL_ENV', 'preview');
+    vi.stubEnv('APP_ENV', 'preview');
     expect(isPreviewDeployment()).toBe(true);
     expect(publicMetadata('/', true).robots).toEqual({ index: false, follow: false });
     expect(robots().sitemap).toBeUndefined();
-    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('APP_ENV', 'production');
     expect(isPreviewDeployment()).toBe(false);
     expect(robots().sitemap).toContain('/sitemap.xml');
     expect(() => siteOrigin('http://localhost:3000')).toThrow();
     expect(() => siteOrigin('https://preview.vercel.app')).toThrow();
-    expect(siteOrigin('https://proba-match.vercel.app')).toBe('https://proba-match.vercel.app');
+    expect(() => siteOrigin('https://proba-match.vercel.app')).toThrow();
     expect(siteOrigin('https://probamatch.com')).toBe('https://proba-match.com');
     vi.stubEnv('APP_ENV', 'staging');
     expect(isPreviewDeployment()).toBe(true);
@@ -42,11 +42,10 @@ describe('SEO contract', () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
     vi.stubEnv('APP_ENV', 'production');
     expect(siteOrigin()).toBe('https://proba-match.com');
-    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('APP_ENV', 'production');
     expect(siteOrigin()).toBe('https://proba-match.com');
     expect(siteOrigin('https://www.probamatch.com/')).toBe('https://proba-match.com');
     expect(() => siteOrigin('http://localhost:3000')).toThrow();
-    vi.stubEnv('VERCEL_ENV', '');
     expect(() => siteOrigin('http://localhost:3000')).toThrow();
   });
   it('normalizes one HTTPS origin and rejects credentials, paths and insecure public hosts', () => {
