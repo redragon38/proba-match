@@ -1,4 +1,3 @@
-
  RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
 
  ❯ tests/analytics-host.test.ts (2 tests | 2 failed) 7ms
@@ -36,4 +35,3 @@ TypeError: isProductionAnalyticsHost is not a function
       Tests  2 failed (2)
    Start at  19:12:45
    Duration  452ms (transform 41ms, setup 0ms, import 59ms, tests 7ms, environment 0ms)
-

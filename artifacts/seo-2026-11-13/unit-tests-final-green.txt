@@ -1,4 +1,3 @@
-
 > match-score@1.0.0 test
 > vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=60000
 
@@ -10,4 +9,3 @@
       Tests  386 passed (386)
    Start at  19:18:20
    Duration  129.04s (transform 4.94s, setup 0ms, import 20.15s, tests 63.09s, environment 20ms)
-

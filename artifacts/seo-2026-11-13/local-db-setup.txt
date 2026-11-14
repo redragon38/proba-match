@@ -1,4 +1,3 @@
-
 > match-score@1.0.0 db:migrate
 > prisma migrate deploy
 
@@ -26,7 +25,7 @@ migrations/
     └─ migration.sql
   └─ 202610060001_result_observations/
     └─ migration.sql
-      
+
 All migrations have been successfully applied.
 
 > match-score@1.0.0 test:seed

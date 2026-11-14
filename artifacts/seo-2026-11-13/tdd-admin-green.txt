@@ -1,4 +1,3 @@
-
  RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
 
 
@@ -6,4 +5,3 @@
       Tests  3 passed (3)
    Start at  18:10:59
    Duration  2.68s (transform 615ms, setup 0ms, import 1.30s, tests 303ms, environment 0ms)
-

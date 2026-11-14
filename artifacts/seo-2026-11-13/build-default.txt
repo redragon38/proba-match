@@ -1,4 +1,3 @@
-
 > match-score@1.0.0 build
 > prisma generate && next build
 
@@ -22,9 +21,9 @@ Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
   Finished TypeScript in 24.3s ...
   Collecting page data using 3 workers ...
   Generating static pages using 3 workers (0/31) ...
-  Generating static pages using 3 workers (7/31) 
-  Generating static pages using 3 workers (15/31) 
-  Generating static pages using 3 workers (23/31) 
+  Generating static pages using 3 workers (7/31)
+  Generating static pages using 3 workers (15/31)
+  Generating static pages using 3 workers (23/31)
 ✓ Generating static pages using 3 workers (31/31) in 2.8s
   Finalizing page optimization ...
 
@@ -100,4 +99,3 @@ Route (app)
 
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
-
