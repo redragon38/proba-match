@@ -20,3 +20,9 @@ derived-event-evaluation.json
 *.dump
 *.backup
 *.pgpass
+
+# Keep raw audit captures local and version the compressed evidence.
+artifacts/seo-2026-11-13/*.jsonl
+artifacts/seo-2026-11-13/local-seo-audit.json
+artifacts/seo-2026-11-13/*.png
+artifacts/seo-2026-11-13/corrections.patch

@@ -85,6 +85,25 @@ describe('SEO contract', () => {
       expect(paths.includes(`/match/${m.slug}`)).toBe(matchIndexable(m, data));
     expect(new Set(paths).size).toBe(paths.length);
   });
+  it('omits empty catalogues, thin profiles and players whose club is absent', () => {
+    const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
+    data.source = 'openfootball';
+    data.matches = [data.matches[0]];
+    data.teams = [];
+    data.competitions = [];
+    data.players = data.players.slice(0, 1);
+    data.players[0].stats.appearances = 10;
+    const paths = indexablePaths(data);
+    expect(paths).not.toContain('/equipes');
+    expect(paths).not.toContain('/competitions');
+    expect(paths).not.toContain(`/joueur/${data.players[0].slug}`);
+    expect(catalogueMetadata('/equipes', 100, 2, true, 'Paris').robots).toMatchObject({
+      index: false,
+    });
+    expect(catalogueMetadata('/equipes', 100, 2, true, 'Paris').description).toContain(
+      'Page 2 sur 5',
+    );
+  });
 });
 describe('Scoped client payloads', () => {
   const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));

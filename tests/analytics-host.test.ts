@@ -7,7 +7,12 @@ it('keeps production Analytics enabled on the canonical public hostname', () => 
 
 it('excludes localhost, previews and lookalike domains from the production property', () => {
   for (const hostname of [
-    'localhost', '127.0.0.1', '[::1]', 'proba-match.vercel.app',
-    'preview-proba-match.vercel.app', 'proba-match.com.example.org',
-  ]) expect(isProductionAnalyticsHost(hostname)).toBe(false);
+    'localhost',
+    '127.0.0.1',
+    '[::1]',
+    'proba-match.vercel.app',
+    'preview-proba-match.vercel.app',
+    'proba-match.com.example.org',
+  ])
+    expect(isProductionAnalyticsHost(hostname)).toBe(false);
 });

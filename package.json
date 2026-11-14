@@ -40,7 +40,8 @@
     "data:validate-stats": "npm run data:validate",
     "test:seed": "node --conditions=react-server --import tsx scripts/seed-e2e.ts",
     "test:load": "node --env-file-if-exists=.env scripts/load-local.mjs",
-    "models:validate": "node --import tsx scripts/validate-models.ts"
+    "models:validate": "node --import tsx scripts/validate-models.ts",
+    "test:mobile-containment": "node --test tests/browser/mobile-containment.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
@@ -59,6 +60,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.3.8",
     "prettier": "^3.7.0",

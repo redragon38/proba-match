@@ -16,7 +16,7 @@ jobs:
       DATABASE_URL: postgresql://postgres:integration-only@localhost:5432/proba_match_ci_e2e
       CRON_SECRET: ci-test-cron-secret-not-a-production-secret
       ADMIN_SECRET: ci-test-admin-secret-not-a-production-secret
-      NEXT_PUBLIC_SITE_URL: https://proba-match.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://proba-match.com
       APP_ENV: production
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +31,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: npm run test:mobile-containment
       - run: npm run db:migrate
       - run: npm run test:seed
       - run: npm run test:e2e
@@ -45,7 +46,7 @@ jobs:
             if curl -fsS http://localhost:3000/ > /dev/null; then break; fi
             sleep 1
           done
-          npm run test:seo
+          SEO_CANONICAL_ORIGIN=https://proba-match.com npm run test:seo
       - uses: actions/upload-artifact@v4
         if: always()
         with:

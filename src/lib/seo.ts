@@ -15,8 +15,7 @@ export function siteOrigin(value = process.env.NEXT_PUBLIC_SITE_URL): string {
   const production =
     process.env.VERCEL_ENV === 'production' || process.env.APP_ENV === 'production';
   const url = new URL(
-    configured ||
-      (production ? 'https://proba-match.com' : 'http://localhost:3000'),
+    configured || (production ? 'https://proba-match.com' : 'http://localhost:3000'),
   );
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   if (

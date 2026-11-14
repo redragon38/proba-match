@@ -9,7 +9,9 @@ it('makes older and cancelled fixtures reachable through HTML links on their tea
   const match = data.matches.find((m) => m.status === 'finished')!;
   const team = data.teams.find((t) => t.id === match.homeId)!;
   data.matches = Array.from({ length: 30 }, (_, i) => ({
-    ...match, id: `archive-${i}`, slug: `archive-${i}`,
+    ...match,
+    id: `archive-${i}`,
+    slug: `archive-${i}`,
     kickoff: new Date(Date.UTC(2024, 0, i + 1)).toISOString(),
   }));
   data.matches.push({ ...match, id: 'cancelled', slug: 'cancelled', status: 'cancelled' });
