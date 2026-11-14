@@ -5,13 +5,14 @@ const mocks = vi.hoisted(() => ({
   runs: vi.fn(),
   quota: vi.fn(),
   readiness: vi.fn(),
+  realtime: vi.fn(),
 }));
 vi.mock('@/database/client', () => ({
   db: {
     $queryRaw: mocks.readiness,
     cacheEntry: { findUnique: mocks.snapshot },
     dataSource: { findMany: mocks.sources },
-    syncRun: { findMany: mocks.runs },
+    syncRun: { findMany: mocks.runs, findFirst: mocks.realtime },
     apiQuota: { findUnique: mocks.quota },
   },
 }));
@@ -27,6 +28,8 @@ const now = Date.now();
 beforeEach(() => {
   vi.resetAllMocks();
   vi.stubEnv('DATABASE_URL', 'test');
+  vi.stubEnv('FOOTBALL_SCHEDULER_MODE', 'worker-loop');
+  mocks.realtime.mockResolvedValue(null);
   vi.stubEnv('VERCEL', '');
   vi.stubEnv('FOOTBALL_API_KEY', '');
   vi.stubEnv('CRON_SECRET', 'a'.repeat(32));
@@ -163,5 +166,53 @@ describe('Operational readiness', () => {
     );
     expect(response.status).toBe(503);
     expect(await response.text()).not.toContain('secret');
+  });
+});
+
+describe('VPS HTTP cron readiness', () => {
+  function cronRun(status = 'success', age = 0) {
+    vi.stubEnv('FOOTBALL_SCHEDULER_MODE', 'http-cron');
+    mocks.snapshot.mockResolvedValue(null);
+    mocks.realtime.mockResolvedValue({
+      status, startedAt: new Date(now - age), finishedAt: status === 'running' ? null : new Date(now - age),
+    });
+    mocks.sources.mockResolvedValue([
+      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 20 * 3600000) },
+      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 20 * 3600000) },
+    ]);
+  }
+  it('observes a real cron execution and the daily source cadence without inventing a worker heartbeat', async () => {
+    cronRun();
+    expect(await footballHealth(now)).toMatchObject({
+      status: 'warning', issues: [],
+      worker: { mode: 'http-cron', state: 'active', status: 'RUNNING' },
+      thresholds: { sourceMaxAgeMs: 26 * 3600000 },
+    });
+    expect(mocks.realtime).toHaveBeenCalledWith(expect.objectContaining({where: {provider: 'fotmob-live'}}));
+    expect(mocks.snapshot).not.toHaveBeenCalled();
+  });
+  it('fails closed when the cron execution is missing, old or future-dated', async () => {
+    for (const age of [16 * 60000, -1000]) {
+      cronRun('success', age);
+      expect(await footballHealth(now)).toMatchObject({status: 'fail', issues: expect.arrayContaining(['WORKER_INACTIVE'])});
+    }
+    cronRun(); mocks.realtime.mockResolvedValue(null);
+    expect(await footballHealth(now)).toMatchObject({status: 'fail', issues: expect.arrayContaining(['WORKER_INACTIVE'])});
+  });
+  it('retains stale-source failures despite a recent successful no-op cron', async () => {
+    cronRun();
+    mocks.sources.mockResolvedValue([
+      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 27 * 3600000) },
+      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 27 * 3600000) },
+    ]);
+    expect(await footballHealth(now)).toMatchObject({status:'fail',issues:expect.arrayContaining(['OPENFOOTBALL_STALE','ESPN_STALE'])});
+  });
+  it('reports a failed cron as degraded instead of presenting an active scheduler as healthy', async () => {
+    cronRun('failed');
+    expect(await footballHealth(now)).toMatchObject({warnings:expect.arrayContaining(['WORKER_DEGRADED']),worker:{state:'active',status:'DEGRADED'}});
+  });
+  it('rejects unknown scheduler modes instead of silently weakening supervision', async () => {
+    vi.stubEnv('FOOTBALL_SCHEDULER_MODE','typo');
+    await expect(footballHealth(now)).rejects.toThrow('INVALID_FOOTBALL_SCHEDULER_MODE');
   });
 });

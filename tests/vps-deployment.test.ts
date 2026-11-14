@@ -18,3 +18,11 @@ it('does not activate platform-specific runtime paths or cache headers', () => {
     );
   }
 });
+
+it('selects HTTP cron supervision explicitly for both VPS application processes', () => {
+  const compose = readFileSync('compose.production.yml','utf8');
+  for (const service of ['app','worker']) {
+    const block = compose.split(`  ${service}:`)[1].split(/\n  [a-z]+:/)[0];
+    expect(block).toMatch(/FOOTBALL_SCHEDULER_MODE: http-cron/);
+  }
+});
