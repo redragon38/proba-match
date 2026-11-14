@@ -41,7 +41,8 @@
     "test:seed": "node --conditions=react-server --import tsx scripts/seed-e2e.ts",
     "test:load": "node --env-file-if-exists=.env scripts/load-local.mjs",
     "models:validate": "node --import tsx scripts/validate-models.ts",
-    "test:mobile-containment": "node --test tests/browser/mobile-containment.mjs"
+    "test:mobile-containment": "node --test tests/browser/mobile-containment.mjs",
+    "test:scheduler-db": "node --conditions=react-server --import tsx scripts/verify-scheduler-expiry.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
