@@ -11,7 +11,6 @@ export async function GET() {
       {
         headers: {
           'Cache-Control': 'no-store',
-          'Vercel-CDN-Cache-Control': 'public, s-maxage=10, stale-while-revalidate=10',
         },
       },
     );

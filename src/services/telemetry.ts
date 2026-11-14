@@ -1,7 +1,7 @@
 import { log } from '@/lib/logger';
 type Sample = { at: number; ms: number; failed: boolean };
 const samples = new Map<string, Sample[]>();
-/** Bounded rolling diagnostics for this process, not an assertion about all Vercel instances. */
+/** Bounded rolling diagnostics for this process, not an assertion about all application processes. */
 export function recordTiming(operation: string, ms: number, failed = false) {
   if (!Number.isFinite(ms) || ms < 0 || !/^[a-zA-Z0-9_:/[\]-]{1,80}$/.test(operation)) return;
   if (!samples.has(operation) && samples.size >= 32) return;

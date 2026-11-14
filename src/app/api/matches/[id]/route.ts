@@ -11,7 +11,6 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     headers: row
       ? {
           'Cache-Control': 'public, max-age=5, stale-while-revalidate=30',
-          'Vercel-CDN-Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=${ttl}`,
         }
       : { 'Cache-Control': 'no-store' },
   });

@@ -2,12 +2,9 @@ import { createHmac } from 'node:crypto';
 import { db } from '@/database/client';
 import { WindowLimiter } from '@/lib/rate-limit';
 const local = new WindowLimiter(60, 60000);
-/** Shared PostgreSQL bucket on Vercel. Never trust a caller-supplied forwarded IP off-platform. */
-export async function allowVitalsReport(request: Request) {
-  const address =
-    process.env.VERCEL === '1'
-      ? (request.headers.get('x-vercel-forwarded-for') ?? 'unknown')
-      : 'local';
+/** Shared VPS bucket. Never trust a caller-supplied forwarded address. */
+export async function allowVitalsReport(_request: Request) {
+  const address = 'local';
   const key =
     'vitals-attempt:' +
     createHmac('sha256', process.env.CRON_SECRET ?? 'local')

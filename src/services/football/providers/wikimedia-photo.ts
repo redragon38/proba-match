@@ -52,7 +52,7 @@ export async function wikimediaPhotos(ids: string[]): Promise<Map<string, Licens
   const valid = [...new Set(ids.filter((id) => /^Q[1-9]\d{0,12}$/.test(id)))].slice(0, 30);
   const photos = new Map<string, LicensedPhoto>();
   if (!valid.length) return photos;
-  const headers = { 'User-Agent': 'ProbaMatch/1.0 (https://proba-match.vercel.app)' };
+  const headers = { 'User-Agent': 'ProbaMatch/1.0 (https://proba-match.com)' };
   const wikidata = new URL('https://www.wikidata.org/w/api.php');
   wikidata.search = new URLSearchParams({
     action: 'wbgetentities',

@@ -8,8 +8,13 @@ it('ships the VPS deployment without a competing platform scheduler', () => {
 });
 
 it('does not activate platform-specific runtime paths or cache headers', () => {
-  const files = (path: string): string[] => readdirSync(path, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(path, entry.name)) : [join(path, entry.name)]);
-  for (const path of files('src').filter(path => /\.tsx?$/.test(path))) {
-    expect(readFileSync(path, 'utf8'), path).not.toMatch(/process\.env\.VERCEL|Vercel-CDN-Cache-Control|https:\/\/proba-match\.vercel\.app/);
+  const files = (path: string): string[] =>
+    readdirSync(path, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? files(join(path, entry.name)) : [join(path, entry.name)],
+    );
+  for (const path of files('src').filter((path) => /\.tsx?$/.test(path))) {
+    expect(readFileSync(path, 'utf8'), path).not.toMatch(
+      /process\.env\.VERCEL|Vercel-CDN-Cache-Control|https:\/\/proba-match\.vercel\.app/,
+    );
   }
 });

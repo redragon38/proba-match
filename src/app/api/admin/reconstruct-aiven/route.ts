@@ -32,7 +32,7 @@ function databaseTarget() {
 function allowedEnvironment() {
   const flag = process.env.ALLOW_AIVEN_RECONSTRUCTION;
   if (flag === 'true') return true;
-  if (process.env.VERCEL_ENV === 'production' && flag === 'production') return true;
+  if (process.env.APP_ENV === 'production' && flag === 'production') return true;
   return false;
 }
 

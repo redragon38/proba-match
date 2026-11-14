@@ -138,7 +138,10 @@ describe('Operational readiness', () => {
       { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 25 * 3600000) },
       { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 25 * 3600000) },
     ]);
-    expect(await footballHealth(now)).toMatchObject({ status: 'fail', issues: expect.arrayContaining(['OPENFOOTBALL_STALE', 'ESPN_STALE']) });
+    expect(await footballHealth(now)).toMatchObject({
+      status: 'fail',
+      issues: expect.arrayContaining(['OPENFOOTBALL_STALE', 'ESPN_STALE']),
+    });
   });
   it('reports quota exhaustion and refuses database errors without leaking details', async () => {
     vi.stubEnv('FOOTBALL_API_KEY', 'test-only');

@@ -16,7 +16,6 @@ async function get(request: Request) {
       {
         headers: {
           'Cache-Control': 'private, max-age=15',
-          'Vercel-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
         },
       },
     );
@@ -29,7 +28,6 @@ async function get(request: Request) {
     {
       headers: {
         'Cache-Control': 'private, max-age=15',
-        'Vercel-CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
       },
     },
   );

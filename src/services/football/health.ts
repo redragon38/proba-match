@@ -55,8 +55,8 @@ export async function footballHealth(now = Date.now()) {
       warnings.push(`SLOW_OPERATION:${operation}`);
   }
   const worker = workerHealth(heartbeat?.payload, now);
-  // Hobby cron has a daily cadence and an hour of scheduling tolerance.
-  const maxSourceAge = process.env.VERCEL ? 26 * 3600000 : 7 * 3600000;
+  // VPS scheduler refreshes sources every six hours with one hour of tolerance.
+  const maxSourceAge = 7 * 3600000;
   if (!snapshot) issues.push('DATASET_MISSING');
   if (snapshot?.lateResults) warnings.push('OPENFOOTBALL_RESULTS_LATE');
   if (
@@ -82,8 +82,8 @@ export async function footballHealth(now = Date.now()) {
     )
   )
     issues.push('ESPN_STALE');
-  if (!process.env.VERCEL && worker.state !== 'active') issues.push('WORKER_INACTIVE');
-  if (!process.env.VERCEL && worker.status === 'DEGRADED') warnings.push('WORKER_DEGRADED');
+  if (worker.state !== 'active') issues.push('WORKER_INACTIVE');
+  if (worker.status === 'DEGRADED') warnings.push('WORKER_DEGRADED');
   const providers = ['openfootball', 'api-football', 'espn', 'espn-players', 'thesportsdb'];
   const providerStatus = Object.fromEntries(
     providers.map((provider) => {
@@ -130,10 +130,7 @@ export async function footballHealth(now = Date.now()) {
     if (!remaining) warnings.push('SECONDARY_QUOTA_EXHAUSTED');
     const secondaryRun = latest.find((r) => r.provider === 'api-football');
     if (!secondaryRun) warnings.push('SECONDARY_SYNC_MISSING');
-    else if (
-      now - (secondaryRun.finishedAt ?? secondaryRun.startedAt).getTime() >
-      (process.env.VERCEL ? maxSourceAge : 5 * 60000)
-    )
+    else if (now - (secondaryRun.finishedAt ?? secondaryRun.startedAt).getTime() > 5 * 60000)
       warnings.push('SECONDARY_SYNC_LATE');
   }
   return {
@@ -155,7 +152,7 @@ export async function footballHealth(now = Date.now()) {
     cache: cache.stats(),
     telemetry,
     datasetUpdatedAt: snapshot?.updatedAt.toISOString() ?? null,
-    worker: process.env.VERCEL ? { state: 'external_scheduler' } : worker,
+    worker: worker,
     sources,
     recentRuns: latest,
     secondary: { configured: secondaryEnabled, remaining },

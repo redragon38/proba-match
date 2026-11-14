@@ -16,7 +16,7 @@ export function legalConfig(env: Record<string, string | undefined> = process.en
     address: text('LEGAL_EDITOR_ADDRESS'),
     contact,
     registration: text('LEGAL_REGISTRATION'),
-    host: text('LEGAL_HOST_NAME') ?? 'Vercel',
+    host: text('LEGAL_HOST_NAME'),
     hostAddress: text('LEGAL_HOST_ADDRESS'),
     retention: text('LEGAL_LOG_RETENTION'),
   };

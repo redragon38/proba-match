@@ -85,11 +85,7 @@ export default async function Page() {
     openScopes().map((scope) => `openfootball:${scope.league}:${scope.season}`),
   );
   const sources = extra?.[0].filter((source) => scopeIds.has(source.id)) ?? [];
-  const syncLate = openSyncLate(
-    sources,
-    scopeIds.size,
-    process.env.VERCEL ? 20 * 3600000 : 5 * 60000,
-  );
+  const syncLate = openSyncLate(sources, scopeIds.size, 5 * 60000);
   return (
     <div className="page">
       <span className="eyebrow">OBSERVABILITÉ</span>
@@ -109,11 +105,8 @@ export default async function Page() {
       <AdminControls />
       <SectionTitle title="Synchronisation automatique" />
       <p className="data-note">
-        Lecture de la base toutes les 30 secondes. OpenFootball :{' '}
-        {process.env.VERCEL
-          ? 'contrôle quotidien par cron'
-          : 'contrôle serveur toutes les 6 heures'}
-        .
+        Lecture de la base toutes les 30 secondes. OpenFootball : contrôle serveur toutes les 6
+        heures .
       </p>
       {(syncLate || worker.status === 'DEGRADED') && (
         <p className="warning" role="status">

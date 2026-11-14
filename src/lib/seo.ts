@@ -6,14 +6,13 @@ import { validResult } from '@/prediction-engine/availability';
 
 /** One origin for metadata, JSON-LD, robots and sitemap; never trust a request Host. */
 export function siteOrigin(value = process.env.NEXT_PUBLIC_SITE_URL): string {
-  // Existing Vercel projects may still carry the former public-origin variable.
+  // Normalize the former custom domain to the current public origin.
   const configured = ['https://probamatch.com', 'https://www.probamatch.com'].includes(
     value?.replace(/\/$/, '') ?? '',
   )
     ? 'https://proba-match.com'
     : value;
-  const production =
-    process.env.VERCEL_ENV === 'production' || process.env.APP_ENV === 'production';
+  const production = process.env.APP_ENV === 'production';
   const url = new URL(
     configured || (production ? 'https://proba-match.com' : 'http://localhost:3000'),
   );
@@ -25,9 +24,8 @@ export function siteOrigin(value = process.env.NEXT_PUBLIC_SITE_URL): string {
     url.search ||
     url.hash ||
     (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) ||
-    (production &&
-      (local ||
-        (url.hostname.endsWith('.vercel.app') && url.hostname !== 'proba-match.vercel.app')))
+    url.hostname.endsWith('.vercel.app') ||
+    (production && local)
   ) {
     throw new Error(
       'NEXT_PUBLIC_SITE_URL must be an HTTPS origin (HTTP is allowed only on localhost).',

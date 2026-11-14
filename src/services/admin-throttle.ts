@@ -2,12 +2,9 @@ import { createHmac } from 'node:crypto';
 import { db } from '@/database/client';
 import { WindowLimiter } from '@/lib/rate-limit';
 const local = new WindowLimiter();
-export async function allowAdminAttempt(request: Request) {
-  // Only trust the platform-owned address header on Vercel. Other hosts share a global bucket.
-  const address =
-    process.env.VERCEL === '1'
-      ? (request.headers.get('x-vercel-forwarded-for') ?? 'unknown')
-      : 'local';
+export async function allowAdminAttempt(_request: Request) {
+  // The VPS uses a shared bucket; forwarded addresses are not trusted.
+  const address = 'local';
   const key =
     'admin-attempt:' +
     createHmac('sha256', process.env.ADMIN_SECRET ?? 'local-demo')
