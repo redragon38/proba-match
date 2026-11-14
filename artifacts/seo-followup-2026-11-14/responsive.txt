@@ -1,0 +1,6 @@
+{
+  "views": 280,
+  "interactions": 14,
+  "playerAvailable": true,
+  "failures": []
+}

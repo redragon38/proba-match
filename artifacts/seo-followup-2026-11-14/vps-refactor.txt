@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  11:57:44
+   Duration  8.47s (transform 1.11s, setup 0ms, import 2.59s, tests 1.33s, environment 1ms)

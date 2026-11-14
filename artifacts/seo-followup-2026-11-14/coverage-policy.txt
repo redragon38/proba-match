@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+   Start at  12:01:17
+   Duration  12.32s (transform 739ms, setup 0ms, import 1.22s, tests 622ms, environment 1ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |    81.81 |     100 |     100 |
+ ...rity-policy.ts |     100 |    77.77 |     100 |     100 | 6-10
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 2/2 )
+Branches     : 81.81% ( 9/11 )
+Functions    : 100% ( 2/2 )
+Lines        : 100% ( 2/2 )
+================================================================================

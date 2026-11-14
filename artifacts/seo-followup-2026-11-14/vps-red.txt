@@ -1,0 +1,373 @@
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/seo.test.ts (11 tests | 1 failed) 1311ms
+     × prevents preview metadata from overriding noindex and omits its public sitemap 280ms
+ ❯ tests/football-health.test.ts (7 tests | 1 failed) 459ms
+     × keeps VPS freshness and worker checks even with obsolete platform variables 43ms
+ ❯ tests/data-quality.test.ts (5 tests | 1 failed) 126ms
+     × does not invent a legal identity and rejects an invalid contact 64ms
+ ❯ tests/security-headers.test.ts (5 tests | 1 failed) 27ms
+     × does not configure deployment redirects for an excluded hosting platform 12ms
+ ❯ tests/vps-deployment.test.ts (2 tests | 2 failed) 48ms
+   × ships the VPS deployment without a competing platform scheduler 24ms
+   × does not activate platform-specific runtime paths or cache headers 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/data-quality.test.ts > Data quality and publisher honesty > does not invent a legal identity and rejects an invalid contact
+AssertionError: expected { editor: null, director: null, …(6) } to match object { editor: null, contact: null, …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "contact": null,
+    "editor": null,
+-   "host": null,
++   "host": "Vercel",
+  }
+
+ ❯ tests/data-quality.test.ts:61:67
+     59|   it('does not invent a legal identity and rejects an invalid contact'…
+     60|     expect(legalConfig({})).toMatchObject({ contact: 'probamatch@gmail…
+     61|     expect(legalConfig({ CONTACT_EMAIL: 'javascript:alert(1)' })).toMa…
+       |                                                                   ^
+     62|       editor: null,
+     63|       contact: null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/football-health.test.ts > Operational readiness > keeps VPS freshness and worker checks even with obsolete platform variables
+AssertionError: expected { Object (status, issues, ...) } to match object { status: 'fail', …(1) }
+(35 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": [
+-     "OPENFOOTBALL_STALE",
+-     "ESPN_STALE",
+-   ],
+-   "status": "fail",
++   "issues": [],
++   "status": "warning",
+  }
+
+ ❯ tests/football-health.test.ts:141:39
+    139|       { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 25 * 36000…
+    140|     ]);
+    141|     expect(await footballHealth(now)).toMatchObject({ status: 'fail', …
+       |                                       ^
+    142|   });
+    143|   it('reports quota exhaustion and refuses database errors without lea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/security-headers.test.ts > Security and canonical host configuration > does not configure deployment redirects for an excluded hosting platform
+AssertionError: expected '[{"source":"/:path*","has":[{"type":"…' not to contain 'vercel.app'
+
+Expected: "vercel.app"
+Received: "[{"source":"/:path*","has":[{"type":"host","value":"probamatch.com"}],"destination":"https://proba-match.com/:path*","permanent":true},{"source":"/:path*","has":[{"type":"host","value":"www.probamatch.com"}],"destination":"https://proba-match.com/:path*","permanent":true},{"source":"/:path*","has":[{"type":"host","value":"proba-match.vercel.app"}],"destination":"https://proba-match.com/:path*","permanent":true}]"
+
+ ❯ tests/security-headers.test.ts:71:43
+     69|   it('does not configure deployment redirects for an excluded hosting …
+     70|     const redirects = await config.redirects!();
+     71|     expect(JSON.stringify(redirects)).not.toContain('vercel.app');
+       |                                           ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/seo.test.ts > SEO contract > prevents preview metadata from overriding noindex and omits its public sitemap
+AssertionError: expected [Function] to throw an error
+ ❯ tests/seo.test.ts:36:64
+     34|     expect(() => siteOrigin('http://localhost:3000')).toThrow();
+     35|     expect(() => siteOrigin('https://preview.vercel.app')).toThrow();
+     36|     expect(() => siteOrigin('https://proba-match.vercel.app')).toThrow…
+       |                                                                ^
+     37|     expect(siteOrigin('https://probamatch.com')).toBe('https://proba-m…
+     38|     vi.stubEnv('APP_ENV', 'staging');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/vps-deployment.test.ts > ships the VPS deployment without a competing platform scheduler
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/vps-deployment.test.ts:7:37
+      5| it('ships the VPS deployment without a competing platform scheduler', …
+      6|   expect(existsSync('compose.production.yml')).toBe(true);
+      7|   expect(existsSync('vercel.json')).toBe(false);
+       |                                     ^
+      8| });
+      9|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/vps-deployment.test.ts > does not activate platform-specific runtime paths or cache headers
+AssertionError: src/app/admin/page.tsx: expected 'import Link from \'next/link\';\nimpo…' not to match /process\.env\.VERCEL|Vercel-CDN-Cach…/\
+
+- Expected:
+/process\.env\.VERCEL|Vercel-CDN-Cache-Control|https:\/\/proba-match\.vercel\.app/
+
++ Received:
+"import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { verifyAdminSession } from '@/lib/auth';
+import { db } from '@/database/client';
+import { AdminLogin, AdminControls } from '@/features/admin/admin-panel';
+import { Metric, SectionTitle } from '@/components/ui';
+import { MODEL_VERSION } from '@/prediction-engine';
+import { DataControls } from '@/features/admin/data-controls';
+import { secondaryBudget } from '@/services/football/quota';
+import { workerHealth } from '@/services/football/worker-health';
+import { openScopes } from '@/services/football/openfootball-sync';
+import { openSyncLate } from '@/services/football/worker-loop';
+export const metadata = { title: 'Administration', robots: { index: false, follow: false } };
+export default async function Page() {
+  const allowed = verifyAdminSession((await cookies()).get('ms-admin')?.value);
+  if (!allowed)
+    return (
+      <div className=\"page\">
+        <span className=\"eyebrow\">ACCÈS PROTÉGÉ</span>
+        <h1>Administration</h1>
+        <AdminLogin />
+      </div>
+    );
+  let state: {
+    matches: number;
+    cache: number;
+    requests: number;
+    competitions: number;
+    teams: number;
+    players: number;
+    latestPrediction: Date | null;
+    runs: {
+      id: string;
+      startedAt: Date;
+      finishedAt: Date | null;
+      provider: string;
+      status: string;
+      requests: number;
+      matches: number;
+      errorCode: string | null;
+    }[];
+  } | null = null;
+  try {
+    if (process.env.DATABASE_URL) {
+      const [matches, cache, quota, competitions, runs, teams, players, latestPrediction] =
+        await Promise.all([
+          db.match.count(),
+          db.cacheEntry.count(),
+          db.apiQuota.findUnique({ where: { day: new Date().toISOString().slice(0, 10) } }),
+          db.competition.count(),
+          db.syncRun.findMany({ orderBy: { startedAt: 'desc' }, take: 20 }),
+          db.team.count(),
+          db.player.count(),
+          db.prediction.findFirst({ orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
+        ]);
+      state = {
+        matches,
+        cache,
+        requests: quota?.count ?? 0,
+        competitions,
+        runs,
+        teams,
+        players,
+        latestPrediction: latestPrediction?.createdAt ?? null,
+      };
+    }
+  } catch {
+    /* Show the actual missing state. */
+  }
+  const extra = process.env.DATABASE_URL
+    ? await Promise.all([
+        db.dataSource.findMany({ orderBy: { id: 'asc' } }),
+        db.mappingIssue.findMany({ where: { resolvedAt: null }, take: 100 }),
+        db.team.findMany({ select: { id: true, name: true }, orderBy: { name: 'asc' } }),
+        db.season.count(),
+        db.syncRun.findFirst({
+          where: { provider: 'api-football', requests: { gt: 0 } },
+          orderBy: { startedAt: 'desc' },
+        }),
+        db.cacheEntry.findUnique({ where: { key: 'football:worker' }, select: { payload: true } }),
+      ]).catch(() => null)
+    : null;
+  const worker = workerHealth(extra?.[5]?.payload);
+  const scopeIds = new Set(
+    openScopes().map((scope) => `openfootball:${scope.league}:${scope.season}`),
+  );
+  const sources = extra?.[0].filter((source) => scopeIds.has(source.id)) ?? [];
+  const syncLate = openSyncLate(
+    sources,
+    scopeIds.size,
+    process.env.VERCEL ? 20 * 3600000 : 5 * 60000,
+  );
+  return (
+    <div className=\"page\">
+      <span className=\"eyebrow\">OBSERVABILITÉ</span>
+      <h1>Les coulisses de Proba Match.</h1>
+      <Link href=\"/admin/performance-modele\">Performance du modèle</Link>
+      <p className=\"data-note\">
+        Fournisseur : OpenFootball +{' '}
+        {process.env.FOOTBALL_API_KEY ? 'API-Football configuré' : 'aucune API secondaire'} ·
+        Version : {MODEL_VERSION}
+      </p>
+      <div className=\"metrics\">
+        <Metric label=\"Matchs synchronisés\" value={state?.matches ?? 'Non disponible'} />
+        <Metric label=\"Requêtes aujourd’hui (UTC)\" value={state?.requests ?? 'Non disponible'} />
+        <Metric label=\"Entrées de cache\" value={state?.cache ?? 'Non disponible'} />
+        <Metric label=\"Compétitions\" value={state?.competitions ?? 'Non disponible'} />
+      </div>
+      <AdminControls />
+      <SectionTitle title=\"Synchronisation automatique\" />
+      <p className=\"data-note\">
+        Lecture de la base toutes les 30 secondes. OpenFootball :{' '}
+        {process.env.VERCEL
+          ? 'contrôle quotidien par cron'
+          : 'contrôle serveur toutes les 6 heures'}
+        .
+      </p>
+      {(syncLate || worker.status === 'DEGRADED') && (
+        <p className=\"warning\" role=\"status\">
+          Synchronisation en retard. Consultez les dernières tentatives et les sources ci-dessous.
+        </p>
+      )}
+      <div className=\"metrics three\">
+        <Metric
+          label=\"Worker\"
+          value={
+            worker.state === 'active'
+              ? 'Actif'
+              : worker.state === 'late'
+                ? 'En retard'
+                : 'Non détecté'
+          }
+          note={
+            worker.state === 'active'
+              ? 'Signal de vie reçu depuis moins de 2 minutes'
+              : 'Vérifier le planificateur et les journaux du serveur'
+          }
+        />
+        <Metric
+          label=\"Dernier contrôle\"
+          value={worker.checkedAt ? new Date(worker.checkedAt).toLocaleString('fr-FR') : 'Aucun'}
+          note=\"Cette page se met à jour toutes les 30 secondes\"
+        />
+        <Metric
+          label=\"Prochain contrôle OpenFootball\"
+          value={
+            worker.nextOpen ? new Date(worker.nextOpen).toLocaleString('fr-FR') : 'Non disponible'
+          }
+          note={
+            process.env.FOOTBALL_API_KEY
+              ? `Secondaire : ${worker.secondaryStatus ?? 'non détecté'}`
+              : 'Live externe désactivé : clé non configurée'
+          }
+        />
+      </div>
+      <div className=\"metrics three\">
+        <Metric label=\"Saisons en base\" value={extra?.[3] ?? 'Non disponible'} />
+        <Metric
+          label=\"Quota secondaire restant\"
+          value={state ? Math.max(0, secondaryBudget() - state.requests) : 'Non disponible'}
+          note={`Limite : ${secondaryBudget()} / jour UTC`}
+        />
+        <Metric
+          label=\"Dernier appel secondaire (job)\"
+          value={extra?.[4]?.startedAt.toLocaleString('fr-FR') ?? 'Aucun'}
+        />
+      </div>
+      <DataControls issues={extra?.[1] ?? []} teams={extra?.[2] ?? []} />
+      <SectionTitle title=\"Sources OpenFootball importées\" />
+      <ul>
+        {extra?.[0].map((source) => (
+          <li key={source.id}>
+            {source.id} · {source.lastSyncedAt?.toLocaleString('fr-FR') ?? 'Jamais synchronisé'} ·{' '}
+            {source.license}
+          </li>
+        ))}
+      </ul>
+      <p className=\"data-note\">
+        Cache partagé PostgreSQL + cache mémoire de lecture. Le taux de succès du cache n’est pas
+        instrumenté.
+      </p>
+      <div className=\"metrics three\">
+        <Metric label=\"Équipes\" value={state?.teams ?? 'Non disponible'} />
+        <Metric label=\"Joueurs\" value={state?.players ?? 'Non disponible'} />
+        <Metric
+          label=\"Dernière prédiction enregistrée\"
+          value={state?.latestPrediction?.toLocaleString('fr-FR') ?? 'Non disponible'}
+        />
+      </div>
+      <SectionTitle title=\"Dernières synchronisations\" />
+      {state ? (
+        <div
+          className=\"card data-table\"
+          tabIndex={0}
+          role=\"region\"
+          aria-label=\"Tableau de statistiques\"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>État</th>
+                <th>Source</th>
+                <th>Requêtes</th>
+                <th>Éléments importés</th>
+                <th>Durée</th>
+                <th>Code d’erreur</th>
+              </tr>
+            </thead>
+            <tbody>
+              {state.runs.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.startedAt.toLocaleString('fr-FR')}</td>
+                  <td>{r.status}</td>
+                  <td>{r.provider}</td>
+                  <td>{r.requests}</td>
+                  <td>{r.matches}</td>
+                  <td>
+                    {r.finishedAt
+                      ? `${Math.round((r.finishedAt.getTime() - r.startedAt.getTime()) / 1000)} s`
+                      : 'En cours'}
+                  </td>
+                  <td>{r.errorCode ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className=\"warning\">Base de données non configurée ou indisponible.</p>
+      )}
+    </div>
+  );
+}
+"
+
+ ❯ tests/vps-deployment.test.ts:13:50
+     11|   const files = (path: string): string[] => readdirSync(path, { withFi…
+     12|   for (const path of files('src').filter(path => /\.tsx?$/.test(path))…
+     13|     expect(readFileSync(path, 'utf8'), path).not.toMatch(/process\.env…
+       |                                                  ^
+     14|   }
+     15| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  6 failed | 24 passed (30)
+   Start at  11:53:06
+   Duration  18.54s (transform 3.75s, setup 0ms, import 5.93s, tests 1.97s, environment 1ms)

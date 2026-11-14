@@ -1,0 +1,184 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T11:09:04.910Z","code":"UNEXPECTED_ERROR","runId":"cmwgaz9cb0001vwoxzwxa56k7"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:09:04.971Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:09:04.983Z","durationMs":12}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:09:04.997Z","durationMs":13,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:09:05.850Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T11:09:12.290Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:09:12.315Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:09:12.317Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:09:12.319Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:09:12.737Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:09:12.765Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:09:12.770Z","durationMs":5}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:09:12.775Z","durationMs":5,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:09:13.242Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:44.047Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:44.054Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:44.064Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:44.070Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:44.073Z","count":5}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:09:45.087Z","count":6}
+{"event":"SECONDARY_API_LIMIT_REACHED","at":"2026-11-14T11:09:52.728Z"}
+{"event":"SYNC_MATCH_FAILED","at":"2026-11-14T11:09:52.743Z","code":"SECONDARY_UNAVAILABLE"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:09:52.888Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:09:52.897Z","durationMs":9}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:09:52.901Z","durationMs":3,"count":1}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T11:09:52.903Z","code":"provider:openfootball_transport","durationMs":0,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FAILED","at":"2026-11-14T11:09:52.903Z","code":"INVALID_SOURCE_DATA"}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:09:52.903Z","count":0}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:09:53.670Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:09:53.672Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:09:53.675Z","durationMs":3,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:09:54.007Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:10:08.895Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:10:08.902Z","durationMs":5}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:10:08.907Z","durationMs":4,"count":2}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:10:09.237Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:10:16.711Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:10:16.742Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:10:16.786Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:10:17.077Z","count":4}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: 'Integration Player', exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('heading', { name: 'Integration Player', exact: true }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: 'Integration Player', exact: true })
+
+    at captureRawStack (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright-core/lib/coreBundle.js:8588:17)
+    at callMatcherAsStep (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright/lib/matchers/expect.js:13310:57)
+    at Object.toBeVisible (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright/lib/matchers/expect.js:13302:23)
+    at <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:564:86) {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByRole('heading', { name: 'Integration Player', exact: true })\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByRole('heading', { name: 'Integration Player', exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByRole('heading', { name: 'Integration Player', exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByRole('heading', { name: 'Integration Player', exact: true }) with timeout 5000ms`,
+      "  - waiting for getByRole('heading', { name: 'Integration Player', exact: true })"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- link "Aller au contenu":\n' +
+      '  - /url: "#main"\n' +
+      '- banner:\n' +
+      '  - link "Proba Match — Accueil":\n' +
+      '    - /url: /\n' +
+      '    - img "Proba Match"\n' +
+      '  - button "Rechercher une équipe, un joueur ou un match"\n' +
+      '  - button "Changer le thème"\n' +
+      '  - button "Ouvrir le menu"\n' +
+      '- main:\n' +
+      '  - strong: Données football\n' +
+      '  - text: Catalogue publié le 14/11/2026 12:10:09 ; chaque donnée peut avoir une date de vérification différente.\n' +
+      '  - group: Informations sur la couverture des données\n' +
+      '  - paragraph: Le périmètre exact de saison et de compétition de ces compteurs n’est pas confirmé. Ils ne sont pas utilisés dans les classements de compétition.\n' +
+      '  - navigation "Fil d’Ariane":\n' +
+      '    - link "Accueil":\n' +
+      '      - /url: /\n' +
+      '    - link "Joueurs":\n' +
+      '      - /url: /joueurs\n' +
+      '    - link "Integration Player 1":\n' +
+      '      - /url: /joueur/integration-player-1-5ce69e04\n' +
+      '  - text: IP Non disponible · N° 10\n' +
+      '  - heading "Integration Player 1" [level=1]\n' +
+      '  - paragraph: Âge non disponible · Nationalité non disponible\n' +
+      '  - link "Integration Home":\n' +
+      '    - /url: /equipe/integration-home-ad4a7aa9\n' +
+      '  - button "Ajouter Integration Player 1 aux favoris"\n' +
+      '  - text: Minutes jouées\n' +
+      '  - strong: Non disponible\n' +
+      '  - text: Buts\n' +
+      '  - strong: Non disponible\n' +
+      '  - text: Passes décisives\n' +
+      '  - strong: Non disponible\n' +
+      '  - text: Indice de performance calculé\n' +
+      '  - strong: Données insuffisantes\n' +
+      '  - text: Heuristique adaptée au poste\n' +
+      '  - heading "La forme match après match" [level=2]\n' +
+      '  - paragraph: Aucune série de notes individuelles disponible.\n' +
+      '  - heading "Statistiques disponibles" [level=2]\n' +
+      '  - region "Tableau de statistiques":\n' +
+      '    - table:\n' +
+      '      - rowgroup:\n' +
+      '        - row "Indicateur Valeur":\n' +
+      '          - columnheader "Indicateur"\n' +
+      '          - columnheader "Valeur"\n' +
+      '      - rowgroup\n' +
+      '  - paragraph: 20 indicateurs non transmis par la source sont regroupés ici plutôt que remplacés par zéro.\n' +
+      '  - heading "Historique saison par saison" [level=2]\n' +
+      '  - paragraph: Historique non disponible. Les statistiques affichées décrivent uniquement le dernier relevé du fournisseur ou le scénario de démonstration.\n' +
+      '  - complementary:\n' +
+      '    - heading "Profil" [level=2]\n' +
+      '    - strong: Taille\n' +
+      '    - paragraph: Non disponible\n' +
+      '    - strong: Pied préféré\n' +
+      '    - paragraph: Non disponible\n' +
+      '    - strong: Note moyenne de la source\n' +
+      '    - paragraph: Non disponible\n' +
+      '    - paragraph: L’indice de performance est un calcul Proba Match, distinct de la note du fournisseur. Il décrit les observations disponibles ; il ne prédit pas une performance future.\n' +
+      '    - link "Comparer ce joueur":\n' +
+      '      - /url: /comparateur/joueurs?a=5ce69e04-33bc-8b62-bf06-22333a2f2e5a\n' +
+      '  - text: © 2026 Proba Match · Le football, éclairé par les données.\n' +
+      '  - navigation:\n' +
+      '    - link "À propos":\n' +
+      '      - /url: /a-propos\n' +
+      '    - link "Méthodologie":\n' +
+      '      - /url: /methodologie\n' +
+      '    - link "Analyses":\n' +
+      '      - /url: /analyses\n' +
+      '    - link "Bilan des prédictions":\n' +
+      '      - /url: /bilan-predictions\n' +
+      '    - link "Comprendre les probabilités":\n' +
+      '      - /url: /comprendre-probabilites\n' +
+      '    - link "Lexique football":\n' +
+      '      - /url: /lexique-football\n' +
+      '    - link "Sources des données":\n' +
+      '      - /url: /sources-donnees\n' +
+      '    - link "Confidentialité":\n' +
+      '      - /url: /confidentialite\n' +
+      '    - link "Cookies":\n' +
+      '      - /url: /cookies\n' +
+      '    - link "Mentions légales":\n' +
+      '      - /url: /mentions-legales\n' +
+      '    - link "Contact":\n' +
+      '      - /url: /contact\n' +
+      '  - paragraph: Les projections présentées sont des estimations statistiques et ne garantissent aucun résultat sportif.\n' +
+      '- navigation "Navigation mobile":\n' +
+      '  - link "Accueil":\n' +
+      '    - /url: /\n' +
+      '  - link "Matchs":\n' +
+      '    - /url: /matchs\n' +
+      '  - link "Direct":\n' +
+      '    - /url: /live\n' +
+      '  - link "Recherche":\n' +
+      '    - /url: /recherche\n' +
+      '  - button "Ouvrir le menu Plus": Plus\n' +
+      '- alert'
+  }
+}
+
+Node.js v24.15.0

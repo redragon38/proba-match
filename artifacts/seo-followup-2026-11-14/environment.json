@@ -1,0 +1,6 @@
+{
+  "platform": "Darwin",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "dockerAvailable": false
+}

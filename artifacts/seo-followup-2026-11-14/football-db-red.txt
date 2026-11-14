@@ -1,0 +1,15 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T11:01:44.236Z","code":"ERR_ASSERTION","runId":"cmwgaptal0000vw2g8f8ysbn0"}
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/services/football/jobs.ts:74
+    throw new Error('SYNC_FAILED');
+          ^
+
+Error: SYNC_FAILED
+    at footballJob (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/services/football/jobs.ts:74:11)
+    at async <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:126:3)
+
+Node.js v24.15.0

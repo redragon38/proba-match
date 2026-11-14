@@ -1,0 +1,35 @@
+{
+  "snapshot": "2026-11-14T11:01:57.262Z",
+  "base": "http://localhost:3097",
+  "pages": 599,
+  "checks": 8987,
+  "statusCounts": {
+    "PASS": 8986,
+    "WARNING": 1,
+    "FAIL": 0
+  },
+  "links": {
+    "discovered": 3213,
+    "additionalChecked": 2615,
+    "broken": [],
+    "redirects": []
+  },
+  "browserViews": 18,
+  "browserErrors": 0,
+  "browserOverflows": 0,
+  "axeViolations": 0,
+  "maximumHtml": {
+    "path": "/",
+    "bytes": 257311
+  },
+  "bilanHtmlBytes": 86988,
+  "indexableWithinLocalPages": 589,
+  "unreachableIndexableWithinLocalGraph": [],
+  "maximumIndexableDepthWithinLocalGraph": 3,
+  "browserMeasurementsAreLabOnly": true,
+  "lab": {
+    "lcp": 1044,
+    "cls": 5.698005698005699e-05,
+    "jsBytes": 184807
+  }
+}

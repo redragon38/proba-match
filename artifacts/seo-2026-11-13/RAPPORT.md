@@ -1,5 +1,6 @@
 # Audit SEO technique — Proba Match — 13 novembre 2026
 
+> Mise à jour du 14 novembre : voir [le complément](../seo-followup-2026-11-14/RAPPORT.md). Les dépendances ont été corrigées et Vercel est exclu du projet sur instruction de l’utilisateur. Les constats de ce rapport restent un instantané historique, pas la liste actuelle des tâches ouvertes.
 Les problèmes concrets portent surtout sur le volume du HTML et la profondeur de navigation. Le contrôle public ne montre pas de blocage général par robots, noindex ou canonical. Les corrections sont locales, sur `audit/seo-technique-2026-11-13`, à partir de `fc9214f`. Rien n'a été déployé ou poussé vers GitHub.
 
 **6 856 URL du sitemap ont été analysées, ainsi que 1 505 autres pages HTML internes : 8 361 URL distinctes.** Toutes ont finalement répondu en HTTP 200. Quatre premières requêtes ont expiré à 40 secondes ; les quatre relances ont réussi. Ces délais ne permettent pas, sans journaux serveur, de distinguer une cause réseau, locale ou côté hébergement.

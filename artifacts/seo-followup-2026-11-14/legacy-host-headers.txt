@@ -1,0 +1,9 @@
+HTTP/2 402
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain; charset=utf-8
+date: Sat, 14 Nov 2026 10:36:45 GMT
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-vercel-error: DEPLOYMENT_DISABLED
+x-vercel-id: fra1::7tnmc-1794652605394-0104356926b1
+content-length: 78

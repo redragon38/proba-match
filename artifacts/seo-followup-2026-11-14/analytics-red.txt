@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/analytics-policy.test.ts (1 test | 1 failed) 11ms
+   × allows regional Analytics measurements without enabling advertising beacons 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/analytics-policy.test.ts > allows regional Analytics measurements without enabling advertising beacons
+AssertionError: expected [ '\'self\'', …(4) ] to include 'https://*.analytics.google.com'
+ ❯ tests/analytics-policy.test.ts:9:37
+      7|     const [key, ...sources] = value.split(' '); return [key, sources];
+      8|   }));
+      9|   expect(directives['connect-src']).toContain('https://*.analytics.goo…
+       |                                     ^
+     10|   expect(directives['img-src']).toContain('https://*.google-analytics.…
+     11|   expect(analyticsPrivacyConfig()).toEqual({ allow_google_signals: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:29:48
+   Duration  1.62s (transform 170ms, setup 0ms, import 201ms, tests 11ms, environment 0ms)

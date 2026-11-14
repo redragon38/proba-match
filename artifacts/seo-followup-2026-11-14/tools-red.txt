@@ -1,0 +1,52 @@
+
+ RUN  v4.1.11 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/dependency-security.test.ts (3 tests | 2 failed) 47ms
+   × does not retain the vulnerable glob implementation in development tools 13ms
+   × uses the patched Vitest mocker and matching coverage plugin 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/dependency-security.test.ts > does not retain the vulnerable glob implementation in development tools
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/dependency-security.test.ts:20:109
+     18|     if (!path.endsWith('/minimatch')) continue;
+     19|     const version = (entry as { version: string }).version.split('.').…
+     20|     expect(version[0] < 7 || version[0] > 11 || (version[0] === 11 && …
+       |                                                                                                             ^
+     21|   }
+     22| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/dependency-security.test.ts > uses the patched Vitest mocker and matching coverage plugin
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/dependency-security.test.ts:27:80
+     25|   const lock = JSON.parse(readFileSync(new URL('../package-lock.json',…
+     26|   const v = lock.packages['node_modules/@vitest/mocker'].version.split…
+     27|   expect(v[0] > 4 || (v[0] === 4 && (v[1] > 1 || (v[1] === 1 && v[2] >…
+       |                                                                                ^
+     28|   expect(lock.packages['node_modules/@vitest/coverage-v8'].version).to…
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  11:34:50
+   Duration  596ms (transform 49ms, setup 0ms, import 80ms, tests 47ms, environment 0ms)

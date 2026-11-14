@@ -1,0 +1,14 @@
+next.config.ts 352ms (unchanged)
+src/lib/deployment.ts 33ms (unchanged)
+src/lib/seo.ts 396ms (unchanged)
+src/lib/legal.ts 17ms (unchanged)
+src/services/admin-throttle.ts 15ms (unchanged)
+src/services/vitals-limit.ts 22ms (unchanged)
+src/services/football/jobs.ts 57ms (unchanged)
+src/database/client.ts 12ms
+src/services/football/health.ts 107ms
+src/app/admin/page.tsx 184ms
+tests/vps-deployment.test.ts 16ms
+tests/seo.test.ts 132ms (unchanged)
+tests/security-headers.test.ts 41ms (unchanged)
+tests/football-health.test.ts 73ms

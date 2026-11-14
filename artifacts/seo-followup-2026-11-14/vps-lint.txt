@@ -1,0 +1,15 @@
+
+> match-score@1.0.0 lint
+> eslint .
+
+
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/app/api/matches/[id]/route.ts
+  8:9  warning  'ttl' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/services/admin-throttle.ts
+  5:41  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/services/vitals-limit.ts
+  6:41  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)

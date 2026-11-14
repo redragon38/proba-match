@@ -1,0 +1,6 @@
+
+> match-score@1.0.0 test:seed
+> node --conditions=react-server --import tsx scripts/seed-e2e.ts
+
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T10:57:15.772Z","code":"prediction:compute","durationMs":2626,"count":0}
+{"status":"PASS","fixtures":288,"players":256,"scope":"isolated_test_database"}

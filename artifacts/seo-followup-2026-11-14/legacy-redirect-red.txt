@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/security-headers.test.ts (5 tests | 1 failed) 23ms
+     × redirects the former Vercel production hostname while leaving preview hosts alone 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/security-headers.test.ts > Security and canonical host configuration > redirects the former Vercel production hostname while leaving preview hosts alone
+AssertionError: expected [ { source: '/:path*', …(3) }, …(1) ] to deep equally contain { source: '/:path*', …(3) }
+
+- Expected:
+{
+  "destination": "https://proba-match.com/:path*",
+  "has": [
+    {
+      "type": "host",
+      "value": "proba-match.vercel.app",
+    },
+  ],
+  "permanent": true,
+  "source": "/:path*",
+}
+
++ Received:
+[
+  {
+    "destination": "https://proba-match.com/:path*",
+    "has": [
+      {
+        "type": "host",
+        "value": "probamatch.com",
+      },
+    ],
+    "permanent": true,
+    "source": "/:path*",
+  },
+  {
+    "destination": "https://proba-match.com/:path*",
+    "has": [
+      {
+        "type": "host",
+        "value": "www.probamatch.com",
+      },
+    ],
+    "permanent": true,
+    "source": "/:path*",
+  },
+]
+
+ ❯ tests/security-headers.test.ts:71:23
+     69|   it('redirects the former Vercel production hostname while leaving pr…
+     70|     const redirects = await config.redirects!();
+     71|     expect(redirects).toContainEqual({
+       |                       ^
+     72|       source: '/:path*',
+     73|       has: [{ type: 'host', value: 'proba-match.vercel.app' }],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  11:36:46
+   Duration  500ms (transform 74ms, setup 0ms, import 103ms, tests 23ms, environment 0ms)

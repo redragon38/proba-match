@@ -1,0 +1,75 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T11:05:47.122Z","code":"UNEXPECTED_ERROR","runId":"cmwgav0q30001vwlh13l0zp61"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:05:47.160Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:05:47.163Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:05:47.168Z","durationMs":5,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:05:47.678Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T11:05:54.070Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:05:54.090Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:05:54.092Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:05:54.095Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:05:54.826Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:05:54.847Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:05:54.849Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:05:54.851Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:05:55.327Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.095Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.101Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.105Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.110Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.113Z","count":5}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:06:20.877Z","count":6}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveText(expected) failed
+
+Locator:  locator('.score-block > strong')
+Expected: "2 : 0"
+Received: "1 : 0"
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveText" locator('.score-block > strong') with timeout 5000ms
+  - waiting for locator('.score-block > strong')
+    14 × locator resolved to <strong>…</strong>
+       - unexpected value "1 : 0"
+
+    at captureRawStack (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright-core/lib/coreBundle.js:8588:17)
+    at callMatcherAsStep (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright/lib/matchers/expect.js:13310:57)
+    at Object.toHaveText (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/playwright/lib/matchers/expect.js:13302:23)
+    at <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:456:57) {
+  matcherResult: {
+    name: 'toHaveText',
+    expected: '2 : 0',
+    message: 'expect(locator).toHaveText(expected) failed\n' +
+      '\n' +
+      "Locator:  locator('.score-block > strong')\n" +
+      'Expected: "2 : 0"\n' +
+      'Received: "1 : 0"\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toHaveText" locator('.score-block > strong') with timeout 5000ms\n` +
+      "  - waiting for locator('.score-block > strong')\n" +
+      '    14 × locator resolved to <strong>…</strong>\n' +
+      '       - unexpected value "1 : 0"\n',
+    pass: false,
+    actual: '1 : 0',
+    log: [
+      `  - Expect "toHaveText" locator('.score-block > strong') with timeout 5000ms`,
+      "  - waiting for locator('.score-block > strong')",
+      '    14 × locator resolved to <strong>…</strong>',
+      '       - unexpected value "1 : 0"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- strong: "1 : 0"'
+  }
+}
+
+Node.js v24.15.0

@@ -26,3 +26,7 @@ artifacts/seo-2026-11-13/*.jsonl
 artifacts/seo-2026-11-13/local-seo-audit.json
 artifacts/seo-2026-11-13/*.png
 artifacts/seo-2026-11-13/corrections.patch
+
+# Follow-up SEO: raw captures stay local; compressed evidence is versioned.
+artifacts/seo-followup-2026-11-14/local-seo.json
+artifacts/seo-followup-2026-11-14/*.png
