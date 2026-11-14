@@ -1,0 +1,141 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 tests/scheduler-health.test.ts tests/football-health.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/football-health.test.ts (12 tests | 2 failed) 150ms
+     × observes a real cron execution and the six-hour source cadence without inventing a worker heartbeat 31ms
+     × retains stale-source failures despite a recent successful no-op cron 7ms
+ ❯ tests/scheduler-health.test.ts (8 tests | 3 failed) 51ms
+   × computes the next UTC slot at day and year boundaries 11ms
+   × keeps monitoring budgets aligned with the unchanged deployed cron schedules 7ms
+   × aligns historical publications while retaining API/demo publication lifetimes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/football-health.test.ts > VPS HTTP cron readiness > observes a real cron execution and the six-hour source cadence without inventing a worker heartbeat
+AssertionError: expected { Object (status, issues, ...) } to match object { status: 'warning', issues: [], …(2) }
+(32 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  {
+    "issues": [],
+    "status": "warning",
+    "thresholds": {
+-     "sourceMaxAgeMs": 25200000,
++     "sourceMaxAgeMs": 93600000,
+    },
+    "worker": {
+      "mode": "http-cron",
+      "state": "active",
+      "status": "RUNNING",
+
+ ❯ tests/football-health.test.ts:188:39
+    186|   it('observes a real cron execution and the six-hour source cadence w…
+    187|     cronRun();
+    188|     expect(await footballHealth(now)).toMatchObject({
+       |                                       ^
+    189|       status: 'warning',
+    190|       issues: [],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/football-health.test.ts > VPS HTTP cron readiness > retains stale-source failures despite a recent successful no-op cron
+AssertionError: expected { Object (status, issues, ...) } to match object { status: 'fail', …(1) }
+(40 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": [
+-     "OPENFOOTBALL_STALE",
+-     "ESPN_STALE",
+-   ],
+-   "status": "fail",
++   "issues": [],
++   "status": "warning",
+  }
+
+ ❯ tests/football-health.test.ts:220:39
+    218|       { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 8 * 360000…
+    219|     ]);
+    220|     expect(await footballHealth(now)).toMatchObject({
+       |                                       ^
+    221|       status: 'fail',
+    222|       issues: expect.arrayContaining(['OPENFOOTBALL_STALE', 'ESPN_STAL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/scheduler-health.test.ts > computes the next UTC slot at day and year boundaries
+AssertionError: expected '2026-12-31T05:15:00.000Z' to be '2026-12-31T06:15:00.000Z' // Object.is equality
+
+Expected: "2026-12-31T06:15:00.000Z"
+Received: "2026-12-31T05:15:00.000Z"
+
+ ❯ tests/scheduler-health.test.ts:77:57
+     75| it('computes the next UTC slot at day and year boundaries', async () =…
+     76|   mocks.run.mockResolvedValue(null);
+     77|   expect((await readSchedulerHealth(now - 1)).nextOpen).toBe('2026-12-…
+       |                                                         ^
+     78|   expect((await readSchedulerHealth(now)).nextOpen).toBe('2026-12-31T0…
+     79|   expect((await readSchedulerHealth(Date.parse('2026-12-31T18:15:00Z')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/scheduler-health.test.ts > keeps monitoring budgets aligned with the unchanged deployed cron schedules
+AssertionError: expected { mode: 'http-cron', …(4) } to match object { sourceMaxAgeMs: 25200000, …(3) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "adminSourceMaxAgeMs": 25200000,
++   "adminSourceMaxAgeMs": 93600000,
+    "secondaryMaxAgeMs": 93600000,
+    "signalMaxAgeMs": 900000,
+-   "sourceMaxAgeMs": 25200000,
++   "sourceMaxAgeMs": 93600000,
+  }
+
+ ❯ tests/scheduler-health.test.ts:89:37
+     87|   expect(cron.find((line) => line.endsWith('/api/cron/openfootball')))…
+     88|   expect(cron.find((line) => line.endsWith('/api/cron/live'))).toMatch…
+     89|   expect(footballSchedulerPolicy()).toMatchObject({
+       |                                     ^
+     90|     sourceMaxAgeMs: 7 * 3600000,
+     91|     adminSourceMaxAgeMs: 7 * 3600000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/scheduler-health.test.ts > aligns historical publications while retaining API/demo publication lifetimes
+AssertionError: expected 93600000 to be 25200000 // Object.is equality
+
+- Expected
++ Received
+
+- 25200000
++ 93600000
+
+ ❯ tests/scheduler-health.test.ts:113:62
+    111|     vi.stubEnv('FOOTBALL_SCHEDULER_MODE', mode);
+    112|     for (const kind of ['dataset', 'partial'] as const) {
+    113|       expect(footballSnapshotLifetime('openfootball', kind)).toBe(
+       |                                                              ^
+    114|         7 * 3600000,
+    115|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 15 passed (20)
+   Start at  15:26:13
+   Duration  2.43s (transform 362ms, setup 0ms, import 996ms, tests 201ms, environment 0ms)
+

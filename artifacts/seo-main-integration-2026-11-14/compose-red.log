@@ -1,0 +1,57 @@
+
+> match-score@1.0.0 test
+> vitest run tests/vps-deployment.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/vps-deployment.test.ts (3 tests | 1 failed) 433ms
+   × selects HTTP cron supervision explicitly for both VPS application processes 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/vps-deployment.test.ts > selects HTTP cron supervision explicitly for both VPS application processes
+AssertionError: expected '\n    build:\n      context: .\n     …' to match /APP_ENV: production/
+
+- Expected:
+/APP_ENV: production/
+
++ Received:
+"
+    build:
+      context: .
+      target: runner
+    env_file: .env.vps
+    environment:
+      FOOTBALL_SCHEDULER_MODE: http-cron
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    # Keep enough CPU reserved for public SSR while background imports are active.
+    cpus: 1.50
+    healthcheck:
+      # Report transient saturation without killing PID 1 and creating a restart loop.
+      test: [\"CMD\", \"node\", \"-e\", \"fetch('http://127.0.0.1:3000/healthz.txt',{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))\"]
+      interval: 30s
+      timeout: 10s
+      retries: 4
+      start_period: 30s
+"
+
+ ❯ tests/vps-deployment.test.ts:27:19
+     25|     const block = compose.split(`  ${service}:`)[1].split(/\n  [a-z]+:…
+     26|     expect(block).toMatch(/FOOTBALL_SCHEDULER_MODE: http-cron/);
+     27|     expect(block).toMatch(/APP_ENV: production/);
+       |                   ^
+     28|     expect(block).toMatch(/NEXT_PUBLIC_SITE_URL: https:\/\/proba-match…
+     29|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:51:53
+   Duration  2.80s (transform 132ms, setup 0ms, import 187ms, tests 433ms, environment 0ms)
+

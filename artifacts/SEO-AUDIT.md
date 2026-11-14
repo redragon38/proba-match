@@ -1,3 +1,5 @@
+Rapport courant de fusion sur main : [intégration du 14 novembre 2026](seo-main-integration-2026-11-14/RAPPORT.md).
+
 # MatchScore — audit SEO du 20 septembre 2026
 
 > Référence actuelle du 14 novembre 2026 : [audit exhaustif public](seo-2026-11-13/RAPPORT.md), [correctifs complémentaires](seo-followup-2026-11-14/RAPPORT.md) et [synchronisations/fraîcheur](seo-scheduler-2026-11-14/RAPPORT.md). Le texte ci-dessous reste la baseline historique de septembre ; aucune livraison de novembre n’est validée par ce bilan ancien.

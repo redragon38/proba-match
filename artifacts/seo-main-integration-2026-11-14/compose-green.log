@@ -1,0 +1,13 @@
+
+> match-score@1.0.0 test
+> vitest run tests/vps-deployment.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:52:42
+   Duration  5.30s (transform 288ms, setup 0ms, import 415ms, tests 255ms, environment 0ms)
+

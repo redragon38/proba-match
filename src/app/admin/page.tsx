@@ -112,7 +112,7 @@ export default async function Page() {
       <p className="data-note">
         Lecture de la base toutes les 30 secondes. OpenFootball :{' '}
         {policy.mode === 'http-cron'
-          ? 'créneau quotidien à 05:15 UTC'
+          ? 'créneaux à 00:15, 06:15, 12:15 et 18:15 UTC'
           : 'contrôle serveur toutes les 6 heures'}
         .
       </p>

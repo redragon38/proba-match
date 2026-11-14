@@ -1,0 +1,66 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=60000
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/performance-payload.test.ts (3 tests | 1 failed) 195ms
+     × keeps every filter, result and non-evaluable count without shipping match details 40ms
+stdout | tests/dataset-revision.test.ts > awaits the current revision even immediately after publication and coalesces concurrent refreshes
+{"event":"dataset_read_failed","at":"2026-11-14T14:30:15.140Z","code":"DATABASE_UNAVAILABLE"}
+
+stdout | tests/dataset-revision.test.ts > keeps the last snapshot explicitly degraded when the fresh revision lookup fails
+{"event":"dataset_read_failed","at":"2026-11-14T14:30:15.154Z","code":"DATABASE_UNAVAILABLE"}
+
+ ❯ tests/dataset-revision.test.ts (2 tests | 2 failed) 82ms
+   × awaits the current revision even immediately after publication and coalesces concurrent refreshes 72ms
+   × keeps the last snapshot explicitly degraded when the fresh revision lookup fails 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/dataset-revision.test.ts > awaits the current revision even immediately after publication and coalesces concurrent refreshes
+Error: FOOTBALL_TEMPORARILY_UNAVAILABLE
+ ❯ getDataset src/services/football/index.ts:63:29
+     61|       });
+     62|   } catch {
+     63|     if (!lastDataset) throw new Error('FOOTBALL_TEMPORARILY_UNAVAILABL…
+       |                             ^
+     64|     return withSourceFreshness({
+     65|       ...lastDataset,
+ ❯ tests/dataset-revision.test.ts:37:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/dataset-revision.test.ts > keeps the last snapshot explicitly degraded when the fresh revision lookup fails
+Error: FOOTBALL_TEMPORARILY_UNAVAILABLE
+ ❯ getDataset src/services/football/index.ts:63:29
+     61|       });
+     62|   } catch {
+     63|     if (!lastDataset) throw new Error('FOOTBALL_TEMPORARILY_UNAVAILABL…
+       |                             ^
+     64|     return withSourceFreshness({
+     65|       ...lastDataset,
+ ❯ tests/dataset-revision.test.ts:57:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/performance-payload.test.ts > Public prediction report payload > keeps every filter, result and non-evaluable count without shipping match details
+TypeError: Cannot destructure property 'searchParams' of 'undefined' as it is undefined.
+ ❯ Module.PredictionReportPage src/app/bilan-predictions/page.tsx:21:3
+     19|
+     20| export default async function PredictionReportPage({
+     21|   searchParams,
+       |   ^
+     22| }: {
+     23|   searchParams: Promise<Record<string, string | string[] | undefined>>;
+ ❯ tests/performance-payload.test.ts:88:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 92 passed (94)
+      Tests  3 failed | 471 passed (474)
+   Start at  15:26:51
+   Duration  390.09s (transform 7.05s, setup 0ms, import 49.72s, tests 158.38s, environment 196ms)
+

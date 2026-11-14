@@ -1,0 +1,112 @@
+{
+  "reviewDate": "2026-10-22",
+  "vpsBase": "46210153a407293789f0b1f43c3b8cf9f78ebb91",
+  "githubBeforeMerge": "9d7353c8fa7c770558304dc81c6210c8290273ca",
+  "reviewedTrackedFiles": 37,
+  "reviewedNewFiles": 13,
+  "manifest": "ops/vps-reconciliation-2026-10-22.sha256",
+  "shellSyntax": "PASS",
+  "deploymentRehearsal": {
+    "result": "PASS",
+    "changedFileRejected": true,
+    "sourceFiles": 50,
+    "targetMatched": true,
+    "snapshotPreserved": true,
+    "docker": "stubbed; no production or Docker action executed"
+  },
+  "typecheck": "PASS",
+  "lint": {
+    "errors": 0,
+    "warnings": 2,
+    "notes": "Pre-existing Open Graph img warnings"
+  },
+  "unitTests": {
+    "initialAttempt": {
+      "passed": 437,
+      "failed": 1,
+      "reason": "Old mock expected Prisma upsert instead of immutable SQL insert"
+    },
+    "repair": "SQL insertion mock and conflict/idempotence assertions updated; all six targeted tests pass",
+    "fullCandidate": {
+      "passed": 440,
+      "files": 85,
+      "source": "GitHub CI final candidate"
+    }
+  },
+  "productionBuild": {
+    "localPriorReconciledCode": "PASS",
+    "finalCandidateCi": "PASS"
+  },
+  "githubCi": {
+    "run": 39699839419,
+    "url": "https://github.com/redragon38/proba-match/actions/runs/39699839419",
+    "quality": "success",
+    "databaseUi": "success",
+    "unitTests": 440,
+    "unitFiles": 85,
+    "e2ePassed": 76,
+    "e2eSkipped": 2,
+    "skipReason": "Empty matchday conditional scenario does not apply to fixtures with matches today; desktop/mobile",
+    "seo": {
+      "pages": 611,
+      "checks": 9775,
+      "browserViews": 20,
+      "failures": 0,
+      "warnings": [
+        "SEO_HEALTH_TOKEN absent"
+      ],
+      "additionalLinksChecked": 500,
+      "brokenLinks": 0,
+      "redirectedLinks": 0,
+      "orphanCandidates": 0
+    },
+    "securityHttp": {
+      "checks": 19,
+      "failures": 0
+    },
+    "postgresUi": "PASS: leases, automatic imports, idempotence, new fixtures/reschedule refresh, live/final score, lineups/statistics/injuries, quota/outage and authentication"
+  },
+  "productionDeployment": "NOT VERIFIED; no SSH session or production writes performed",
+  "targetedTests": {
+    "passed": 6,
+    "files": 2,
+    "coverage": "Immutable SQL insertion/idempotence/lease fencing and full prepared forecast equivalence"
+  },
+  "ciAttempts": [
+    {
+      "sha": "a15f7a1485457b421c3f1c458fd525da4c544b58",
+      "run": 39699201657,
+      "databaseUi": "PASS",
+      "unitTests": 439,
+      "e2ePassed": 76,
+      "e2eSkipped": 2,
+      "seo": {
+        "pages": 611,
+        "checks": 9775,
+        "failures": 2,
+        "reason": "Two fixtures share teams/date/score and differ in documented kickoff time. Metadata omitted the time."
+      }
+    },
+    {
+      "sha": "0be57c527355b98d42b3a4e15d926cac128a43a9",
+      "run": 39699839419,
+      "quality": "PASS",
+      "databaseUi": "PASS",
+      "unitTests": 440,
+      "e2ePassed": 76,
+      "e2eSkipped": 2,
+      "seoFailures": 0,
+      "securityFailures": 0,
+      "final": true
+    }
+  ],
+  "metadataRepair": {
+    "change": "Include verified Paris kickoff time in factual summary and metadata; include dates for live/postponed/cancelled titles. Unknown kickoff times remain absent.",
+    "tests": {
+      "passed": 13,
+      "files": 2
+    },
+    "ci": "PASS: no duplicate title or description in final full isolated crawl"
+  },
+  "finalCandidate": "0be57c527355b98d42b3a4e15d926cac128a43a9"
+}

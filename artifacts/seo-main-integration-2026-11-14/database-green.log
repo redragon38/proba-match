@@ -1,0 +1,13 @@
+
+> match-score@1.0.0 test
+> vitest run tests/database.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:48:48
+   Duration  16.23s (transform 78ms, setup 0ms, import 228ms, tests 14.36s, environment 0ms)
+

@@ -25,6 +25,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: bash -n scripts/deploy-reviewed-vps.sh
       - run: npm run db:generate
       - run: npm run typecheck
       - run: npm run lint
@@ -39,6 +40,10 @@ jobs:
       - run: node scripts/verify-empty-states.mjs
       - name: Audit SEO du build de production
         shell: bash
+        env:
+          # The entire fixture corpus is crawled. Pace public sites, not localhost.
+          SEO_DELAY_MS: '0'
+          SEO_LINK_LIMIT: '500'
         run: |
           npm run start > /tmp/matchscore-seo.log 2>&1 &
           server_pid=$!
@@ -48,11 +53,14 @@ jobs:
             sleep 1
           done
           SEO_CANONICAL_ORIGIN=https://proba-match.com npm run test:seo
+          node scripts/verify-security.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: seo-audit
-          path: artifacts/seo-audit.json
+          path: |
+            artifacts/seo-audit.json
+            artifacts/security-http.json
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -71,6 +79,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:integration-only@localhost:5432/postgres
       FOOTBALL_VERIFY_UI: 'true'
+      NEXT_PUBLIC_SITE_URL: http://localhost:3001
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

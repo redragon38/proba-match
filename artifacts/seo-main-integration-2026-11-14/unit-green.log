@@ -1,0 +1,13 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=120000
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+
+ Test Files  94 passed (94)
+      Tests  474 passed (474)
+   Start at  15:53:13
+   Duration  442.87s (transform 12.29s, setup 0ms, import 64.64s, tests 214.48s, environment 59ms)
+

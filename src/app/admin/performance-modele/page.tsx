@@ -11,7 +11,7 @@ import { walkForwardBacktest } from '@/prediction-engine/backtest';
 import { Performance } from '@/features/performance/performance';
 import { cache } from '@/services/cache';
 import { MODEL_VERSION } from '@/prediction-engine';
-import { performanceData } from '@/lib/performance-payload';
+import { performanceView } from '@/services/performance-view';
 export default async function Page() {
   if (!verifyAdminSession((await cookies()).get('ms-admin')?.value)) redirect('/admin');
   const data = await getDataset();
@@ -23,15 +23,8 @@ export default async function Page() {
         3_600_000,
       )
     : await getEvaluations();
-  const evaluated = new Set(rows.map((row) => row.prediction.matchId));
+  const view = performanceView(data, rows);
   return (
-    <Performance
-      data={performanceData(
-        { ...data, matches: data.matches.filter((m) => evaluated.has(m.id)) },
-        evaluated,
-      )}
-      rows={rows}
-      demo={demo}
-    />
+    <Performance data={view.data} rows={view.rows} nonEvaluable={view.nonEvaluable} demo={demo} />
   );
 }

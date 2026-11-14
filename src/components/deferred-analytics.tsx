@@ -15,7 +15,8 @@ export function DeferredAnalytics() {
     const timer = window.setTimeout(enable, 60_000);
     const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'scroll'];
 
-    for (const event of events) window.addEventListener(event, enable, { passive: true, once: true });
+    for (const event of events)
+      window.addEventListener(event, enable, { passive: true, once: true });
     return () => {
       window.clearTimeout(timer);
       for (const event of events) window.removeEventListener(event, enable);

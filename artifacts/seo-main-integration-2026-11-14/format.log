@@ -1,0 +1,20 @@
+package.json 71ms (unchanged)
+src/lib/seo.ts 352ms
+src/lib/security-policy.ts 7ms (unchanged)
+src/components/deferred-analytics.tsx 34ms (unchanged)
+src/app/admin/performance-modele/page.tsx 12ms (unchanged)
+src/app/bilan-predictions/page.tsx 25ms (unchanged)
+src/app/api/updates/route.ts 17ms (unchanged)
+src/features/performance/breakdowns.tsx 53ms (unchanged)
+src/services/football/jobs.ts 69ms (unchanged)
+scripts/verify-football-db.ts 494ms
+tests/e2e/hardening.spec.ts 50ms (unchanged)
+src/services/football/read-model.ts 127ms
+src/app/match/[id]/page.tsx 28ms (unchanged)
+tests/seo.test.ts 113ms (unchanged)
+tests/scheduler-health.test.ts 41ms
+tests/football-health.test.ts 76ms (unchanged)
+scripts/verify-scheduler-expiry.ts 63ms (unchanged)
+src/services/football/scheduler-policy.ts 15ms (unchanged)
+src/services/football/scheduler-health.ts 58ms (unchanged)
+src/app/admin/page.tsx 195ms (unchanged)

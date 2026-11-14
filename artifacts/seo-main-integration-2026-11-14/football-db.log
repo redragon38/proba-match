@@ -1,0 +1,62 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:03.986Z","provider":"lock-verification","status":"success","matches":0,"players":0,"resultsChanged":0,"durationMs":95}
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T14:37:04.004Z","code":"UNEXPECTED_ERROR","runId":"cmwgieq9u0001vwzaz39i404s"}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:04.041Z","provider":"recovery","status":"success","matches":0,"players":0,"resultsChanged":0,"durationMs":5}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:04.064Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:04.067Z","durationMs":3}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:04.106Z","durationMs":39,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:04.876Z","count":1}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:04.886Z","provider":"openfootball","status":"success","matches":1,"players":0,"resultsChanged":0,"durationMs":828}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T14:37:11.308Z","count":2}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:11.311Z","provider":"thesportsdb","status":"success","matches":0,"players":2,"resultsChanged":0,"durationMs":6397}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:11.342Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:11.344Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:11.348Z","durationMs":3,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:11.673Z","count":1}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:11.675Z","provider":"openfootball","status":"success","matches":1,"players":0,"resultsChanged":1,"durationMs":335}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:11.709Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:11.718Z","durationMs":9}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:11.734Z","durationMs":15,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:12.011Z","count":1}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:12.016Z","provider":"openfootball","status":"success","matches":1,"players":0,"resultsChanged":0,"durationMs":311}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:25.859Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:25.866Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:25.870Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:25.873Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:25.877Z","count":5}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:26.003Z","provider":"api-football","status":"success","matches":1,"players":0,"resultsChanged":0,"durationMs":159}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:26.427Z","provider":"api-football","status":"success","matches":0,"players":0,"resultsChanged":0,"durationMs":8}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:26.527Z","count":6}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:26.695Z","provider":"api-football","status":"success","matches":1,"players":0,"resultsChanged":0,"durationMs":181}
+{"event":"SECONDARY_API_LIMIT_REACHED","at":"2026-11-14T14:37:27.038Z"}
+{"event":"SYNC_MATCH_FAILED","at":"2026-11-14T14:37:27.038Z","code":"SECONDARY_UNAVAILABLE"}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:27.100Z","provider":"api-football","status":"partial","matches":0,"players":0,"resultsChanged":0,"durationMs":71}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:27.115Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:27.117Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:27.119Z","durationMs":2,"count":1}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T14:37:30.123Z","code":"provider:openfootball_transport","durationMs":3003,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FAILED","at":"2026-11-14T14:37:30.124Z","code":"INVALID_SOURCE_DATA"}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:30.124Z","count":0}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:30.129Z","provider":"openfootball","status":"partial","matches":0,"players":0,"resultsChanged":0,"durationMs":3017}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:30.336Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:30.339Z","durationMs":3}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:30.341Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:30.536Z","count":2}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:30.540Z","provider":"openfootball","status":"success","matches":2,"players":0,"resultsChanged":0,"durationMs":207}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T14:37:31.499Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T14:37:31.501Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T14:37:31.505Z","durationMs":4,"count":2}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T14:37:31.672Z","count":2}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:31.675Z","provider":"openfootball","status":"success","matches":2,"players":0,"resultsChanged":0,"durationMs":179}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:32.255Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:32.269Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:32.287Z","count":3}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:32.412Z","provider":"api-football","status":"success","matches":0,"players":0,"resultsChanged":0,"durationMs":171}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T14:37:32.535Z","count":4}
+{"event":"FOOTBALL_JOB_FINISHED","at":"2026-11-14T14:37:32.586Z","provider":"api-football","status":"success","matches":0,"players":0,"resultsChanged":0,"durationMs":96}
+HTTP cron integration PASS: actual authenticated no-op job, persisted execution, admin at three widths, noindex, protected health and stale execution rejection.
+PostgreSQL integration PASS: failed lease recovery, two automatic scheduler imports (accelerated clock), imports, idempotence, reschedule, new fixtures, no key, live score/minute/events/statistics/lineups, injuries/recovery, final score/standings, quota fallback, source outage, production cache and automatic UI refresh, cron authentication.

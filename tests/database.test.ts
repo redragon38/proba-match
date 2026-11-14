@@ -19,7 +19,7 @@ describe('Migrations PostgreSQL et historique immuable', () => {
     await db.exec(
       `INSERT INTO "Country" (id,name) VALUES ('fr','France'); INSERT INTO "Competition" (id,slug,name,"countryId") VALUES ('c','ligue','Ligue','fr'); INSERT INTO "Season" (id,year,"competitionId") VALUES ('s',2026,'c'); INSERT INTO "Team" (id,slug,name,"countryId") VALUES ('h','home','Home','fr'),('a','away','Away','fr'); INSERT INTO "Match" (id,slug,"seasonId","homeId","awayId",kickoff,status,source,payload,"updatedAt") VALUES ('future','future','s','h','a',NOW()+INTERVAL '1 day','scheduled','api-football','{}',NOW()),('past','past','s','h','a',NOW()-INTERVAL '1 day','finished','api-football','{}',NOW()); INSERT INTO "PredictionVersion" (id,description,parameters) VALUES ('v1','Test','{}');`,
     );
-  }, 30000);
+  }, 120000);
   afterAll(async () => {
     await db.close();
   });

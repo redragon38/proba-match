@@ -12,8 +12,6 @@ testUrl.pathname = `/${name}`;
 const originalFetch = globalThis.fetch;
 let client: PrismaClient | undefined;
 let server: ChildProcess | undefined, browser: Browser | undefined, page: Page | undefined;
-// The browser clock does not expire the server's short revision cache.
-// Advance polling repeatedly and allow real cache expiry before asserting publication.
 async function expectPublished(check: () => Promise<unknown>) {
   await expect(async () => {
     assert.ok(page);
@@ -21,10 +19,12 @@ async function expectPublished(check: () => Promise<unknown>) {
     await check();
   }).toPass({ timeout: 60000, intervals: [1000, 3000] });
 }
+const browserResponses: { path: string; status: number }[] = [];
 try {
   await admin.$executeRawUnsafe(`CREATE DATABASE "${name}"`);
   process.env.DATABASE_URL = testUrl.toString();
   process.env.FOOTBALL_API_KEY = '';
+  process.env.NEXT_PUBLIC_SITE_URL ??= 'http://localhost:3001';
   // This process and its child serve only the disposable integration database.
   process.env.CRON_SECRET = 'integration-only-cron-secret-32-chars';
   process.env.ADMIN_SECRET = 'integration-only-admin-secret-32-chars';
@@ -122,6 +122,20 @@ try {
   const { syncSecondary } = await import('../src/services/football/secondary');
   const { syncSportsDbPlayers } = await import('../src/services/football/sportsdb-sync');
   const { readLocalDataset } = await import('../src/services/football/local-store');
+  async function waitForPublishedSnapshot() {
+    const expected = (await readLocalDataset()).updatedAt;
+    // Advancing the browser clock does not advance the server's revision cache.
+    await expect
+      .poll(
+        async () =>
+          (await (await originalFetch('http://localhost:3001/api/live')).json()).updatedAt,
+        {
+          timeout: 35000,
+          intervals: [500, 1000, 2000],
+        },
+      )
+      .toBe(expected);
+  }
   const { bindIdentity } = await import('../src/services/football/identities');
   const { persistDataset } = await import('../src/services/football/persistence');
   const { footballJob } = await import('../src/services/football/jobs');
@@ -131,7 +145,7 @@ try {
     const remaining = lock.expiresAt.getTime() - Date.now();
     assert.ok(
       remaining > 60000 && remaining <= 2 * 60000,
-      'Two-minute renewable lease uses UTC regardless of PostgreSQL timezone',
+      'Lease expiry uses UTC regardless of PostgreSQL timezone',
     );
     await db.syncLock.update({
       where: { key: 'football' },
@@ -298,6 +312,23 @@ try {
   await bindIdentity('api-football', 'team', '2', match.awayId);
   await bindIdentity('api-football', 'match', '123', id);
   if (process.env.FOOTBALL_VERIFY_UI === 'true') {
+    // The child cron must remain isolated: no public history provider is queried.
+    // History availability itself is covered with controlled provider mocks.
+    for (const league of (process.env.OPENFOOTBALL_LEAGUES ?? 'fr.1,en.1,de.1,es.1,it.1').split(
+      ',',
+    )) {
+      const historyId = `openfootball:${league}:${currentSeason() - 1}`;
+      await db.dataSource.upsert({
+        where: { id: historyId },
+        create: {
+          id: historyId,
+          url: 'https://fixture.invalid/history',
+          license: 'isolated-test',
+          lastSyncedAt: new Date(),
+        },
+        update: { lastSyncedAt: new Date() },
+      });
+    }
     server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', '3001'], {
       env: { ...process.env, FOOTBALL_API_KEY: '' },
       stdio: 'ignore',
@@ -317,6 +348,11 @@ try {
       channel: process.platform === 'win32' ? 'chrome' : 'chromium',
     });
     page = await browser.newPage();
+    page.on('response', (response) => {
+      const url = new URL(response.url());
+      if (url.pathname === '/api/updates' || url.searchParams.has('_rsc'))
+        browserResponses.push({ path: url.pathname + url.search, status: response.status() });
+    });
     await page.clock.install();
     await page.goto(`http://localhost:3001/match/${id}?onglet=evenements`);
     await expect(page.locator('.score-block > strong')).toHaveText('0 : 0');
@@ -328,12 +364,14 @@ try {
     });
     assert.equal((await originalFetch('http://localhost:3001/api/cron/live')).status, 401);
     assert.equal(
+      // Exercise successful authorization without asking public providers to identify
+      // the deliberately synthetic integration fixture. Partial imports now return 503.
       (
-        await originalFetch('http://localhost:3001/api/cron/sync?date=invalid', {
+        await originalFetch('http://localhost:3001/api/cron/predictions', {
           headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
         })
       ).status,
-      400, // A valid credential reaches validation without starting an uncontrolled provider import.
+      200, // Protected publication uses only the isolated local fixture.
     );
   }
   process.env.FOOTBALL_API_KEY = 'controlled-test-key';
@@ -426,15 +464,15 @@ try {
   assert.equal(data.matches[0].statistics.find((s) => s.label === 'Possession')?.home, 60);
   assert.equal(data.matches[0].lineups.length, 2);
   if (page) {
-    await expect(async () => {
-      const live = await (await originalFetch('http://localhost:3001/api/live')).json();
-      assert.equal(
-        live.matches.find((m: { id: string }) => m.id === id)?.homeScore,
-        1,
-        'Internal live API receives updated score after the server revision cache expires',
-      );
-    }).toPass({ timeout: 45000, intervals: [1000, 3000] });
-    await expectPublished(() => expect(page!.locator('.score-block > strong')).toHaveText('1 : 0'));
+    await waitForPublishedSnapshot();
+    const live = await (await originalFetch('http://localhost:3001/api/live')).json();
+    assert.equal(
+      live.matches.find((m: { id: string }) => m.id === id)?.homeScore,
+      1,
+      'Internal live API receives updated score',
+    );
+    await page.clock.fastForward(31000);
+    await expect(page.locator('.score-block > strong')).toHaveText('1 : 0');
     await expect(page.getByText('Integration Scorer', { exact: true })).toBeVisible();
     assert.equal(
       await page.evaluate(() => window.document.documentElement.dataset.testDocument),
@@ -456,7 +494,9 @@ try {
   );
   assert.equal((await db.standing.findFirstOrThrow({ where: { teamId: match.homeId } })).points, 3);
   if (page) {
-    await expectPublished(() => expect(page!.locator('.score-block > strong')).toHaveText('2 : 0'));
+    await waitForPublishedSnapshot();
+    await page.clock.fastForward(31000);
+    await expect(page.locator('.score-block > strong')).toHaveText('2 : 0');
   }
   const day = new Date().toISOString().slice(0, 10);
   await db.apiQuota.update({ where: { day }, data: { count: 10 } });
@@ -485,11 +525,20 @@ try {
   await run();
   assert.equal(await db.match.count(), 2);
   if (page) {
-    await expectPublished(() =>
-      expect(
-        page!.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
-      ).toBeVisible(),
+    await waitForPublishedSnapshot();
+    const automaticRevision = page.waitForResponse(
+      (response) => new URL(response.url()).pathname === '/api/updates',
+      { timeout: 15000 },
     );
+    await page.clock.fastForward(31000);
+    assert.equal(
+      (await automaticRevision).status(),
+      200,
+      'Browser automatically polls the publication revision',
+    );
+    await expect(
+      page.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
+    ).toBeVisible({ timeout: 15000 });
     await page.screenshot({ path: 'artifacts/automatic-sync.png' });
   }
   const added = (await readLocalDataset()).matches.find((m) => m.id !== id)!;
@@ -502,8 +551,11 @@ try {
   assert.equal(Date.parse(rescheduled.kickoff) - Date.parse(added.kickoff), 3600000);
   assert.equal(await db.match.count(), 2);
   if (page) {
-    await expectPublished(() =>
-      expect(page!.locator('.score-block time')).toHaveAttribute('datetime', rescheduled.kickoff),
+    await waitForPublishedSnapshot();
+    await page.clock.fastForward(31000);
+    await expect(page.locator('.score-block time')).toHaveAttribute(
+      'datetime',
+      rescheduled.kickoff,
     );
   }
   await db.apiQuota.update({ where: { day }, data: { count: 0 } });
@@ -612,7 +664,9 @@ try {
       },
     });
     const login = await page.request.post('http://localhost:3001/api/admin/session', {
-      headers: { Origin: 'http://localhost:3001' },
+      headers: {
+        Origin: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3001').origin,
+      },
       data: { secret: process.env.ADMIN_SECRET },
     });
     assert.equal(login.status(), 200);
@@ -711,6 +765,25 @@ try {
     'PostgreSQL integration PASS: failed lease recovery, two automatic scheduler imports (accelerated clock), imports, idempotence, reschedule, new fixtures, no key, live score/minute/events/statistics/lineups, injuries/recovery, final score/standings, quota fallback, source outage' +
       (page ? ', production cache and automatic UI refresh, cron authentication.' : '.'),
   );
+} catch (error) {
+  if (page) {
+    const freshPage = await originalFetch(page.url())
+      .then((response) => response.text())
+      .catch(() => '');
+    console.error(
+      'DB_UI_FAILURE_STATE',
+      JSON.stringify({
+        url: page.url(),
+        responses: browserResponses,
+        browserText: await page
+          .locator('body')
+          .innerText()
+          .catch(() => ''),
+        serverHasNewOpponent: freshPage.includes('Integration New Opponent'),
+      }),
+    );
+  }
+  throw error;
 } finally {
   await browser?.close();
   if (server) {

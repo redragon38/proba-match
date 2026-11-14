@@ -63,7 +63,7 @@ try {
   };
   for (const mode of ['http-cron', 'worker-loop']) {
     process.env.FOOTBALL_SCHEDULER_MODE = mode;
-    const expected = (mode === 'http-cron' ? 26 : 7) * 3600000;
+    const expected = 7 * 3600000;
     await persistDataset(data, new Set(data.matches.map((match) => match.id)));
     await assertExpiry('dataset', expected);
     await persistPlayerProfiles(data, new Set([data.players[0].id]));

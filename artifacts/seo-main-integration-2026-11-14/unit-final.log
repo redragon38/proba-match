@@ -1,0 +1,30 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=60000
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/database.test.ts (7 tests | 7 skipped) 31374ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/database.test.ts > Migrations PostgreSQL et historique immuable
+Error: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/database.test.ts:6:3
+      4| describe('Migrations PostgreSQL et historique immuable', () => {
+      5|   let db: PGlite;
+      6|   beforeAll(async () => {
+       |   ^
+      7|     db = new PGlite();
+      8|     await db.exec(await readFile('prisma/migrations/202609110001_init/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 93 passed (94)
+      Tests  467 passed | 7 skipped (474)
+   Start at  15:34:18
+   Duration  495.76s (transform 8.70s, setup 0ms, import 97.85s, tests 207.92s, environment 143ms)
+

@@ -42,7 +42,8 @@
     "test:load": "node --env-file-if-exists=.env scripts/load-local.mjs",
     "models:validate": "node --import tsx scripts/validate-models.ts",
     "test:mobile-containment": "node --test tests/browser/mobile-containment.mjs",
-    "test:scheduler-db": "node --conditions=react-server --import tsx scripts/verify-scheduler-expiry.ts"
+    "test:scheduler-db": "node --conditions=react-server --import tsx scripts/verify-scheduler-expiry.ts",
+    "seo:monitor": "node scripts/seo-monitor.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

@@ -1,0 +1,24 @@
+
+> match-score@1.0.0 build
+> prisma generate && next build
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 1.85s
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+▲ Next.js 16.4.6 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in /Users/lucas/Documents/ChatGPT/walbourg because it is outside the current Git repository (/Users/lucas/Documents/ChatGPT/walbourg/proba-match).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 239ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 33.5s
+  Running TypeScript ...
+✓ Finished filesystem cache database compaction in 12.8s
+  Finished TypeScript in 3.2min ...
+  Collecting page data using 3 workers ...

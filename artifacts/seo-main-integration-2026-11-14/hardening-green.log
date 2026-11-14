@@ -1,0 +1,12 @@
+
+> match-score@1.0.0 test:e2e
+> playwright test tests/e2e/hardening.spec.ts --project=desktop --grep security policy --timeout=300000 --reporter=list
+
+
+Running 1 test using 1 worker
+
+(node:97634) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow (2.7m)
+
+  1 passed (2.9m)

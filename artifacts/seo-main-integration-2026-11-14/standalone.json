@@ -1,0 +1,107 @@
+{
+  "result": "PASS",
+  "runtime": "Next standalone; APP_ENV=production; isolated PostgreSQL",
+  "robots": "PASS",
+  "sitemapUrls": 600,
+  "pages": [
+    {
+      "path": "/",
+      "http": 200,
+      "canonical": "https://proba-match.com",
+      "robots": [
+        "index, follow"
+      ],
+      "bytes": 262880
+    },
+    {
+      "path": "/matchs",
+      "http": 200,
+      "canonical": "https://proba-match.com/matchs",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 255928
+    },
+    {
+      "path": "/equipes",
+      "http": 200,
+      "canonical": "https://proba-match.com/equipes",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 80293
+    },
+    {
+      "path": "/joueurs",
+      "http": 200,
+      "canonical": "https://proba-match.com/joueurs",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 106261
+    },
+    {
+      "path": "/competitions",
+      "http": 200,
+      "canonical": "https://proba-match.com/competitions",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 59941
+    },
+    {
+      "path": "/bilan-predictions",
+      "http": 200,
+      "canonical": "https://proba-match.com/bilan-predictions",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 50201
+    },
+    {
+      "path": "/methodologie",
+      "http": 200,
+      "canonical": "https://proba-match.com/methodologie",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 71046
+    },
+    {
+      "path": "/match/paris-saint-germain-olympique-de-marseille-history--4-0",
+      "http": 200,
+      "canonical": "https://proba-match.com/match/paris-saint-germain-olympique-de-marseille-history--4-0",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 144480
+    },
+    {
+      "path": "/equipe/paris-saint-germain",
+      "http": 200,
+      "canonical": "https://proba-match.com/equipe/paris-saint-germain",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 205949
+    },
+    {
+      "path": "/joueur/lucas-martin-t1-0",
+      "http": 200,
+      "canonical": "https://proba-match.com/joueur/lucas-martin-t1-0",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 67845
+    },
+    {
+      "path": "/competition/ligue-1",
+      "http": 200,
+      "canonical": "https://proba-match.com/competition/ligue-1",
+      "robots": [
+        "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+      ],
+      "bytes": 131852
+    }
+  ]
+}

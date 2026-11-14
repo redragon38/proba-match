@@ -74,20 +74,25 @@ it('reports partial, failed and unknown job outcomes as degraded', async () => {
 });
 it('computes the next UTC slot at day and year boundaries', async () => {
   mocks.run.mockResolvedValue(null);
-  expect((await readSchedulerHealth(now - 1)).nextOpen).toBe('2026-12-31T05:15:00.000Z');
-  expect((await readSchedulerHealth(now)).nextOpen).toBe('2027-01-01T05:15:00.000Z');
+  expect((await readSchedulerHealth(now - 1)).nextOpen).toBe('2026-12-31T06:15:00.000Z');
+  expect((await readSchedulerHealth(now)).nextOpen).toBe('2026-12-31T06:15:00.000Z');
+  expect((await readSchedulerHealth(Date.parse('2026-12-31T18:15:00Z'))).nextOpen).toBe(
+    '2027-01-01T00:15:00.000Z',
+  );
   expect((await readSchedulerHealth(Date.parse('2028-02-28T12:00:00Z'))).nextOpen).toBe(
-    '2028-02-29T05:15:00.000Z',
+    '2028-02-28T12:15:00.000Z',
   );
 });
 it('keeps monitoring budgets aligned with the unchanged deployed cron schedules', () => {
   const cron = readFileSync('ops/vps-crontab', 'utf8').split('\n');
   expect(cron.find((line) => line.endsWith('/api/cron/realtime'))).toMatch(/^\*\/5 \* \* \* \* /);
-  expect(cron.find((line) => line.endsWith('/api/cron/openfootball'))).toMatch(/^15 5 \* \* \* /);
+  expect(cron.find((line) => line.endsWith('/api/cron/openfootball'))).toMatch(
+    /^15 \*\/6 \* \* \* /,
+  );
   expect(cron.find((line) => line.endsWith('/api/cron/live'))).toMatch(/^15 7 \* \* \* /);
   expect(footballSchedulerPolicy()).toMatchObject({
-    sourceMaxAgeMs: 26 * 3600000,
-    adminSourceMaxAgeMs: 26 * 3600000,
+    sourceMaxAgeMs: 7 * 3600000,
+    adminSourceMaxAgeMs: 7 * 3600000,
     secondaryMaxAgeMs: 26 * 3600000,
     signalMaxAgeMs: 900000,
   });
@@ -109,9 +114,7 @@ it('aligns historical publications while retaining API/demo publication lifetime
   for (const mode of ['http-cron', 'worker-loop']) {
     vi.stubEnv('FOOTBALL_SCHEDULER_MODE', mode);
     for (const kind of ['dataset', 'partial'] as const) {
-      expect(footballSnapshotLifetime('openfootball', kind)).toBe(
-        (mode === 'http-cron' ? 26 : 7) * 3600000,
-      );
+      expect(footballSnapshotLifetime('openfootball', kind)).toBe(7 * 3600000);
       for (const source of ['api-football', 'demo'] as const)
         expect(footballSnapshotLifetime(source, kind)).toBe(
           kind === 'dataset' ? 120000 : 7 * 3600000,

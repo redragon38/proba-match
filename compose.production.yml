@@ -14,6 +14,8 @@ services:
     env_file: .env.vps
     environment:
       FOOTBALL_SCHEDULER_MODE: http-cron
+      APP_ENV: production
+      NEXT_PUBLIC_SITE_URL: https://proba-match.com
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -35,8 +37,10 @@ services:
     env_file: .env.vps
     environment:
       FOOTBALL_SCHEDULER_MODE: http-cron
+      APP_ENV: production
+      NEXT_PUBLIC_SITE_URL: https://proba-match.com
     restart: unless-stopped
-    cpus: 0.35
+    cpus: 1.00
     # Background imports can monopolize their own CPU allocation; they must not
     # supervise or replace the public application process.
     command: ["node", "server.js"]

@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": {
+    "maxPages": null,
+    "delay": 0,
+    "truncated": false,
+    "resumedPages": 500,
+    "batchSize": null,
+    "sitemapUrls": 600,
+    "batchPending": false,
+    "queuedPaths": 611,
+    "linkChecksTruncated": false
+  },
+  "links": {
+    "discovered": 3226,
+    "additionalChecked": 2616,
+    "broken": [],
+    "redirects": [],
+    "orphanCandidates": []
+  },
+  "pages": 611,
+  "checks": 9777,
+  "passed": 9775,
+  "warnings": [
+    {
+      "category": "HTTPS",
+      "status": "WARNING",
+      "detail": "Public HTTPS origin required at launch"
+    },
+    {
+      "category": "synchronization",
+      "status": "WARNING",
+      "detail": "Authenticated data freshness not checked: SEO_HEALTH_TOKEN absent"
+    }
+  ],
+  "failures": [],
+  "browserViews": 20,
+  "maxHtmlBytes": 262681
+}

@@ -1,0 +1,33 @@
+
+> match-score@1.0.0 test:seo
+> node scripts/verify-seo.mjs
+
+SEO: 500/611 server-rendered pages
+{
+  "completed": true,
+  "batchPending": false,
+  "pages": 611,
+  "checks": 9777,
+  "browserViews": 20,
+  "links": {
+    "discovered": 3226,
+    "additionalChecked": 2616,
+    "broken": [],
+    "redirects": [],
+    "orphanCandidates": []
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "category": "HTTPS",
+      "status": "WARNING",
+      "detail": "Public HTTPS origin required at launch"
+    },
+    {
+      "category": "synchronization",
+      "status": "WARNING",
+      "detail": "Authenticated data freshness not checked: SEO_HEALTH_TOKEN absent"
+    }
+  ],
+  "report": "artifacts/seo-main-integration-2026-11-14/local-seo.json"
+}

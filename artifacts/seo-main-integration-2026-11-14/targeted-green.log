@@ -1,0 +1,13 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 tests/performance-payload.test.ts tests/dataset-revision.test.ts tests/performance-report.test.ts tests/performance-render.test.ts tests/scheduler-health.test.ts tests/football-health.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+
+ Test Files  6 passed (6)
+      Tests  28 passed (28)
+   Start at  15:33:00
+   Duration  50.32s (transform 2.93s, setup 0ms, import 10.91s, tests 23.03s, environment 3ms)
+

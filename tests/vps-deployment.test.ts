@@ -24,5 +24,7 @@ it('selects HTTP cron supervision explicitly for both VPS application processes'
   for (const service of ['app', 'worker']) {
     const block = compose.split(`  ${service}:`)[1].split(/\n  [a-z]+:/)[0];
     expect(block).toMatch(/FOOTBALL_SCHEDULER_MODE: http-cron/);
+    expect(block).toMatch(/APP_ENV: production/);
+    expect(block).toMatch(/NEXT_PUBLIC_SITE_URL: https:\/\/proba-match\.com/);
   }
 });

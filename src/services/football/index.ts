@@ -18,9 +18,9 @@ export const getDataset = requestCache(async function getDataset(): Promise<Data
     );
   }
   try {
-    // A revision changes only when a sync publishes a new snapshot. Sharing this tiny
-    // lookup briefly prevents every page view and polling request from opening a new
-    // PostgreSQL round trip while keeping live data at most a few seconds behind.
+    // Only read the tiny indexed revision row here; the full corpus remains cached
+    // by revision below. Coalesce in-flight lookups, but do not retain the marker:
+    // /api/updates may already have announced an import newer than a cached marker.
     const marker = await cache.get(
       'football:dataset-revision',
       () =>
@@ -30,15 +30,21 @@ export const getDataset = requestCache(async function getDataset(): Promise<Data
             select: { updatedAt: true, expiresAt: true },
           }),
         ),
-      10_000,
-      20_000,
+      0,
+      0,
     );
     return await datasets
       .get(
         `dataset:${marker?.updatedAt.toISOString() ?? 'empty'}`,
         async () => {
           try {
-            return await timed('db:dataset_load', readLocalDataset);
+            const data = await timed('db:dataset_load', readLocalDataset);
+            // A missing/unpublished snapshot is not evidence that public entities
+            // were deleted. Never replace the last good catalogue with an empty
+            // one: that would turn existing profiles into 404s and emit noindex.
+            if (!data.matches.length && !data.teams.length)
+              throw new Error('DATASET_NOT_PUBLISHED');
+            return data;
           } catch {
             log('dataset_read_failed', { code: 'DATABASE_UNAVAILABLE' });
             throw new Error('DATABASE_UNAVAILABLE');
@@ -54,20 +60,17 @@ export const getDataset = requestCache(async function getDataset(): Promise<Data
         );
       });
   } catch {
-    const unavailableWarning =
-      'Les données football sont temporairement indisponibles. Les guides et explications restent accessibles.';
-    return lastDataset
-      ? withSourceFreshness({
-          ...lastDataset,
-          degraded: true,
-          warning: [
-            lastDataset.warning,
-            'Dernières données sauvegardées. La base est temporairement indisponible.',
-          ]
-            .filter(Boolean)
-            .join(' '),
-        })
-      : emptyDataset(unavailableWarning);
+    if (!lastDataset) throw new Error('FOOTBALL_TEMPORARILY_UNAVAILABLE');
+    return withSourceFreshness({
+      ...lastDataset,
+      degraded: true,
+      warning: [
+        lastDataset.warning,
+        'Dernières données sauvegardées. La base est temporairement indisponible.',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    });
   }
 });
 let lastDataset: Dataset | undefined;

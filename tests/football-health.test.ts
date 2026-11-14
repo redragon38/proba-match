@@ -179,17 +179,17 @@ describe('VPS HTTP cron readiness', () => {
       finishedAt: status === 'running' ? null : new Date(now - age),
     });
     mocks.sources.mockResolvedValue([
-      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 20 * 3600000) },
-      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 20 * 3600000) },
+      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 6 * 3600000) },
+      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 6 * 3600000) },
     ]);
   }
-  it('observes a real cron execution and the daily source cadence without inventing a worker heartbeat', async () => {
+  it('observes a real cron execution and the six-hour source cadence without inventing a worker heartbeat', async () => {
     cronRun();
     expect(await footballHealth(now)).toMatchObject({
       status: 'warning',
       issues: [],
       worker: { mode: 'http-cron', state: 'active', status: 'RUNNING' },
-      thresholds: { sourceMaxAgeMs: 26 * 3600000 },
+      thresholds: { sourceMaxAgeMs: 7 * 3600000 },
     });
     expect(mocks.realtime).toHaveBeenCalledWith(
       expect.objectContaining({ where: { provider: 'fotmob-live' } }),
@@ -214,8 +214,8 @@ describe('VPS HTTP cron readiness', () => {
   it('retains stale-source failures despite a recent successful no-op cron', async () => {
     cronRun();
     mocks.sources.mockResolvedValue([
-      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 27 * 3600000) },
-      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 27 * 3600000) },
+      { id: 'openfootball:fr.1:2026', lastSyncedAt: new Date(now - 8 * 3600000) },
+      { id: 'espn:por.1:2026', lastSyncedAt: new Date(now - 8 * 3600000) },
     ]);
     expect(await footballHealth(now)).toMatchObject({
       status: 'fail',

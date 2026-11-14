@@ -99,9 +99,11 @@ export function standingsView(data: Dataset) {
       data: { ...catalogDataset(data), players: [] },
       seasons: cached.seasons,
       tables: cached.tables,
+      matchCounts: cached.matchCounts,
     };
   const seasons: Record<string, number[]> = {};
   const tables: Record<string, Standing[]> = {};
+  const matchCounts: Record<string, number> = {};
   for (const competition of data.competitions) {
     const matches = data.matches.filter((m) => m.competitionId === competition.id);
     seasons[competition.id] = [
@@ -109,6 +111,9 @@ export function standingsView(data: Dataset) {
     ].sort((a, b) => b - a);
     for (const season of seasons[competition.id]) {
       const year = matches.filter((m) => (m.season ?? competition.season) === season);
+      matchCounts[`${competition.id}:${season}`] = new Set(
+        year.filter((m) => m.countsForStandings !== false && validResult(m)).map((m) => m.id),
+      ).size;
       for (const scope of ['general', 'home', 'away', 'last5'] as const) {
         tables[`${competition.id}:${season}:${scope}`] =
           scope === 'general' && season === competition.season
@@ -123,8 +128,9 @@ export function standingsView(data: Dataset) {
       standings: data.standings,
       seasons,
       tables,
+      matchCounts,
     });
-  return { data: { ...catalogDataset(data), players: [] }, seasons, tables };
+  return { data: { ...catalogDataset(data), players: [] }, seasons, tables, matchCounts };
 }
 const standingsCache = new WeakMap<
   Dataset['matches'],
@@ -133,6 +139,7 @@ const standingsCache = new WeakMap<
     standings: Dataset['standings'];
     seasons: Record<string, number[]>;
     tables: Record<string, Standing[]>;
+    matchCounts: Record<string, number>;
   }
 >();
 /** Catalogues never use fixtures, injuries or standings. */
@@ -189,6 +196,32 @@ export function matchDetailDataset(data: Dataset, match: Match): Dataset {
       })),
   };
 }
+/** Profiles render historical scores/statistics, but open full details on the match's own page. */
+export function profileDataset(data: Dataset, ids: string[], focusedMatch?: string): Dataset {
+  const selected = new Set(ids);
+  const scoped = teamDataset(data, ids);
+  const teamIds = new Set([
+    ...ids,
+    ...scoped.matches.flatMap((match) => [match.homeId, match.awayId]),
+  ]);
+  const competitionIds = new Set([
+    ...scoped.matches.map((match) => match.competitionId),
+    ...data.teams.filter((team) => selected.has(team.id)).map((team) => team.competitionId),
+  ]);
+  return {
+    ...scoped,
+    teams: scoped.teams.filter((team) => teamIds.has(team.id)),
+    competitions: scoped.competitions.filter((competition) => competitionIds.has(competition.id)),
+    standings: Object.fromEntries(
+      Object.entries(scoped.standings)
+        .filter(([id]) => competitionIds.has(id))
+        .map(([id, rows]) => [id, rows.filter((row) => selected.has(row.teamId))]),
+    ),
+    matches: scoped.matches.map((match) =>
+      match.id === focusedMatch ? match : { ...match, lineups: [], performances: undefined },
+    ),
+  };
+}
 export function competitionDataset(data: Dataset, id: string): Dataset {
   const matches = data.matches.filter((m) => m.competitionId === id);
   const teams = new Set(matches.flatMap((m) => [m.homeId, m.awayId]));
@@ -201,7 +234,11 @@ export function competitionDataset(data: Dataset, id: string): Dataset {
   };
 }
 /** Do not serialize the historical corpus or a complete roster into the match dashboard. */
-export function dashboardDataset(data: Dataset, date: string, relatedMatches: Match[] = []): Dataset {
+export function dashboardDataset(
+  data: Dataset,
+  date: string,
+  relatedMatches: Match[] = [],
+): Dataset {
   const start = new Date(`${date}T00:00:00Z`).getTime() - 86400_000;
   const matches = data.matches
     .filter((m) => {

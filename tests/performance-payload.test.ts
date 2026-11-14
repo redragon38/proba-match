@@ -9,7 +9,11 @@ import { performanceData } from '@/lib/performance-payload';
 
 const mocks = vi.hoisted(() => ({ dataset: vi.fn(), evaluations: vi.fn() }));
 vi.mock('@/services/football', () => ({ getDataset: mocks.dataset }));
-vi.mock('@/services/predictions', () => ({ getEvaluations: mocks.evaluations }));
+vi.mock('@/services/predictions', () => ({
+  getEvaluations: mocks.evaluations,
+  getPublicEvaluations: mocks.evaluations,
+}));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => ({ value: 'test' }) }) }));
 vi.mock('@/lib/auth', () => ({ verifyAdminSession: () => true }));
 import PredictionReportPage from '@/app/bilan-predictions/page';
@@ -85,19 +89,18 @@ describe('Public prediction report payload', () => {
       },
     ];
     mocks.evaluations.mockResolvedValue(rows);
-    const page = await PredictionReportPage();
+    const page = await PredictionReportPage({ searchParams: Promise.resolve({}) });
     const props = page.props as Parameters<typeof Performance>[0];
     const serialized = JSON.stringify(props.data);
     expect(serialized).not.toContain('DETAILS_MUST_STAY_ON_SERVER');
-    expect(serialized).not.toContain('statistics');
-    expect(serialized).not.toContain('lineups');
+    expect(props.data.matches.every((m) => !m.statistics.length && !m.lineups.length)).toBe(true);
     expect(serialized.length).toBeLessThan(JSON.stringify(data).length / 4);
-    expect(props.data.matches.map((m) => m.id)).toEqual(data.matches.map((m) => m.id));
-    expect(props.rows).toEqual(rows);
+    expect(props.data.matches.map((m) => m.id)).toEqual(['report-0']);
+    expect(props.summary?.nonEvaluable).toBe(79);
     expect(metrics(props.rows)).toEqual(metrics(rows));
     const before = renderToStaticMarkup(createElement(Performance, { ...props, data }));
     const after = renderToStaticMarkup(page);
     expect(after).toBe(before);
-    expect(after).toContain('80');
+    expect(after).toContain('79');
   });
 });

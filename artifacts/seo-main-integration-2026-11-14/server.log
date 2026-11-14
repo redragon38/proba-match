@@ -1,0 +1,15 @@
+
+> match-score@1.0.0 start
+> next start --port 3097
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3097
+- Network:       http://192.168.1.238:3097
+✓ Ready in 1572ms
+⚠ Warning: Next.js ignored package-lock.json in /Users/lucas/Documents/ChatGPT/walbourg because it is outside the current Git repository (/Users/lucas/Documents/ChatGPT/walbourg/proba-match).
+ To use this directory, set `outputFileTracingRoot` in your Next.js config.
+
+✓ Running next.config.ts took 602ms
+⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T14:40:07.222Z","code":"db:dataset_revision","durationMs":1233,"count":0}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T14:40:07.246Z","code":"/api/live","durationMs":1258,"count":0}

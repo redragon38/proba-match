@@ -7,8 +7,8 @@ export function footballSchedulerPolicy() {
     throw new Error('INVALID_FOOTBALL_SCHEDULER_MODE');
   return {
     mode,
-    sourceMaxAgeMs: (mode === 'http-cron' ? 26 : 7) * 3600000,
-    adminSourceMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 6 * 3600000 + 5 * 60000,
+    sourceMaxAgeMs: 7 * 3600000,
+    adminSourceMaxAgeMs: mode === 'http-cron' ? 7 * 3600000 : 6 * 3600000 + 5 * 60000,
     secondaryMaxAgeMs: mode === 'http-cron' ? 26 * 3600000 : 5 * 60000,
     signalMaxAgeMs: mode === 'http-cron' ? 15 * 60000 : 2 * 60000,
   } as const;

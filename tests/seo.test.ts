@@ -49,6 +49,10 @@ describe('SEO contract', () => {
     expect(() => siteOrigin('http://localhost:3000')).toThrow();
   });
   it('normalizes one HTTPS origin and rejects credentials, paths and insecure public hosts', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('APP_ENV', '');
+    vi.stubEnv('VERCEL_ENV', '');
+    expect(siteOrigin(undefined)).toBe('https://proba-match.com');
     expect(siteOrigin('https://football.example/')).toBe('https://football.example');
     expect(siteOrigin('http://localhost:3000')).toBe('http://localhost:3000');
     for (const url of [

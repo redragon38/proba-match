@@ -1,0 +1,34 @@
+
+> match-score@1.0.0 test
+> vitest run --maxWorkers=1 tests/performance-payload.test.ts tests/dataset-revision.test.ts tests/scheduler-health.test.ts tests/football-health.test.ts
+
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/performance-payload.test.ts (3 tests | 1 failed) 883ms
+     × keeps every filter, result and non-evaluable count without shipping match details 335ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/performance-payload.test.ts > Public prediction report payload > keeps every filter, result and non-evaluable count without shipping match details
+AssertionError: expected '{"source":"openfootball","updatedAt":…' not to contain 'DETAILS_MUST_STAY_ON_SERVER'
+
+Expected: "DETAILS_MUST_STAY_ON_SERVER"
+Received: "{"source":"openfootball","updatedAt":"2026-09-12T12:00:00.000Z","competitions":[{"id":"61","slug":"ligue-1","name":"Ligue 1","country":"France","flag":"🇫🇷","season":2026},{"id":"39","slug":"premier-league","name":"Premier League","country":"Angleterre","flag":"🏴","season":2026},{"id":"140","slug":"la-liga","name":"La Liga","country":"Espagne","flag":"🇪🇸","season":2026},{"id":"135","slug":"serie-a","name":"Serie A","country":"Italie","flag":"🇮🇹","season":2026},{"id":"78","slug":"bundesliga","name":"Bundesliga","country":"Allemagne","flag":"🇩🇪","season":2026},{"id":"2","slug":"ligue-des-champions","name":"Ligue des champions","country":"Europe","flag":"🇪🇺","season":2026}],"teams":[{"id":"t1","slug":"paris-saint-germain","name":"Paris Saint-Germain","short":"PSG","color":"#173c79","competitionId":"61","venue":"Parc des Princes","coach":"Luis Enrique","country":"France"},{"id":"t2","slug":"olympique-de-marseille","name":"Olympique de Marseille","short":"OM","color":"#159dce","competitionId":"61","venue":"Orange Vélodrome","coach":"Roberto De Zerbi","country":"France"}],"players":[],"matches":[{"id":"report-0","slug":"report-0","homeId":"t1","awayId":"t2","competitionId":"61","kickoff":"2026-09-08T12:00:00.000Z","status":"finished","homeScore":0,"awayScore":2,"minute":null,"round":"Journée 4","venue":"Parc des Princes","referee":"DETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVERDETAILS_MUST_STAY_ON_SERVER","events":[],"lineups":[],"performances":[],"statistics":[],"updatedAt":"2026-09-12T12:00:00.000Z","source":"demo","resultRevisions":[]}],"standings":{},"injuries":[]}"
+
+ ❯ tests/performance-payload.test.ts:92:28
+     90|     const props = page.props as Parameters<typeof Performance>[0];
+     91|     const serialized = JSON.stringify(props.data);
+     92|     expect(serialized).not.toContain('DETAILS_MUST_STAY_ON_SERVER');
+       |                            ^
+     93|     expect(props.data.matches.every((m) => !m.statistics.length && !m.…
+     94|     expect(serialized.length).toBeLessThan(JSON.stringify(data).length…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 24 passed (25)
+   Start at  15:31:11
+   Duration  29.98s (transform 3.07s, setup 0ms, import 10.27s, tests 2.99s, environment 11ms)
+

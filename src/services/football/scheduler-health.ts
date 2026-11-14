@@ -23,10 +23,10 @@ export function schedulerSourcesLate(
   );
 }
 
-function nextDailyOpenSlot(now: number) {
+function nextOpenSlot(now: number) {
   const next = new Date(now);
-  next.setUTCHours(5, 15, 0, 0);
-  if (next.getTime() <= now) next.setUTCDate(next.getUTCDate() + 1);
+  next.setUTCHours(Math.floor(next.getUTCHours() / 6) * 6, 15, 0, 0);
+  if (next.getTime() <= now) next.setUTCHours(next.getUTCHours() + 6);
   return next.toISOString();
 }
 
@@ -51,7 +51,7 @@ export async function readSchedulerHealth(now = Date.now()): Promise<SchedulerHe
     orderBy: { startedAt: 'desc' },
     select: { status: true, startedAt: true, finishedAt: true },
   });
-  const nextOpen = nextDailyOpenSlot(now);
+  const nextOpen = nextOpenSlot(now);
   const checkedAt = run?.finishedAt ?? run?.startedAt;
   if (!checkedAt || !Number.isFinite(checkedAt.getTime()))
     return { mode: policy.mode, nextOpen, state: 'unknown', status: 'STOPPED' };

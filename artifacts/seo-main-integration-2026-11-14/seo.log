@@ -1,0 +1,19 @@
+
+> match-score@1.0.0 test:seo
+> node scripts/verify-seo.mjs
+
+SEO: 0/610 server-rendered pages
+SEO: 250/611 server-rendered pages
+SEO: 500/611 server-rendered pages
+file:///Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/@axe-core/playwright/dist/index.mjs:218
+      throw new Error(
+            ^
+
+Error: page.evaluate: Target page, context or browser has been closed
+ Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md
+    at AxeBuilder.analyze (file:///Users/lucas/Documents/ChatGPT/walbourg/proba-match/node_modules/@axe-core/playwright/dist/index.mjs:218:13)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+    at async file:///Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-seo.mjs:590:21
+
+Node.js v24.15.0
