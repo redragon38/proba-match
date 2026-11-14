@@ -1,0 +1,31 @@
+
+> match-score@1.0.0 test:e2e
+> playwright test tests/e2e/hardening.spec.ts tests/e2e/platform.spec.ts tests/e2e/analytics-isolation.spec.ts --timeout=120000
+
+
+Running 18 tests using 1 worker
+
+(node:92855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/analytics-isolation.spec.ts:3:1 › local interactions never load the production Analytics collector (4.8s)
+  ✓   2 [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow (25.1s)
+  ✓   3 [desktop] › tests/e2e/hardening.spec.ts:46:1 › a failed search keeps the interface understandable and saved favourites intact (3.8s)
+  ✓   4 [desktop] › tests/e2e/platform.spec.ts:8:1 › accueil, filtres et navigation calendrier (4.2s)
+  ✓   5 [desktop] › tests/e2e/platform.spec.ts:23:1 › onglets match et liens vers les équipes du catalogue réel (3.9s)
+  ✓   6 [desktop] › tests/e2e/platform.spec.ts:43:1 › favoris et préférences persistants (3.4s)
+  ✓   7 [desktop] › tests/e2e/platform.spec.ts:59:1 › comparateur et classements ne dépendent pas de données fictives (2.9s)
+  ✓   8 [desktop] › tests/e2e/platform.spec.ts:75:1 › protection admin et véritables erreurs HTTP 404 (4.8s)
+  ✓   9 [desktop] › tests/e2e/platform.spec.ts:84:1 › routes publiques et thème (16.9s)
+(node:92966) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [mobile] › tests/e2e/analytics-isolation.spec.ts:3:1 › local interactions never load the production Analytics collector (5.5s)
+  ✓  11 [mobile] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow (28.0s)
+  ✓  12 [mobile] › tests/e2e/hardening.spec.ts:46:1 › a failed search keeps the interface understandable and saved favourites intact (2.0s)
+  ✓  13 [mobile] › tests/e2e/platform.spec.ts:8:1 › accueil, filtres et navigation calendrier (4.8s)
+  ✓  14 [mobile] › tests/e2e/platform.spec.ts:23:1 › onglets match et liens vers les équipes du catalogue réel (4.0s)
+  ✓  15 [mobile] › tests/e2e/platform.spec.ts:43:1 › favoris et préférences persistants (4.0s)
+  ✓  16 [mobile] › tests/e2e/platform.spec.ts:59:1 › comparateur et classements ne dépendent pas de données fictives (3.4s)
+  ✓  17 [mobile] › tests/e2e/platform.spec.ts:75:1 › protection admin et véritables erreurs HTTP 404 (3.4s)
+  ✓  18 [mobile] › tests/e2e/platform.spec.ts:84:1 › routes publiques et thème (6.0s)
+
+  18 passed (2.4m)

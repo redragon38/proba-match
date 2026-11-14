@@ -1,0 +1,6 @@
+
+> match-score@1.0.0 typecheck
+> tsc --noEmit
+
+src/services/football/scheduler-health.ts(49,14): error TS2322: Type 'string' is not assignable to type '"worker-loop" | "http-cron"'.
+src/services/football/scheduler-health.ts(53,5): error TS2322: Type 'string' is not assignable to type '"worker-loop" | "http-cron"'.

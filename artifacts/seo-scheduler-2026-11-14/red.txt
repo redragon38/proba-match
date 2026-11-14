@@ -1,0 +1,265 @@
+
+ RUN  v4.1.12 /Users/lucas/Documents/ChatGPT/walbourg/proba-match
+
+ ❯ tests/vps-deployment.test.ts (3 tests | 1 failed) 371ms
+   × selects HTTP cron supervision explicitly for both VPS application processes 23ms
+ ❯ tests/football-health.test.ts (12 tests | 3 failed) 157ms
+     × observes a real cron execution and the daily source cadence without inventing a worker heartbeat 30ms
+     × reports a failed cron as degraded instead of presenting an active scheduler as healthy 3ms
+     × rejects unknown scheduler modes instead of silently weakening supervision 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/football-health.test.ts > VPS HTTP cron readiness > observes a real cron execution and the daily source cadence without inventing a worker heartbeat
+AssertionError: expected { status: 'fail', …(13) } to match object { status: 'warning', issues: [], …(2) }
+(31 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": [],
+-   "status": "warning",
++   "issues": [
++     "OPENFOOTBALL_STALE",
++     "ESPN_STALE",
++     "WORKER_INACTIVE",
++   ],
++   "status": "fail",
+    "thresholds": {
+-     "sourceMaxAgeMs": 93600000,
++     "sourceMaxAgeMs": 25200000,
+    },
+    "worker": {
+-     "mode": "http-cron",
+-     "state": "active",
+-     "status": "RUNNING",
++     "state": "unknown",
++     "status": "STOPPED",
+    },
+  }
+
+ ❯ tests/football-health.test.ts:186:39
+    184|   it('observes a real cron execution and the daily source cadence with…
+    185|     cronRun();
+    186|     expect(await footballHealth(now)).toMatchObject({
+       |                                       ^
+    187|       status: 'warning', issues: [],
+    188|       worker: { mode: 'http-cron', state: 'active', status: 'RUNNING' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/football-health.test.ts > VPS HTTP cron readiness > reports a failed cron as degraded instead of presenting an active scheduler as healthy
+AssertionError: expected { status: 'fail', …(13) } to match object { warnings: ArrayContaining{…}, …(1) }
+(34 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "warnings": [
+-     "WORKER_DEGRADED",
++     "SECONDARY_NOT_CONFIGURED",
+    ],
+    "worker": {
+-     "state": "active",
+-     "status": "DEGRADED",
++     "state": "unknown",
++     "status": "STOPPED",
+    },
+  }
+
+ ❯ tests/football-health.test.ts:212:39
+    210|   it('reports a failed cron as degraded instead of presenting an activ…
+    211|     cronRun('failed');
+    212|     expect(await footballHealth(now)).toMatchObject({warnings:expect.a…
+       |                                       ^
+    213|   });
+    214|   it('rejects unknown scheduler modes instead of silently weakening su…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/football-health.test.ts > VPS HTTP cron readiness > rejects unknown scheduler modes instead of silently weakening supervision
+AssertionError: promise resolved "{ status: 'warning', issues: [], …(12) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "cache": {
++     "coalesced": 0,
++     "entries": 0,
++     "failures": 0,
++     "hitRate": null,
++     "hits": 0,
++     "loadMs": 0,
++     "loads": 0,
++     "requests": 0,
++     "scope": "current_process",
++     "stale": 0,
++   },
++   "dataFreshness": [
++     {
++       "ageMs": 0,
++       "source": "openfootball:fr.1:2026",
++       "updatedAt": 2026-11-14T11:38:04.727Z,
++     },
++     {
++       "ageMs": 0,
++       "source": "espn:por.1:2026",
++       "updatedAt": 2026-11-14T11:38:04.727Z,
++     },
++   ],
++   "database": "available",
++   "datasetUpdatedAt": "2026-11-14T11:38:04.727Z",
++   "issues": [],
++   "providerStatus": {
++     "api-football": {
++       "consecutiveFailures": 0,
++       "durationMs": null,
++       "historyScope": "latest_50_jobs_all_providers",
++       "importedElements": null,
++       "lastError": null,
++       "lastSuccessfulSync": null,
++       "lastSync": null,
++       "requests": null,
++     },
++     "espn": {
++       "consecutiveFailures": 0,
++       "durationMs": null,
++       "historyScope": "latest_50_jobs_all_providers",
++       "importedElements": null,
++       "lastError": null,
++       "lastSuccessfulSync": null,
++       "lastSync": null,
++       "requests": null,
++     },
++     "espn-players": {
++       "consecutiveFailures": 0,
++       "durationMs": null,
++       "historyScope": "latest_50_jobs_all_providers",
++       "importedElements": null,
++       "lastError": null,
++       "lastSuccessfulSync": null,
++       "lastSync": null,
++       "requests": null,
++     },
++     "openfootball": {
++       "consecutiveFailures": 0,
++       "durationMs": null,
++       "historyScope": "latest_50_jobs_all_providers",
++       "importedElements": null,
++       "lastError": null,
++       "lastSuccessfulSync": null,
++       "lastSync": null,
++       "requests": null,
++     },
++     "thesportsdb": {
++       "consecutiveFailures": 0,
++       "durationMs": null,
++       "historyScope": "latest_50_jobs_all_providers",
++       "importedElements": null,
++       "lastError": null,
++       "lastSuccessfulSync": null,
++       "lastSync": null,
++       "requests": null,
++     },
++   },
++   "recentRuns": [],
++   "secondary": {
++     "configured": false,
++     "remaining": 90,
++   },
++   "sources": [
++     {
++       "id": "openfootball:fr.1:2026",
++       "lastSyncedAt": 2026-11-14T11:38:04.727Z,
++     },
++     {
++       "id": "espn:por.1:2026",
++       "lastSyncedAt": 2026-11-14T11:38:04.727Z,
++     },
++   ],
++   "status": "warning",
++   "telemetry": {
++     "operations": {
++       "db:health": {
++         "count": 14,
++         "errors": 1,
++         "p50Ms": 0.19,
++         "p95Ms": 2.06,
++       },
++     },
++     "scope": "current_process_last_15_minutes_max_200_samples",
++   },
++   "thresholds": {
++     "repeatedFailures": 3,
++     "slowOperationMs": 1000,
++     "sourceMaxAgeMs": 25200000,
++   },
++   "warnings": [
++     "SECONDARY_NOT_CONFIGURED",
++   ],
++   "worker": {
++     "checkedAt": "2026-11-14T11:38:04.727Z",
++     "nextOpen": "2026-11-14T11:38:04.727Z",
++     "secondaryStatus": "disabled",
++     "state": "active",
++     "status": "RUNNING",
++   },
+  }
+
+ ❯ tests/football-health.test.ts:216:38
+    214|   it('rejects unknown scheduler modes instead of silently weakening su…
+    215|     vi.stubEnv('FOOTBALL_SCHEDULER_MODE','typo');
+    216|     await expect(footballHealth(now)).rejects.toThrow('INVALID_FOOTBAL…
+       |                                      ^
+    217|   });
+    218| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/vps-deployment.test.ts > selects HTTP cron supervision explicitly for both VPS application processes
+AssertionError: expected '\n    build:\n      context: .\n     …' to match /FOOTBALL_SCHEDULER_MODE: http-cron/
+
+- Expected:
+/FOOTBALL_SCHEDULER_MODE: http-cron/
+
++ Received:
+"
+    build:
+      context: .
+      target: runner
+    env_file: .env.vps
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    # Keep enough CPU reserved for public SSR while background imports are active.
+    cpus: 1.50
+    healthcheck:
+      # Report transient saturation without killing PID 1 and creating a restart loop.
+      test: [\"CMD\", \"node\", \"-e\", \"fetch('http://127.0.0.1:3000/healthz.txt',{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))\"]
+      interval: 30s
+      timeout: 10s
+      retries: 4
+      start_period: 30s
+"
+
+ ❯ tests/vps-deployment.test.ts:26:19
+     24|   for (const service of ['app','worker']) {
+     25|     const block = compose.split(`  ${service}:`)[1].split(/\n  [a-z]+:…
+     26|     expect(block).toMatch(/FOOTBALL_SCHEDULER_MODE: http-cron/);
+       |                   ^
+     27|   }
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 11 passed (15)
+   Start at  12:38:02
+   Duration  2.87s (transform 366ms, setup 0ms, import 867ms, tests 528ms, environment 0ms)

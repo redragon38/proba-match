@@ -1,5 +1,6 @@
 # Complément SEO technique — 14 novembre 2026
 
+> Complément ultérieur du 14 novembre : [supervision du Compose, expiration et état public des données](../seo-scheduler-2026-11-14/RAPPORT.md). La cohérence de supervision mentionnée comme ouverte ci-dessous est corrigée localement ; le fonctionnement réel sur le VPS et la dernière publication restent à diagnostiquer.
 ## Périmètre et décision d’hébergement
 
 Ce complément poursuit l’[audit initial](../seo-2026-11-13/RAPPORT.md). Le relevé public initial couvre **6 856 URL de sitemap et 1 505 autres URL HTML, soit 8 361 URL uniques**. Ces nombres proviennent du crawl enregistré du 13 novembre ; ils ne constituent pas un nouveau crawl de production après correction.

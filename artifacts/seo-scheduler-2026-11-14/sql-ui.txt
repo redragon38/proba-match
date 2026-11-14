@@ -1,0 +1,47 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T12:13:06.501Z","code":"UNEXPECTED_ERROR","runId":"cmwgd9lj70001vwzzqqe5m959"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:13:06.567Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:13:06.569Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:13:06.572Z","durationMs":3,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:13:07.427Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T12:13:13.857Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:13:13.882Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:13:13.892Z","durationMs":9}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:13:13.897Z","durationMs":5,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:13:14.203Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:13:14.217Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:13:14.221Z","durationMs":3}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:13:14.226Z","durationMs":5,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:13:14.534Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:29.599Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:29.607Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:29.614Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:29.625Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:29.639Z","count":5}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:13:43.069Z","count":6}
+{"event":"SECONDARY_API_LIMIT_REACHED","at":"2026-11-14T12:14:05.475Z"}
+{"event":"SYNC_MATCH_FAILED","at":"2026-11-14T12:14:05.475Z","code":"SECONDARY_UNAVAILABLE"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:14:05.577Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:14:05.578Z","durationMs":1}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:14:05.580Z","durationMs":2,"count":1}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T12:14:05.581Z","code":"provider:openfootball_transport","durationMs":0,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FAILED","at":"2026-11-14T12:14:05.581Z","code":"INVALID_SOURCE_DATA"}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:14:05.581Z","count":0}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:14:05.770Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:14:05.774Z","durationMs":4}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:14:05.777Z","durationMs":3,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:14:05.990Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:14:20.462Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:14:20.464Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:14:20.467Z","durationMs":3,"count":2}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:14:20.622Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:14:34.929Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:14:34.945Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:14:34.976Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:14:35.108Z","count":4}
+HTTP cron integration PASS: actual authenticated no-op job, persisted execution, admin at three widths, noindex, protected health and stale execution rejection.
+PostgreSQL integration PASS: failed lease recovery, two automatic scheduler imports (accelerated clock), imports, idempotence, reschedule, new fixtures, no key, live score/minute/events/statistics/lineups, injuries/recovery, final score/standings, quota fallback, source outage, production cache and automatic UI refresh, cron authentication.

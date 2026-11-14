@@ -1,0 +1,21 @@
+
+> match-score@1.0.0 test:scheduler-db
+> node --conditions=react-server --import tsx scripts/verify-scheduler-expiry.ts
+
+{"writer":"dataset","mode":"http-cron","remainingMs":25198921,"expectedMs":93600000}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: dataset: expiry must match the actual scheduler cadence
+    at assertExpiry (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-scheduler-expiry.ts:47:12)
+    at async <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-scheduler-expiry.ts:66:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

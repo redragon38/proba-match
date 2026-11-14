@@ -1,0 +1,9 @@
+
+> match-score@1.0.0 typecheck
+> tsc --noEmit
+
+src/app/admin/page.tsx(89,20): error TS2304: Cannot find name 'schedulerSourcesLate'.
+tests/scheduler-health.test.ts(95,12): error TS2304: Cannot find name 'schedulerSourcesLate'.
+tests/scheduler-health.test.ts(96,12): error TS2304: Cannot find name 'schedulerSourcesLate'.
+tests/scheduler-health.test.ts(98,14): error TS2304: Cannot find name 'schedulerSourcesLate'.
+tests/scheduler-health.test.ts(99,12): error TS2304: Cannot find name 'schedulerSourcesLate'.

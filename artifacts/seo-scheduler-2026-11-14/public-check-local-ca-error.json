@@ -1,0 +1,1 @@
+{"error": "URLError", "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>", "seconds": 0.509}

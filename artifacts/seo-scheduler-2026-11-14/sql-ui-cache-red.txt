@@ -1,0 +1,43 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T12:09:18.097Z","code":"UNEXPECTED_ERROR","runId":"cmwgd4pal0001vwsm2pc8rp6r"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:09:18.133Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:09:18.134Z","durationMs":1}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:09:18.137Z","durationMs":3,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:09:18.394Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T12:09:24.791Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:09:24.821Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:09:24.822Z","durationMs":1}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:09:24.824Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:09:25.089Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:09:25.111Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:09:25.119Z","durationMs":7}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:09:25.122Z","durationMs":3,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:09:25.324Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:09:38.123Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:09:38.147Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:09:38.162Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:09:38.175Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:09:38.181Z","count":5}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Internal live API receives updated score
+
+0 !== 1
+
+    at <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:430:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

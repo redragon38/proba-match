@@ -1,0 +1,27 @@
+
+> match-score@1.0.0 test:seo
+> node scripts/verify-seo.mjs
+
+SEO: 0/599 server-rendered pages
+SEO: 250/599 server-rendered pages
+SEO: 500/599 server-rendered pages
+{
+  "pages": 599,
+  "checks": 8987,
+  "browserViews": 18,
+  "links": {
+    "discovered": 3213,
+    "additionalChecked": 2615,
+    "broken": [],
+    "redirects": []
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "category": "HTTPS",
+      "status": "WARNING",
+      "detail": "Public HTTPS origin required at launch"
+    }
+  ],
+  "report": "artifacts/seo-scheduler-2026-11-14/local-seo.json"
+}

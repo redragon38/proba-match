@@ -1,0 +1,5 @@
+{
+  "result": "PASS",
+  "nonLocalDatabaseRefused": true,
+  "validation": "Guard rejects the reserved .invalid hostname before constructing a database client"
+}

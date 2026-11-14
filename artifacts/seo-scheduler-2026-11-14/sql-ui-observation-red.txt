@@ -1,0 +1,60 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T12:04:29.325Z","code":"UNEXPECTED_ERROR","runId":"cmwgcyih60001vwjg4pz8pvfq"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:04:29.412Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:04:29.414Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:04:29.433Z","durationMs":18,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:04:30.232Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T12:04:36.637Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:04:36.669Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:04:36.675Z","durationMs":6}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:04:36.682Z","durationMs":7,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:04:37.112Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:04:37.143Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:04:37.148Z","durationMs":5}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:04:37.157Z","durationMs":8,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:04:37.575Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:01.868Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:01.892Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:01.896Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:01.906Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:01.919Z","count":5}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:02.829Z","count":6}
+{"event":"SECONDARY_API_LIMIT_REACHED","at":"2026-11-14T12:05:18.438Z"}
+{"event":"SYNC_MATCH_FAILED","at":"2026-11-14T12:05:18.438Z","code":"SECONDARY_UNAVAILABLE"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:05:18.578Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:05:18.585Z","durationMs":7}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:05:18.592Z","durationMs":6,"count":1}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T12:05:18.596Z","code":"provider:openfootball_transport","durationMs":0,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FAILED","at":"2026-11-14T12:05:18.596Z","code":"INVALID_SOURCE_DATA"}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:05:18.596Z","count":0}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:05:18.998Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:05:19.001Z","durationMs":1}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:05:19.004Z","durationMs":3,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:05:19.438Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T12:05:20.990Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T12:05:21.002Z","durationMs":11}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T12:05:21.009Z","durationMs":6,"count":2}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T12:05:21.510Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:44.308Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:44.360Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:44.394Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T12:05:44.702Z","count":4}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"issues":["OPENFOOTBALL_STALE","ESPN_STALE"],"worker":{"mode":"http-cron","checkedAt":"2026-11-14T12:05:00.787Z","nextOpen":"2026-11-15T05:15:00.000Z","state":"active","status":"RUNNING"},"observed":{"startedAt":"2026-11-14T11:50:22.369Z","finishedAt":"2026-11-14T11:50:22.369Z","status":"success"}}
+    at <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:691:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

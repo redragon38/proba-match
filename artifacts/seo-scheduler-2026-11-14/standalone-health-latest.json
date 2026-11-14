@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "http": 503,
+  "worker": {
+    "mode": "http-cron",
+    "nextOpen": "2026-11-15T05:15:00.000Z",
+    "state": "unknown",
+    "status": "STOPPED"
+  },
+  "issues": [
+    "OPENFOOTBALL_STALE",
+    "ESPN_STALE",
+    "WORKER_INACTIVE"
+  ],
+  "unauthenticatedStatus": 401,
+  "scope": "local standalone; isolated PostgreSQL without cron observations"
+}

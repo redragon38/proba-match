@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "secretRedaction": "PASS",
+  "scope": "Node diagnostic against isolated local standalone; Docker wrapper not executed",
+  "output": {
+    "serverTime": "2026-11-14T14:02:59.162Z",
+    "config": {
+      "productionEnvironment": true,
+      "canonicalConfigured": true,
+      "cronSecretLongEnough": true,
+      "databaseConfigured": true
+    },
+    "http": 503,
+    "issues": [
+      "OPENFOOTBALL_STALE",
+      "ESPN_STALE",
+      "WORKER_INACTIVE"
+    ],
+    "warnings": [
+      "SECONDARY_NOT_CONFIGURED"
+    ],
+    "scheduler": {
+      "mode": "http-cron",
+      "state": "unknown",
+      "status": "STOPPED"
+    },
+    "currentSeasonSources": 0,
+    "missingSourceDates": 0,
+    "maximumSourceAgeHours": null,
+    "datasetUpdatedAt": "2026-11-14T13:29:25.077Z"
+  }
+}

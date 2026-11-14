@@ -1,0 +1,17 @@
+
+> match-score@1.0.0 test:scheduler-db
+> node --conditions=react-server --import tsx scripts/verify-scheduler-expiry.ts
+
+{"writer":"dataset","mode":"http-cron","remainingMs":93596955,"expectedMs":93600000}
+{"writer":"profiles","mode":"http-cron","remainingMs":93597860,"expectedMs":93600000}
+{"writer":"details","mode":"http-cron","remainingMs":93597842,"expectedMs":93600000}
+{"writer":"dataset","mode":"worker-loop","remainingMs":25198413,"expectedMs":25200000}
+{"writer":"profiles","mode":"worker-loop","remainingMs":25198479,"expectedMs":25200000}
+{"writer":"details","mode":"worker-loop","remainingMs":25198047,"expectedMs":25200000}
+{"writer":"api-football","mode":"http-cron","remainingMs":117282,"expectedMs":120000}
+{"writer":"api-football profiles","mode":"http-cron","remainingMs":25197620,"expectedMs":25200000}
+{"writer":"api-football details","mode":"http-cron","remainingMs":25195762,"expectedMs":25200000}
+{"writer":"demo","mode":"http-cron","remainingMs":117643,"expectedMs":120000}
+{"writer":"demo profiles","mode":"http-cron","remainingMs":25197797,"expectedMs":25200000}
+{"writer":"demo details","mode":"http-cron","remainingMs":25197789,"expectedMs":25200000}
+PASS: all publication paths match scheduler cadence; API/demo expiry and stale-data warnings preserved.

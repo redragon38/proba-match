@@ -1,0 +1,20 @@
+
+> match-score@1.0.0 lint
+> eslint .
+
+
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/app/admin/page.tsx
+  89:15  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/Users/lucas/Documents/ChatGPT/walbourg/proba-match/src/app/admin/page.tsx:89:15
+  87 |   );
+  88 |   const sources = extra?.[0].filter((source) => scopeIds.has(source.id)) ?? [];
+> 89 |   const now = Date.now();
+     |               ^^^^^^^^^^ Cannot call impure function
+  90 |   const syncLate =
+  91 |     sources.length !== scopeIds.size ||
+  92 |     sources.some(  react-hooks/purity
+
+✖ 1 problem (1 error, 0 warnings)

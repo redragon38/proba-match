@@ -1,0 +1,5 @@
+
+> match-score@1.0.0 typecheck
+> tsc --noEmit
+
+scripts/verify-football-db.ts(671,44): error TS2339: Property 'documentElement' does not exist on type '{ name: string; matches: { team1: string; team2: string; date: string; time: string; score: { ft: number[] | undefined; }; }[]; }'.

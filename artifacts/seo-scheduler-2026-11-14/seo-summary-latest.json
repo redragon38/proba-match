@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-11-14T13:31:28.687Z",
+  "pages": 599,
+  "checks": 8987,
+  "statuses": {
+    "PASS": 8986,
+    "WARNING": 1,
+    "FAIL": 0
+  },
+  "browserViews": 18,
+  "browserErrors": 0,
+  "overflows": 0,
+  "axeViolations": 0,
+  "links": {
+    "discovered": 3213,
+    "additionalChecked": 2615,
+    "broken": [],
+    "redirects": []
+  },
+  "indexable": 589,
+  "unreachable": [],
+  "maxDepth": 3,
+  "maxHtmlBytes": 261631,
+  "bilanHtmlBytes": 86988
+}

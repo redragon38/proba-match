@@ -1,0 +1,5 @@
+
+> match-score@1.0.0 test:seed
+> node --conditions=react-server --import tsx scripts/seed-e2e.ts
+
+{"status":"PASS","fixtures":288,"players":256,"scope":"isolated_test_database"}

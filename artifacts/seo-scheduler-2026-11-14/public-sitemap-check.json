@@ -1,0 +1,10 @@
+{
+  "xmlValid": true,
+  "urlCount": 6856,
+  "duplicates": 0,
+  "nonCanonicalOrigins": [],
+  "addedSinceInitialAudit": [],
+  "removedSinceInitialAudit": [],
+  "robots": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://proba-match.com/sitemap.xml\n",
+  "tlsVerification": "system trust bundle; verification enabled"
+}

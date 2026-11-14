@@ -1,0 +1,64 @@
+
+> match-score@1.0.0 test:football-db
+> node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/verify-football-db.ts
+
+.env not found. Continuing without it.
+{"event":"FOOTBALL_JOB_FAILED","at":"2026-11-14T11:56:01.819Z","code":"UNEXPECTED_ERROR","runId":"cmwgcnmvr0001vw498wes6lk3"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:01.863Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:01.867Z","durationMs":3}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:01.870Z","durationMs":3,"count":0}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:02.158Z","count":1}
+{"event":"SPORTSDB_PLAYERS_SYNC_FINISHED","at":"2026-11-14T11:56:08.547Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:08.563Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:08.565Z","durationMs":1}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:08.567Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:08.734Z","count":1}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:08.756Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:08.758Z","durationMs":2}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:08.760Z","durationMs":2,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:08.937Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:26.380Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:26.385Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:26.390Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:26.394Z","count":4}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:26.397Z","count":5}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:56:27.091Z","count":6}
+{"event":"SECONDARY_API_LIMIT_REACHED","at":"2026-11-14T11:56:42.061Z"}
+{"event":"SYNC_MATCH_FAILED","at":"2026-11-14T11:56:42.064Z","code":"SECONDARY_UNAVAILABLE"}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:42.301Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:42.311Z","durationMs":10}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:42.322Z","durationMs":11,"count":1}
+{"event":"OPERATION_THRESHOLD","at":"2026-11-14T11:56:42.324Z","code":"provider:openfootball_transport","durationMs":0,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FAILED","at":"2026-11-14T11:56:42.324Z","code":"INVALID_SOURCE_DATA"}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:42.324Z","count":0}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:42.765Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:42.777Z","durationMs":12}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:42.792Z","durationMs":15,"count":1}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:43.199Z","count":2}
+{"event":"OPENFOOTBALL_IMPORT_STARTED","at":"2026-11-14T11:56:50.078Z"}
+{"event":"OPENFOOTBALL_CACHE_READ","at":"2026-11-14T11:56:50.083Z","durationMs":4}
+{"event":"OPENFOOTBALL_HISTORY_READ","at":"2026-11-14T11:56:50.088Z","durationMs":5,"count":2}
+{"event":"OPENFOOTBALL_IMPORT_FINISHED","at":"2026-11-14T11:56:50.502Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:57:05.163Z","count":1}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:57:05.207Z","count":2}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:57:05.252Z","count":3}
+{"event":"SECONDARY_API_CALL","at":"2026-11-14T11:57:05.525Z","count":4}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok((await late.json()).issues.includes('WORKER_INACTIVE'))
+
+    at <anonymous> (/Users/lucas/Documents/ChatGPT/walbourg/proba-match/scripts/verify-football-db.ts:690:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

@@ -1,0 +1,48 @@
+[
+  {
+    "path": "/api/updates",
+    "http": 200,
+    "seconds": 0.845,
+    "headers": {
+      "X-Proba-Cache": "BYPASS",
+      "Cache-Control": "no-store",
+      "Age": null,
+      "Server": "nginx/1.29.8",
+      "Content-Length": null
+    },
+    "data": {
+      "revision": "2026-11-06T08:30:16.126Z"
+    },
+    "matches": 0
+  },
+  {
+    "path": "/api/matches/today",
+    "http": 200,
+    "seconds": 0.553,
+    "headers": {
+      "X-Proba-Cache": "BYPASS",
+      "Cache-Control": "public, max-age=5, stale-while-revalidate=15",
+      "Age": null,
+      "Server": "nginx/1.29.8",
+      "Content-Length": null
+    },
+    "data": {
+      "source": "openfootball",
+      "updatedAt": "2026-11-06T08:30:07.062Z",
+      "warning": "Source OpenFootball. Statistiques avancées indisponibles sans enrichissement. Classements calculés sur les résultats disponibles. Dernières données sauvegardées. La synchronisation est en retard ; les scores peuvent être différés. Certains matchs passés restent sans résultat dans les sources football. Les derniers scores et les classements peuvent être incomplets."
+    },
+    "matches": 0
+  },
+  {
+    "path": "/bilan-predictions",
+    "http": 200,
+    "seconds": 1.011,
+    "headers": {
+      "X-Proba-Cache": "HIT",
+      "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "Age": null,
+      "Server": "nginx/1.29.8",
+      "Content-Length": null
+    }
+  }
+]

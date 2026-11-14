@@ -1,0 +1,2 @@
+BEFORE {"http":503,"issues":["DATASET_MISSING","OPENFOOTBALL_STALE","ESPN_STALE"],"worker":{"mode":"http-cron","checkedAt":"2026-11-14T12:02:13.201Z","nextOpen":"2026-11-15T05:15:00.000Z","state":"active","status":"RUNNING"}}
+AFTER {"http":503,"issues":["DATASET_MISSING","OPENFOOTBALL_STALE","ESPN_STALE","WORKER_INACTIVE"],"worker":{"mode":"http-cron","checkedAt":"2026-11-14T11:46:19.323Z","nextOpen":"2026-11-15T05:15:00.000Z","state":"late","status":"STOPPED"}}

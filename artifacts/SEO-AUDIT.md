@@ -1,5 +1,6 @@
 # MatchScore — audit SEO du 20 septembre 2026
 
+> Référence actuelle du 14 novembre 2026 : [audit exhaustif public](seo-2026-11-13/RAPPORT.md), [correctifs complémentaires](seo-followup-2026-11-14/RAPPORT.md) et [synchronisations/fraîcheur](seo-scheduler-2026-11-14/RAPPORT.md). Le texte ci-dessous reste la baseline historique de septembre ; aucune livraison de novembre n’est validée par ce bilan ancien.
 Mise à jour du 26 septembre : la marque publique est désormais **Proba Match**. La baseline
 brand/SEO/accessibilité/performance est complétée par [l'audit Proba Match](PROBA-MATCH-AUDIT.md)
 (159 pages, 2 055 contrôles SEO, 210 vues responsive). Les vérifications externes restent requises.
