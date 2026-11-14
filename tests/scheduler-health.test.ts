@@ -1,3 +1,4 @@
+import { footballSnapshotLifetime } from '@/services/football/scheduler-policy';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 const mocks = vi.hoisted(() => ({ heartbeat: vi.fn(), run: vi.fn() }));
@@ -102,4 +103,23 @@ it('applies the actual mode to admin source age without accepting missing or fut
       expect(schedulerSourcesLate([{ lastSyncedAt: check }], 1, now)).toBe(true);
     expect(schedulerSourcesLate([], 1, now)).toBe(true);
   }
+});
+
+it('aligns historical publications while retaining API/demo publication lifetimes', () => {
+  for (const mode of ['http-cron', 'worker-loop']) {
+    vi.stubEnv('FOOTBALL_SCHEDULER_MODE', mode);
+    for (const kind of ['dataset', 'partial'] as const) {
+      expect(footballSnapshotLifetime('openfootball', kind)).toBe(
+        (mode === 'http-cron' ? 26 : 7) * 3600000,
+      );
+      for (const source of ['api-football', 'demo'] as const)
+        expect(footballSnapshotLifetime(source, kind)).toBe(
+          kind === 'dataset' ? 120000 : 7 * 3600000,
+        );
+    }
+  }
+  vi.stubEnv('FOOTBALL_SCHEDULER_MODE', 'invalid');
+  expect(() => footballSnapshotLifetime('openfootball', 'dataset')).toThrow(
+    'INVALID_FOOTBALL_SCHEDULER_MODE',
+  );
 });

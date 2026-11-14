@@ -10,13 +10,15 @@ if (
   !/^\/proba_match_ci_[a-z0-9_]+$/.test(base.pathname)
 )
   throw new Error('LOCAL_TEST_DATABASE_REQUIRED');
-const name = `proba_match_ci_scheduler_${Date.now()}`;
+const name = `proba_match_ci_scheduler_${Date.now()}_${process.pid}`;
 const target = new URL(base);
 target.pathname = '/' + name;
 const admin = new PrismaClient({ datasourceUrl: originalUrl });
 let client: PrismaClient | undefined;
+let created = false;
 try {
   await admin.$executeRawUnsafe(`CREATE DATABASE "${name}"`);
+  created = true;
   process.env.DATABASE_URL = target.href;
   process.env.USE_AIVEN_DATABASE = 'false';
   const migration = spawnSync(
@@ -96,7 +98,7 @@ try {
   );
 } finally {
   await client?.$disconnect();
-  await admin.$executeRawUnsafe(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
+  if (created) await admin.$executeRawUnsafe(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
   await admin.$disconnect();
   process.env.DATABASE_URL = originalUrl;
 }
