@@ -27,4 +27,3 @@ If this is a long-running hook, pass a timeout value as the last argument or con
       Tests  467 passed | 7 skipped (474)
    Start at  15:34:18
    Duration  495.76s (transform 8.70s, setup 0ms, import 97.85s, tests 207.92s, environment 143ms)
-

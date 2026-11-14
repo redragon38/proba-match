@@ -138,4 +138,3 @@ AssertionError: expected 93600000 to be 25200000 // Object.is equality
       Tests  5 failed | 15 passed (20)
    Start at  15:26:13
    Duration  2.43s (transform 362ms, setup 0ms, import 996ms, tests 201ms, environment 0ms)
-

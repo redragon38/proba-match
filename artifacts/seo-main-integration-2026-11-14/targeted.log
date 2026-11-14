@@ -31,4 +31,3 @@ Received: "{"source":"openfootball","updatedAt":"2026-09-12T12:00:00.000Z","comp
       Tests  1 failed | 24 passed (25)
    Start at  15:31:11
    Duration  29.98s (transform 3.07s, setup 0ms, import 10.27s, tests 2.99s, environment 11ms)
-

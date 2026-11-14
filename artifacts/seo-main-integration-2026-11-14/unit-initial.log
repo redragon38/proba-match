@@ -63,4 +63,3 @@ TypeError: Cannot destructure property 'searchParams' of 'undefined' as it is un
       Tests  3 failed | 471 passed (474)
    Start at  15:26:51
    Duration  390.09s (transform 7.05s, setup 0ms, import 49.72s, tests 158.38s, environment 196ms)
-

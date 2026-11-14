@@ -93,7 +93,7 @@ Running 80 tests using 1 worker
   ✓  80 [mobile] › tests/e2e/statistics-season.spec.ts:3:1 › team statistics expose their period and keep season selection usable (8.9s)
 
 
-  1) [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow 
+  1) [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow
 
     Test timeout of 120000ms exceeded.
 
@@ -120,6 +120,6 @@ Running 80 tests using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   1 failed
-    [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow 
+    [desktop] › tests/e2e/hardening.spec.ts:3:1 › security policy, legal honesty, keyboard, empty search and zoom reflow
   2 skipped
   77 passed (19.9m)

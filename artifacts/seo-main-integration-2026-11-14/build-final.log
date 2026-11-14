@@ -22,9 +22,9 @@ Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
   Finished TypeScript in 76s ...
   Collecting page data using 3 workers ...
   Generating static pages using 3 workers (0/32) ...
-  Generating static pages using 3 workers (8/32) 
-  Generating static pages using 3 workers (16/32) 
-  Generating static pages using 3 workers (24/32) 
+  Generating static pages using 3 workers (8/32)
+  Generating static pages using 3 workers (16/32)
+  Generating static pages using 3 workers (24/32)
 ✓ Generating static pages using 3 workers (32/32) in 3.2s
   Finalizing page optimization ...
 
@@ -101,4 +101,3 @@ Route (app)
 
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
-
