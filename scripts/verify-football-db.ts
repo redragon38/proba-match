@@ -93,7 +93,7 @@ try {
   const { allowVitalsReport } = await import('../src/services/vitals-limit');
   const attempts = await Promise.all(
     Array.from({ length: 20 }, () =>
-      allowAdminAttempt(new Request('http://localhost/api/admin/session')),
+      allowAdminAttempt(),
     ),
   );
   assert.equal(
@@ -102,7 +102,7 @@ try {
     'PostgreSQL atomically limits concurrent admin attempts',
   );
   const measurements = await Promise.all(
-    Array.from({ length: 65 }, () => allowVitalsReport(new Request('http://localhost/api/vitals'))),
+    Array.from({ length: 65 }, () => allowVitalsReport()),
   );
   assert.equal(
     measurements.filter(Boolean).length,
@@ -127,12 +127,12 @@ try {
     const lock = await db.syncLock.findUniqueOrThrow({ where: { key: 'football' } });
     const remaining = lock.expiresAt.getTime() - Date.now();
     assert.ok(
-      remaining > 29 * 60000 && remaining <= 30 * 60000,
-      'Lease expiry uses UTC regardless of PostgreSQL timezone',
+      remaining > 60000 && remaining <= 2 * 60000,
+      'Two-minute renewable lease uses UTC regardless of PostgreSQL timezone',
     );
     await db.syncLock.update({
       where: { key: 'football' },
-      data: { expiresAt: new Date(Date.now() + 30 * 60000) },
+      data: { expiresAt: new Date(Date.now() + 2 * 60000) },
     });
     await assert.rejects(
       footballJob('overlap', async () => ({})),
