@@ -1,112 +1,241 @@
 [
   {
-    "slug": "hors-jeu-football",
-    "title": "Hors-jeu au football : lire la règle sur une action",
-    "description": "Comprenez le hors-jeu au football avec des exemples de passes en retrait, de déviations et de corners. Les repères pour juger une action.",
-    "intro": "Un attaquant part derrière la défense et reçoit le ballon seul face au gardien. Avant de suivre sa course, revenez à l’image de départ. Pour juger sa position, le repère est le premier contact du coéquipier avec le ballon lorsqu’il le joue ou le touche. Sa position à la réception peut être totalement différente.",
+    "slug": "psg-roma-2-2-bilan-j5-2026",
+    "title": "PSG–Roma 2–2 : ce que le nul change après la J5",
+    "description": "Le PSG a concédé un nul 2–2 contre la Roma le 25 novembre. Voici son bilan sur cinq matchs et son calendrier pour la fin de la phase de ligue.",
+    "intro": "Le Paris Saint-Germain et la Roma ont fait match nul 2–2 le 25 novembre 2026. Paris a pris un point à domicile après avoir remporté ses quatre premières rencontres de Ligue des champions.",
     "sections": [
       {
-        "heading": "Où tracer mentalement la ligne ?",
+        "heading": "Le bilan parisien en chiffres",
         "paragraphs": [
-          "L’attaquant est en position de hors-jeu si une partie de sa tête, de son corps ou de ses pieds est dans la moitié adverse et plus près de la ligne de but adverse que le ballon et l’avant-dernier adversaire. Les mains et les bras sont exclus. Être à hauteur suffit pour rester en jeu. Comptez les adversaires par leur position réelle. Le gardien est souvent le dernier, mais il peut être sorti de son but.",
-          "Imaginez qu’un ailier arrive près de la ligne de but puis passe en retrait. Son partenaire peut être devant presque tous les défenseurs. S’il est à hauteur du ballon ou derrière lui au moment de la passe, sa position est régulière."
+          "En additionnant les scores des cinq journées publiés par l’UEFA, Paris compte 13 points, 22 buts marqués et 7 encaissés, soit une différence de +15. Les six buts inscrits contre Villarreal à la quatrième journée représentent plus d’un quart de ce total."
         ]
       },
       {
-        "heading": "Quand la position devient-elle une faute ?",
+        "heading": "Pourquoi le nul compte dans le classement",
         "paragraphs": [
-          "Le joueur doit intervenir dans l’action. Il peut jouer le ballon, gêner un adversaire en lui masquant clairement la vue ou en le disputant, ou profiter d’un rebond sur un poteau ou d’un sauvetage. Un attaquant en position de hors-jeu qui reste à l’écart pendant qu’un coéquipier en jeu marque ne commet pas automatiquement une infraction.",
-          "Si un défenseur joue volontairement le ballon, cela peut changer l’analyse. Une simple déviation ou un sauvetage délibéré suit une autre règle. À vitesse réelle, la question utile est de savoir si le défenseur avait la possibilité de contrôler son geste, par exemple pour dégager, ou s’il a seulement réagi à un ballon qui lui arrivait dessus."
+          "La phase de ligue récompense une victoire de trois points et un nul d’un point. Paris avait 12 points avant la Roma et en sort avec 13. La différence de buts entre en jeu si des clubs terminent à égalité de points."
         ]
       },
       {
-        "heading": "Les trois remises en jeu à reconnaître",
+        "heading": "Les trois matchs qui restent",
         "paragraphs": [
-          "Il n’y a pas de hors-jeu si le joueur reçoit le ballon directement sur une touche, un coup de pied de but ou un corner. Dès qu’un coéquipier le rejoue, il faut examiner cette nouvelle action. Sur un corner joué à deux, regardez donc le deuxième contact avant le centre."
+          "Paris se déplace à Aston Villa puis à Como, avant de recevoir Galatasaray. Deux de ses trois derniers matchs se jouent donc à l’extérieur. Le rang final dépendra aussi des résultats des autres équipes."
         ]
       }
     ],
     "source": {
-      "label": "IFAB, loi 11 sur le hors-jeu",
-      "url": "https://theifab.com/laws/latest/offside/"
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": ["aston-villa-psg-enjeu-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "topic": "competitions"
+  },
+  {
+    "slug": "aston-villa-psg-enjeu-decembre-2026",
+    "title": "Aston Villa–PSG : l’enjeu du déplacement du 8 décembre",
+    "description": "Paris se déplace à Aston Villa après son nul contre la Roma. Comparez les scénarios de points avant les deux dernières journées.",
+    "intro": "Aston Villa reçoit le PSG le mardi 8 décembre lors de la sixième journée. Paris aborde le déplacement avec 13 points après cinq matchs. C’est son premier match européen depuis le 2–2 contre la Roma.",
+    "sections": [
+      {
+        "heading": "Ce que rapporte chaque résultat",
+        "paragraphs": [
+          "Avec une victoire, Paris monte à 16 points. Un nul le porte à 14 points. Une défaite le laisse à 13. Dans les trois cas, le PSG aura encore deux matchs pour modifier son bilan."
+        ]
+      },
+      {
+        "heading": "Pourquoi ce déplacement marque un tournant",
+        "paragraphs": [
+          "Après Aston Villa, Paris doit aussi se déplacer à Como. Son dernier rendez-vous se joue à domicile contre Galatasaray. Un résultat à Villa change le nombre de points que Paris devra encore aller chercher avant l’ultime journée."
+        ]
+      },
+      {
+        "heading": "Le repère à suivre après le match",
+        "paragraphs": [
+          "Vérifiez le total de points, puis l’écart avec le huitième. La différence de buts départage les équipes à égalité au classement final. La place provisoire peut encore bouger le lendemain, quand les autres matchs de la journée sont joués."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "psg-roma-2-2-bilan-j5-2026",
+      "ligue-champions-j6-decembre-2026",
+      "ligue-champions-top-8-top-24-2026"
+    ],
+    "topic": "competitions"
+  },
+  {
+    "slug": "ligue-champions-j6-decembre-2026",
+    "title": "Ligue des champions, J6 : ce qui se joue les 8 et 9 décembre",
+    "description": "Dates de la sixième journée de Ligue des champions et méthode pour lire ce que chaque résultat change avant la dernière ligne droite.",
+    "intro": "La sixième journée de Ligue des champions se joue les 8 et 9 décembre 2026. Elle ouvre les trois dernières journées de la phase de ligue. À son terme, chaque club aura disputé six de ses huit matchs.",
+    "sections": [
+      {
+        "heading": "Le match de Paris et les dates qui suivent",
+        "paragraphs": [
+          "Le PSG joue à Aston Villa le mardi 8 décembre. Après la sixième journée, la phase de ligue reprend les 19 et 20 janvier puis se termine le 27 janvier. Le calendrier de l’UEFA indique les horaires des affiches."
+        ]
+      },
+      {
+        "heading": "Combien de points peut-on encore prendre ?",
+        "paragraphs": [
+          "Avant la J6, chaque club peut encore ajouter jusqu’à neuf points à son total. Après son sixième match, le maximum restant tombe à six. Un club à 10 points à la fin de la J6 peut donc finir avec 16 au maximum."
+        ]
+      },
+      {
+        "heading": "Quel classement regarder mercredi soir ?",
+        "paragraphs": [
+          "Regardez la distance avec les rangs 8 et 24, puis la différence de buts si plusieurs clubs partagent le même total. Les matchs du mardi et du mercredi couvrent la même journée. Une place affichée mardi soir reste provisoire."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "aston-villa-psg-enjeu-decembre-2026",
+      "ligue-champions-top-8-top-24-2026",
+      "ligue-champions-departage-egalite-2026"
+    ],
+    "topic": "competitions"
+  },
+  {
+    "slug": "ligue-champions-top-8-top-24-2026",
+    "title": "Top 8 ou top 24 en Ligue des champions : que gagne chaque club ?",
+    "description": "Le huitième et le vingt-quatrième sont les deux seuils à suivre en décembre. Voici ce que chaque place change dans le parcours européen.",
+    "intro": "Avant la sixième journée de décembre, une seule place peut changer le nombre de tours qu’un club devra jouer. Le huitième passe directement en huitièmes de finale. Le neuvième doit disputer un barrage.",
+    "sections": [
+      {
+        "heading": "Les trois zones du classement",
+        "paragraphs": [
+          "Les clubs de la 1re à la 8e place vont directement en huitièmes. Ceux de la 9e à la 24e passent par les barrages de la phase à élimination directe. Les équipes de la 25e à la 36e place sont éliminées."
+        ]
+      },
+      {
+        "heading": "Pourquoi aucun total fixe ne règle la question",
+        "paragraphs": [
+          "Le seuil se définit par un rang. Imaginez deux clubs à 14 points qui visent la 8e place. Ils peuvent finir de part et d’autre de la limite si les critères de départage les séparent. Un nombre de points seul ne dit pas combien de clubs ont fait mieux."
+        ]
+      },
+      {
+        "heading": "Comment lire une projection avant la J6",
+        "paragraphs": [
+          "Calculez les points encore accessibles et comparez avec les équipes voisines. Même quand un club améliore sa propre différence de buts, il dépend des points pris ailleurs. Consultez le classement à la fin de la journée pour comparer des clubs ayant disputé autant de matchs."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-17-Match-system-league-phase-Online"
+    },
+    "related": ["ligue-champions-j6-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "topic": "competitions"
+  },
+  {
+    "slug": "ligue-champions-departage-egalite-2026",
+    "title": "Égalité en Ligue des champions 2026/27 : comment départager deux clubs ?",
+    "description": "Différence de buts, buts à l’extérieur puis bilans des adversaires : voici comment lire le départage final de la phase de ligue.",
+    "intro": "Deux clubs peuvent finir la phase de ligue avec 16 points et manquer ou obtenir une qualification directe selon leur différence de buts. À l’approche de la J6, ce critère aide à lire les écarts entre équipes à égalité.",
+    "sections": [
+      {
+        "heading": "Le premier calcul à faire",
+        "paragraphs": [
+          "Soustrayez les buts encaissés des buts marqués. À 16 points chacun, un club à +7 devance un club à +4. Si les deux sont à +7, comparez leurs buts marqués, puis leurs buts marqués à l’extérieur."
+        ]
+      },
+      {
+        "heading": "Pourquoi un face-à-face ne tranche pas à lui seul",
+        "paragraphs": [
+          "Les clubs n’affrontent pas tous les mêmes adversaires. L’article 18 commence par les chiffres de la phase de ligue dans son ensemble. Après les buts à l’extérieur viennent notamment les nombres de victoires, puis de victoires à l’extérieur."
+        ]
+      },
+      {
+        "heading": "Les critères de secours",
+        "paragraphs": [
+          "Si l’égalité persiste, le règlement regarde successivement les points, la différence de buts et les buts marqués collectivement par les adversaires rencontrés. Le bilan disciplinaire et le coefficient de club interviennent ensuite."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-18-Equality-of-points-league-phase-Online"
+    },
+    "related": [
+      "ligue-champions-top-8-top-24-2026",
+      "ligue-champions-quatre-chapeaux-2026",
+      "psg-roma-2-2-bilan-j5-2026"
+    ],
+    "topic": "competitions"
+  },
+  {
+    "slug": "ligue-champions-quatre-chapeaux-2026",
+    "title": "Pourquoi les clubs de Ligue des champions ne jouent-ils pas tous les mêmes équipes ?",
+    "description": "Comment les quatre chapeaux produisent huit adversaires et pourquoi le classement commun de la Ligue des champions reste comparable par les points.",
+    "intro": "Quand vous comparez le calendrier de Paris avec celui d’un autre club avant la sixième journée, leurs adversaires diffèrent. Les 36 clubs partagent un classement, mais le tirage donne huit adversaires par équipe.",
+    "sections": [
+      {
+        "heading": "Deux adversaires par chapeau",
+        "paragraphs": [
+          "L’UEFA répartit les équipes en quatre chapeaux. Chaque club affronte deux adversaires de chacun d’eux, un à domicile et un à l’extérieur. Le club affronte également des équipes de son propre chapeau."
+        ]
+      },
+      {
+        "heading": "Pourquoi une seule confrontation suffit",
+        "paragraphs": [
+          "Chaque adversaire est joué une fois pendant la phase de ligue. Un déplacement chez une équipe ne donne donc pas automatiquement lieu à un retour à domicile avant les barrages et les huitièmes."
+        ]
+      },
+      {
+        "heading": "Ce que cela change quand on compare deux parcours",
+        "paragraphs": [
+          "Vous pouvez comparer directement les points, mais les trajets et les oppositions diffèrent. Pour interpréter une série de résultats, notez le lieu et les adversaires déjà rencontrés. Le règlement final prévoit aussi, en cas d’égalité persistante, des critères liés au bilan des adversaires."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, source officielle 2026/27",
+      "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online"
+    },
+    "related": ["ligue-champions-j6-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "topic": "competitions"
+  },
+  {
+    "slug": "compte-rebours-touche-six-metres-2026",
+    "title": "Touche et six mètres : comment marche le décompte de cinq secondes en 2026/27 ?",
+    "description": "L’arbitre peut lancer un décompte visible si une touche ou un six mètres est retardé. Découvrez la reprise accordée dans chaque cas.",
+    "intro": "Un joueur tarde à faire une touche. L’arbitre siffle puis compte de la main. Le protocole IFAB de la saison 2026/27 prévoit cette intervention lorsqu’une équipe retarde la reprise, avec des conséquences différentes selon la remise en jeu.",
+    "sections": [
+      {
+        "heading": "Quand commence le compte à rebours ?",
+        "paragraphs": [
+          "Le décompte démarre quand l’arbitre l’indique. Le temps ne commence donc pas automatiquement à la sortie du ballon. L’arbitre apprécie si l’équipe retarde la reprise et rend ensuite le décompte visible."
+        ]
+      },
+      {
+        "heading": "Que se passe-t-il au bout du délai ?",
+        "paragraphs": [
+          "Si le délai expire sur une touche, la remise en jeu revient à l’adversaire. S’il expire sur un coup de pied de but, l’adversaire obtient un corner. Observez d’abord le type de remise que l’arbitre avait accordé."
+        ]
+      },
+      {
+        "heading": "Le cas du gardien qui tient le ballon",
+        "paragraphs": [
+          "Le protocole de reprise se distingue de la limite de huit secondes quand le gardien contrôle le ballon avec ses mains pendant le jeu. Le geste peut se ressembler, mais l’événement de départ diffère."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, protocole de la saison 2026/27",
+      "url": "https://www.theifab.com/laws/latest/throw-in-and-goal-kick-countdown-protocol/"
     },
     "related": [
       "touche-football",
-      "coup-de-pied-de-but-football"
-    ],
-    "topic": "regles"
-  },
-  {
-    "slug": "temps-additionnel-football",
-    "title": "Temps additionnel au football : que signifie le panneau +5 ?",
-    "description": "Pourquoi le match peut-il continuer après 90+5 ? Comprenez le temps additionnel, les arrêts de jeu et la différence avec la prolongation.",
-    "intro": "À la 90e minute, un panneau affiche +5. L’arbitre annonce au moins cinq minutes supplémentaires. Si un joueur se blesse pendant cette période et que le jeu s’arrête, le coup de sifflet peut intervenir après la 95e minute. Le panneau indique un minimum. Il ne fixe pas une heure de fin.",
-    "sections": [
-      {
-        "heading": "Quels arrêts l’arbitre prend-il en compte ?",
-        "paragraphs": [
-          "La loi 7 prévoit de récupérer du temps perdu pour les remplacements, la prise en charge des blessés, les sanctions disciplinaires, les célébrations de but et les retards importants avant une reprise. Les vérifications vidéo et certaines pauses prévues par le règlement en font aussi partie. Chaque période a son propre décompte.",
-          "Prenons une seconde période avec plusieurs remplacements, une blessure et une longue vérification vidéo. Le nombre de buts ne suffit pas à prédire le temps additionnel. Ce sont la durée et la nature des interruptions que l’arbitre doit apprécier. Une fois le minimum annoncé, il ne peut pas être réduit."
-        ]
-      },
-      {
-        "heading": "Quelle différence avec la prolongation ?",
-        "paragraphs": [
-          "Le temps additionnel complète une mi-temps. Le règlement d’une compétition peut prévoir une prolongation pour départager des équipes à égalité après le temps réglementaire. Il s’agit alors de deux nouvelles périodes, qui peuvent elles-mêmes comporter du temps additionnel. Un but inscrit à 90+4 appartient donc au temps réglementaire."
-        ]
-      },
-      {
-        "heading": "Comment lire 45+2 et 90+4 sur une fiche ?",
-        "paragraphs": [
-          "45+2 indique la deuxième minute du temps additionnel de la première période. 90+4 indique la quatrième minute de celui de la seconde période. Lorsqu’un fil d’événements indique 90+4, cela aide à replacer l’action. Pour reconstituer la seconde exacte, il faut une source qui fournit ce niveau de détail.",
-          "Si un penalty doit être tiré ou retiré, la période est prolongée jusqu’à l’achèvement du tir selon les Lois du jeu. C’est un cas précis qui explique pourquoi la fin peut encore être repoussée."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 7 sur la durée du match",
-      "url": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
-    },
-    "related": [
-      "tirs-au-but-football"
-    ],
-    "topic": "regles"
-  },
-  {
-    "slug": "tirs-au-but-football",
-    "title": "Tirs au but au football : comment se décide la séance ?",
-    "description": "Quand une séance de tirs au but s’arrête-t-elle ? Exemples de série gagnée avant cinq tirs, d’égalité et de lecture du score final.",
-    "intro": "Une équipe mène 3–0 après trois tirs de chaque côté. La séance est déjà terminée. L’autre équipe n’a plus que deux tentatives dans la première série et ne peut plus revenir. Compter les tirs restants éclaire la décision de l’arbitre.",
-    "sections": [
-      {
-        "heading": "Comment fonctionne la première série ?",
-        "paragraphs": [
-          "Les deux équipes tirent à tour de rôle. Chacune a droit à cinq tentatives dans la première série, sauf si l’écart devient impossible à combler avant la fin. Pour suivre le décompte, notez les buts et le nombre de tirs déjà effectués de chaque côté.",
-          "Prenez une équipe qui mène 4–2 après son cinquième tir. Si l’autre équipe n’a tiré que quatre fois, elle peut encore marquer, mais elle ne pourra atteindre que 3. Le cinquième tir adverse n’est donc pas nécessaire."
-        ]
-      },
-      {
-        "heading": "Que se passe-t-il après une égalité ?",
-        "paragraphs": [
-          "Après cinq tentatives de chaque côté, une égalité entraîne des tours supplémentaires. Si les deux équipes en sont à 4–4, que la première marque et que la seconde marque aussi, la séance continue. La décision arrive quand une seule des deux marque dans le même tour.",
-          "Chaque joueur autorisé doit avoir tiré avant qu’un joueur de son équipe ne tire une deuxième fois. L’ordre peut changer quand l’équipe entame un nouveau passage parmi ses tireurs."
-        ]
-      },
-      {
-        "heading": "Comment lire le résultat sur une feuille de match ?",
-        "paragraphs": [
-          "Une fiche qui indique « 1–1, 4–3 aux tirs au but » donne deux informations. Le match s’est terminé sur le score de 1–1. La première équipe a remporté la séance 4–3. Pour lire le bilan des buteurs de la rencontre, gardez les deux décomptes séparés.",
-          "Le règlement de la compétition détermine quand il faut une séance. Certaines rencontres passent directement aux tirs au but après le temps réglementaire, tandis que d’autres passent d’abord par une prolongation. Consultez le règlement de l’épreuve pour connaître la procédure applicable au match."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 10 sur l’issue du match",
-      "url": "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/"
-    },
-    "related": [
-      "temps-additionnel-football",
-      "penalty-football"
+      "coup-de-pied-de-but-football",
+      "gardien-huit-secondes-football"
     ],
     "topic": "regles"
   },
@@ -114,7 +243,7 @@
     "slug": "touche-football",
     "title": "Touche au football : quand faut-il la refaire ?",
     "description": "Pieds, ballon sorti et but direct : suivez trois situations de match pour comprendre les décisions sur une remise en touche.",
-    "intro": "Une longue touche rebondit à l’extérieur du terrain avant d’arriver dans les pieds d’un attaquant. L’arbitre fait rejouer la touche par la même équipe. Le ballon doit entrer sur le terrain avant de toucher le sol pour que cette remise en jeu soit valable.",
+    "intro": "Une longue touche rebondit à l’extérieur du terrain avant d’arriver dans les pieds d’un attaquant. L’arbitre fait rejouer la touche par la même équipe. Le ballon doit entrer sur le terrain avant de toucher le sol pour que cette remise en jeu soit valable. Le protocole 2026/27 ajoute aussi un repère contre les pertes de temps sur les remises en jeu.",
     "sections": [
       {
         "heading": "À quel moment le ballon est-il sorti ?",
@@ -141,17 +270,14 @@
       "label": "IFAB, loi 15 sur la rentrée de touche",
       "url": "https://www.theifab.com/laws/latest/the-throw-in/"
     },
-    "related": [
-      "hors-jeu-football",
-      "coup-de-pied-de-but-football"
-    ],
+    "related": ["compte-rebours-touche-six-metres-2026", "coup-de-pied-de-but-football"],
     "topic": "regles"
   },
   {
     "slug": "coup-de-pied-de-but-football",
     "title": "Coup de pied de but : quand le ballon est-il en jeu ?",
     "description": "Comprenez le six mètres au football, les relances courtes dans la surface et ce qui se passe lorsqu’un adversaire presse trop tôt.",
-    "intro": "Un gardien joue court vers son défenseur, qui reçoit le ballon encore dans la surface de réparation. La relance est régulière. Le ballon est en jeu dès qu’il a été botté et qu’il a clairement bougé. Il peut rester dans la surface.",
+    "intro": "Un gardien joue court vers son défenseur, qui reçoit le ballon encore dans la surface de réparation. La relance est régulière. Le ballon est en jeu dès qu’il a été botté et qu’il a clairement bougé. Il peut rester dans la surface. Le protocole 2026/27 ajoute aussi un repère contre les pertes de temps sur les remises en jeu.",
     "sections": [
       {
         "heading": "Comment reconnaître un six mètres ?",
@@ -178,240 +304,15 @@
       "label": "IFAB, loi 16 sur le coup de pied de but",
       "url": "https://www.theifab.com/laws/latest/the-goal-kick/"
     },
-    "related": [
-      "hors-jeu-football",
-      "touche-football",
-      "corner-football"
-    ],
+    "related": ["compte-rebours-touche-six-metres-2026", "touche-football"],
     "topic": "regles"
-  },
-  {
-    "slug": "corner-football",
-    "title": "Corner au football : quand est-il accordé ?",
-    "description": "Du ballon qui frôle la ligne au corner rentrant, comprenez l’attribution du coup de pied de coin et les règles de la remise en jeu.",
-    "intro": "Un tir est dévié par un défenseur et le ballon sort à côté du poteau. Le défenseur l’a touché en dernier, mais ce contact ne suffit pas à lui seul. Pour accorder un corner dans cette situation, il faut aussi que le ballon ait entièrement franchi la ligne de but sans qu’un but soit marqué.",
-    "sections": [
-      {
-        "heading": "Pourquoi un corner plutôt qu’un six mètres ?",
-        "paragraphs": [
-          "Quand le ballon sort derrière le but, identifiez le dernier contact. Un contact d’un défenseur donne normalement un corner à l’équipe qui attaque. Un contact d’un attaquant donne normalement un coup de pied de but. Si un tir touche seulement le poteau puis sort, le poteau ne change pas l’origine du dernier contact."
-        ]
-      },
-      {
-        "heading": "Où placer le ballon et quand peut-on le disputer ?",
-        "paragraphs": [
-          "Le corner ordinaire se prend dans la surface de coin la plus proche de l’endroit où le ballon a franchi la ligne de but. Le ballon est immobile avant le coup de pied. Il est en jeu quand il a été botté et a clairement bougé. Il peut donc rester à l’intérieur de la surface de coin sur un corner joué court.",
-          "Le drapeau de coin reste en place. Les adversaires doivent rester à au moins 9,15 m de l’arc de coin jusqu’à ce que le ballon soit en jeu. Le tireur doit attendre qu’un autre joueur touche le ballon avant de pouvoir le rejouer."
-        ]
-      },
-      {
-        "heading": "Un corner peut-il entrer directement ?",
-        "paragraphs": [
-          "Si le ballon entre directement dans le but adverse sur un corner régulièrement exécuté, le but compte. Si, sans autre contact, il entre dans le propre but du tireur, l’adversaire obtient un corner. Sur un corner joué à deux, la réception du corner lui-même est exemptée de hors-jeu. Une passe effectuée ensuite se juge comme une nouvelle action."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 17 sur le corner",
-      "url": "https://www.theifab.com/laws/latest/the-corner-kick/"
-    },
-    "related": [
-      "coup-de-pied-de-but-football",
-      "hors-jeu-football",
-      "gardien-huit-secondes-football"
-    ],
-    "topic": "regles"
-  },
-  {
-    "slug": "coup-franc-direct-indirect-football",
-    "title": "Coup franc direct ou indirect : comment les distinguer ?",
-    "description": "Repérez le signe de l’arbitre et découvrez ce qui arrive si un coup franc indirect entre dans le but sans deuxième contact.",
-    "intro": "L’arbitre lève un bras au-dessus de la tête alors qu’un joueur place le ballon devant la surface. Ce signal indique un coup franc indirect. Si le tir entre dans le but adverse sans aucun autre contact, le score reste inchangé et l’équipe qui défend obtient un coup de pied de but.",
-    "sections": [
-      {
-        "heading": "Ce que change un deuxième contact",
-        "paragraphs": [
-          "Sur un coup franc direct, un tir peut entrer directement dans le but adverse. Sur un coup franc indirect, il faut que le ballon touche un autre joueur avant de pouvoir donner un but. Le contact peut venir d’un coéquipier ou d’un adversaire. Un ballon qui effleure les doigts du gardien avant d’entrer a bien touché un autre joueur.",
-          "Si un coup franc, direct ou indirect, entre directement dans le propre but du tireur, l’adversaire obtient un corner. Dans les deux cas, le tireur doit attendre le contact d’un autre joueur avant de pouvoir jouer le ballon une deuxième fois."
-        ]
-      },
-      {
-        "heading": "Comment reconnaître le signal ?",
-        "paragraphs": [
-          "Pour un coup franc indirect, l’arbitre maintient le bras levé jusqu’à ce que le ballon touche un autre joueur, sorte du jeu ou qu’il soit clair qu’un but direct ne peut pas être marqué. Si l’arbitre oublie de signaler le caractère indirect et que le ballon entre directement dans le but, le coup franc doit être rejoué."
-        ]
-      },
-      {
-        "heading": "Que regarder sur une remise en jeu rapide ?",
-        "paragraphs": [
-          "Le ballon doit être immobile avant d’être botté, puis bouger clairement pour être en jeu. Les adversaires doivent normalement se tenir à 9,15 m du ballon. Si l’équipe choisit de reprendre rapidement et qu’un adversaire déjà plus proche intercepte le ballon, l’arbitre peut laisser jouer. Un adversaire qui empêche délibérément cette reprise rapide peut recevoir un avertissement."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 13 sur les coups francs",
-      "url": "https://www.theifab.com/laws/latest/free-kicks/"
-    },
-    "related": [
-      "corner-football",
-      "coup-de-pied-de-but-football",
-      "regle-avantage-football"
-    ],
-    "topic": "regles"
-  },
-  {
-    "slug": "xg-lire-match-football",
-    "topic": "statistiques",
-    "title": "xG au football : comment lire les occasions d’un match ?",
-    "description": "Deux équipes peuvent finir avec le même total de xG en créant des occasions très différentes. Apprenez à lire les tirs derrière le chiffre.",
-    "intro": "Une équipe prend dix tirs évalués à 0,10 xG chacun. Son adversaire en prend deux évalués à 0,50. Les deux atteignent 1,00 xG. Le premier total repose sur beaucoup de petites occasions. Le second repose sur deux occasions bien plus franches.",
-    "sections": [
-      {
-        "heading": "Que mesure la valeur d’un tir ?",
-        "paragraphs": [
-          "Un modèle de xG estime la probabilité qu’un tir donné devienne un but à partir de tirs comparables. La distance, l’angle et la partie du corps utilisée peuvent compter dans l’estimation. Certains modèles disposent aussi de la position du gardien ou des défenseurs. Deux fournisseurs peuvent donner des valeurs différentes pour la même action.",
-          "Sur une carte de tirs, repérez d’abord les occasions qui pèsent le plus. Un tir depuis un angle fermé et un tir proche du but face au gardien racontent des actions différentes, même quand les deux finissent hors cadre."
-        ]
-      },
-      {
-        "heading": "Pourquoi le total ne prédit pas le score ?",
-        "paragraphs": [
-          "Le total additionne les valeurs des tirs. Pour revenir à notre exemple, 1,00 xG signifie un but en moyenne si l’on rejouait de nombreuses séries de tirs semblables. Dans le match observé, chaque tentative a son propre résultat. L’équipe peut finir avec zéro but, un but ou davantage.",
-          "Une grosse occasion manquée peut changer le total d’une équipe sans changer le score. Lisez aussi le moment des tirs. Une équipe peut créer l’essentiel de ses occasions après avoir concédé deux buts, quand l’adversaire protège son avance."
-        ]
-      },
-      {
-        "heading": "Comment comparer deux matchs ?",
-        "paragraphs": [
-          "Vérifiez que les chiffres viennent du même fournisseur et que les penalties sont traités de la même façon. Regardez ensuite la part du total portée par le meilleur tir. Sur Proba Match, le terme « buts attendus » peut désigner une estimation avant le coup d’envoi. Pour lire des xG de tirs, cherchez une source qui décrit les occasions réellement jouées."
-        ]
-      }
-    ],
-    "source": {
-      "label": "StatsBomb, définition et lecture des xG",
-      "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/"
-    },
-    "related": [
-      "statistiques-par-90-minutes",
-      "clean-sheet-football"
-    ]
-  },
-  {
-    "slug": "statistiques-par-90-minutes",
-    "topic": "statistiques",
-    "title": "Statistiques par 90 minutes : comparer deux joueurs",
-    "description": "Calculez les buts ou les tirs par 90 minutes et apprenez à repérer quand le temps de jeu rend la comparaison fragile.",
-    "intro": "Deux attaquants ont marqué trois buts. Le premier a joué 450 minutes, le second 900. Le premier a marqué 0,60 but par 90 minutes et le second 0,30. Le total répond à la question « combien ? ». Le chiffre par 90 répond à « à quel rythme pendant son temps de jeu ? ».",
-    "sections": [
-      {
-        "heading": "Comment faire le calcul ?",
-        "paragraphs": [
-          "Multipliez le nombre d’actions par 90 puis divisez par les minutes jouées. Avec 18 tirs en 360 minutes, vous obtenez 4,5 tirs par 90. Utilisez le total des actions et le total des minutes sur la période choisie. Donner le même poids à un match complet et à une entrée de dix minutes peut déformer le résultat."
-        ]
-      },
-      {
-        "heading": "Pourquoi afficher aussi les minutes ?",
-        "paragraphs": [
-          "Un but en dix minutes donne 9 buts par 90. Le calcul est exact et l’échantillon minuscule. Sur une fiche joueur, lisez toujours le total, les minutes et le taux ensemble. Vous pouvez alors voir si une action isolée détermine presque tout le chiffre.",
-          "Les entrées en cours de match ont aussi leur contexte. Un remplaçant peut rejoindre une équipe menée qui multiplie les tirs en fin de rencontre, ou une équipe qui défend sa victoire. Le taux décrit ce qui s’est passé sur le terrain pendant ses minutes."
-        ]
-      },
-      {
-        "heading": "Que comparer entre deux fiches ?",
-        "paragraphs": [
-          "Alignez la compétition, la période et la définition de la statistique. Pour comparer les buts en jeu ouvert, vérifiez que les penalties ont bien été retirés des deux totaux. Pour comparer des actions défensives, regardez aussi le rôle des joueurs et les phases où leur équipe leur donne l’occasion d’intervenir."
-        ]
-      }
-    ],
-    "source": {
-      "label": "StatsBomb, normalisation des statistiques par 90 minutes",
-      "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/"
-    },
-    "related": [
-      "xg-lire-match-football"
-    ]
-  },
-  {
-    "slug": "penalty-football",
-    "topic": "regles",
-    "title": "Penalty au football : les règles du tir en match",
-    "description": "Placement du gardien, entrée des joueurs dans la surface et ballon repoussé par le poteau. Trois repères pour lire un penalty en match.",
-    "intro": "Le tireur frappe le poteau et le ballon lui revient sans avoir touché le gardien. Il ne peut pas marquer sur ce rebond lui-même. Le ballon est encore en jeu, mais le tireur doit attendre le contact d’un autre joueur.",
-    "sections": [
-      {
-        "heading": "Quand l’arbitre accorde-t-il un penalty ?",
-        "paragraphs": [
-          "Une faute normalement sanctionnée par un coup franc direct donne lieu à un penalty lorsqu’un joueur la commet dans sa propre surface de réparation, sous réserve des conditions prévues par les Lois du Jeu. La ligne fait partie de la surface. Pour une faute de contact, repérez l’endroit de la faute, même si le joueur tombe ensuite plus loin.",
-          "Certaines infractions dans la surface conduisent à un coup franc indirect. Par exemple, le gardien qui saisit directement une rentrée de touche d’un coéquipier avec les mains commet une infraction sanctionnée par un coup franc indirect."
-        ]
-      },
-      {
-        "heading": "Où se placent le gardien et les autres joueurs ?",
-        "paragraphs": [
-          "Au moment du tir, le gardien doit avoir au moins une partie d’un pied qui touche la ligne de but, est à sa verticale ou se trouve derrière elle. Il doit faire face au tireur et rester entre les poteaux jusqu’au tir.",
-          "Les autres joueurs restent sur le terrain, hors de la surface de réparation, derrière le point de penalty et à au moins 9,15 m de celui-ci. L’arc tracé devant la surface aide à respecter la distance. Regardez le moment précis du tir pour juger une entrée trop tôt. Les conséquences varient selon l’infraction et son effet sur l’action."
-        ]
-      },
-      {
-        "heading": "Quand un rebond peut-il être joué ?",
-        "paragraphs": [
-          "Sur un penalty tiré pendant le jeu, un arrêt du gardien compte comme un contact d’un autre joueur. En jeu courant, le tireur peut alors reprendre le ballon. Si le ballon a seulement touché le poteau ou la barre, un coéquipier peut jouer le rebond, sous réserve d’une éventuelle infraction. Une séance de tirs au but suit des règles différentes et les joueurs ne reprennent pas un rebond pour tirer à nouveau."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 14 sur le penalty",
-      "url": "https://www.theifab.com/laws/latest/the-penalty-kick/"
-    },
-    "related": [
-      "tirs-au-but-football",
-      "coup-franc-direct-indirect-football"
-    ]
-  },
-  {
-    "slug": "ballon-touche-arbitre-football",
-    "topic": "regles",
-    "title": "Le ballon touche l’arbitre : quand faut-il arrêter le jeu ?",
-    "description": "Comprenez pourquoi le jeu continue sur certaines déviations et pourquoi l’arbitre rend parfois le ballon à une équipe.",
-    "intro": "Un milieu tente une passe latérale. Le ballon touche l’arbitre et arrive chez l’adversaire. Si le ballon est resté sur le terrain, ce changement de possession déclenche un arrêt et une balle à terre.",
-    "sections": [
-      {
-        "heading": "Quelles déviations obligent à arrêter le jeu ?",
-        "paragraphs": [
-          "Repérez d’abord si le ballon est resté sur le terrain après le contact. Si une équipe récupère la possession au détriment de l’autre, commence une attaque prometteuse ou si le ballon entre directement dans un but, l’arbitre arrête le jeu. Même une équipe qui conserve le ballon peut donc voir son action interrompue.",
-          "Imaginez une passe qui effleure l’arbitre et revient sans avantage particulier à l’équipe qui jouait déjà le ballon. Si aucun des trois cas ne se produit, le jeu continue. Le simple contact avec un officiel ne rend pas automatiquement le ballon mort."
-        ]
-      },
-      {
-        "heading": "À quelle équipe rend-on le ballon ?",
-        "paragraphs": [
-          "Pour une déviation à l’extérieur de la surface, l’arbitre considère qui aurait conservé ou gagné la possession sans le contact. Si cela ne peut pas être déterminé, il donne le ballon à un joueur de l’équipe qui l’a touché en dernier. Par exemple, une passe manifestement interceptable déviée vers le passeur peut conduire à une reprise pour l’adversaire.",
-          "Lorsque le ballon se trouve dans la surface de réparation au moment de l’arrêt, la balle à terre est donnée au gardien de l’équipe qui défend. La loi 8 précise la procédure de reprise."
-        ]
-      },
-      {
-        "heading": "Et si le ballon sort directement après le contact ?",
-        "paragraphs": [
-          "Si le ballon franchit entièrement la ligne et sort directement après avoir touché l’arbitre, la condition de rester sur le terrain ne s’applique plus. On reprend normalement par une touche, un coup de pied de but ou un corner selon la ligne franchie et le dernier joueur qui a touché le ballon."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 9 sur le ballon en jeu et hors du jeu",
-      "url": "https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/"
-    },
-    "related": [
-      "touche-football",
-      "corner-football",
-      "coup-de-pied-de-but-football"
-    ]
   },
   {
     "slug": "gardien-huit-secondes-football",
     "topic": "regles",
     "title": "Gardien et règle des huit secondes : pourquoi un corner ?",
     "description": "Quand le décompte commence-t-il ? Comprenez le geste de l’arbitre et le corner accordé si le gardien garde le ballon trop longtemps.",
-    "intro": "Le gardien garde le ballon dans ses mains et l’arbitre lève la main. Le décompte a déjà commencé. Le geste montre les cinq dernières secondes. Si le gardien conserve le contrôle du ballon avec les mains ou les bras pendant plus de huit secondes dans sa surface, l’adversaire obtient un corner.",
+    "intro": "Le gardien garde le ballon dans ses mains et l’arbitre lève la main. Le décompte a déjà commencé. Le geste montre les cinq dernières secondes. Si le gardien conserve le contrôle du ballon avec les mains ou les bras pendant plus de huit secondes dans sa surface, l’adversaire obtient un corner. Le protocole 2026/27 ajoute aussi un repère contre les pertes de temps sur les remises en jeu.",
     "sections": [
       {
         "heading": "Quand les huit secondes commencent-elles ?",
@@ -437,81 +338,6 @@
       "label": "IFAB, loi 12 sur le contrôle du ballon par le gardien",
       "url": "https://www.theifab.com/laws/latest/fouls-and-misconduct/"
     },
-    "related": [
-      "corner-football",
-      "coup-franc-direct-indirect-football"
-    ]
-  },
-  {
-    "slug": "clean-sheet-football",
-    "topic": "statistiques",
-    "title": "Clean sheet au football : que compte cette statistique ?",
-    "description": "Que signifie clean sheet pour une équipe ou un gardien ? Des exemples pour lire la statistique sur une fiche et comparer deux bilans.",
-    "intro": "Une équipe gagne 2–0, une autre fait match nul 0–0. Les deux terminent sans encaisser de but. Chacune signe donc un clean sheet, même si leurs résultats au classement sont différents.",
-    "sections": [
-      {
-        "heading": "Comment compter les matchs sans but encaissé ?",
-        "paragraphs": [
-          "Sur une série de cinq matchs, comptez ceux où le score de l’adversaire est zéro. Après des résultats de 2–0, 1–1, 0–0, 0–2 et 3–0, le total est de trois clean sheets. Cela donne 60 % sur cinq rencontres. Le taux aide à comparer deux équipes qui ont disputé un nombre de matchs différent."
-        ]
-      },
-      {
-        "heading": "Pourquoi la fiche d’un joueur peut-elle différer du résultat ?",
-        "paragraphs": [
-          "Un résultat d’équipe couvre toute la rencontre. Une statistique individuelle peut appliquer ses propres critères quand un gardien est remplacé ou quand un défenseur sort avant un but encaissé. Vérifiez le règlement ou la définition du fournisseur avant de comparer les chiffres.",
-          "Fantasy Premier League, par exemple, applique sa propre règle de points. Un joueur remplacé avant un but adverse peut garder ses points de clean sheet s’il a joué au moins 60 minutes. Cette convention concerne le jeu Fantasy et illustre pourquoi il faut distinguer une règle de points d’un résultat sportif."
-        ]
-      },
-      {
-        "heading": "Que regarder en plus du total ?",
-        "paragraphs": [
-          "Deux équipes peuvent chacune finir à 0–0 avec des matchs très différents. L’une peut avoir concédé une seule tentative, l’autre plusieurs tirs dangereux repoussés par son gardien. Pour savoir si la défense a limité les occasions, examinez les tirs concédés, leur qualité et les arrêts, lorsque ces données sont disponibles."
-        ]
-      }
-    ],
-    "source": {
-      "label": "Premier League, règles de comptage du clean sheet dans Fantasy Premier League",
-      "url": "https://www.premierleague.com/en/news/2174909/fpl-basics-scoring"
-    },
-    "related": [
-      "xg-lire-match-football",
-      "statistiques-par-90-minutes"
-    ]
-  },
-  {
-    "slug": "regle-avantage-football",
-    "topic": "regles",
-    "title": "Règle de l’avantage au football : pourquoi le jeu continue ?",
-    "description": "Quand l’arbitre laisse jouer après une faute, peut-il revenir au coup franc ? Trois situations pour comprendre la règle de l’avantage.",
-    "intro": "Un défenseur accroche un ailier. Le ballon arrive chez un coéquipier qui part seul vers la surface. Siffler immédiatement lui ferait perdre cette occasion. L’arbitre peut laisser l’action se développer, puis revenir à la faute si l’avantage attendu ne se concrétise pas dans les secondes qui suivent.",
-    "sections": [
-      {
-        "heading": "Pourquoi conserver le ballon ne suffit pas toujours ?",
-        "paragraphs": [
-          "Comparez la situation qui suit la faute avec ce que donnerait un coup franc. Une passe reçue dos au jeu, sous pression et loin du but, peut offrir peu de bénéfice. Une réception dans un espace libre avec plusieurs options vers le but peut justifier que l’arbitre laisse jouer. Il apprécie l’action sur le moment."
-        ]
-      },
-      {
-        "heading": "Quand l’arbitre peut-il revenir à la faute ?",
-        "paragraphs": [
-          "Imaginez que le joueur lancé ne puisse finalement pas atteindre le ballon et que le défenseur le récupère aussitôt. L’avantage anticipé ne s’est pas produit. L’arbitre peut revenir à l’infraction initiale. Si le joueur reçoit le ballon dans de bonnes conditions et tire ensuite à côté, la réalisation de l’avantage s’apprécie avant de juger le résultat du tir.",
-          "La loi prévoit un délai bref, de quelques secondes. L’arbitre ne revient pas à une faute ancienne simplement parce que l’attaque se termine plus tard sans but."
-        ]
-      },
-      {
-        "heading": "Pourquoi un carton peut-il arriver au prochain arrêt ?",
-        "paragraphs": [
-          "L’arbitre peut attendre le prochain arrêt de jeu pour traiter une sanction disciplinaire liée à la faute. Laisser jouer et prendre une décision disciplinaire sont deux étapes distinctes. Certaines infractions tactiques ont des règles particulières lorsque l’avantage est appliqué. Une faute grave demande normalement un arrêt immédiat, sauf si une occasion nette de marquer se présente."
-        ]
-      }
-    ],
-    "source": {
-      "label": "IFAB, loi 5 sur l’avantage et le rôle de l’arbitre",
-      "url": "https://www.theifab.com/laws/latest/the-referee/"
-    },
-    "related": [
-      "coup-franc-direct-indirect-football",
-      "ballon-touche-arbitre-football"
-    ]
+    "related": ["compte-rebours-touche-six-metres-2026"]
   }
 ]

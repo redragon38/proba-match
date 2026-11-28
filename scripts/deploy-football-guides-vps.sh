@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Deploy the public app from a reviewed commit while keeping the VPS Compose configuration.
+set -Eeuo pipefail
+
+cd /opt/proba-match/app
+revision=$(git rev-parse --verify "${1:?commit Git requis}^{commit}")
+current=$(git rev-parse HEAD)
+compose=(docker compose -f compose.production.yml)
+"${compose[@]}" config --quiet
+if ! git diff --quiet "$current" "$revision" -- prisma/schema.prisma prisma/migrations; then
+  printf 'Le candidat change le schéma ou les migrations. Déploiement interrompu.\n' >&2
+  exit 1
+fi
+
+container=$("${compose[@]}" ps -q app)
+previous=$(docker inspect --format '{{.Image}}' "$container")
+image=$(docker inspect --format '{{.Config.Image}}' "$container")
+candidate="proba-match-guides:${revision:0:12}"
+build_dir=$(mktemp -d)
+trap 'rm -rf -- "$build_dir"' EXIT
+git archive "$revision" | tar -xf - -C "$build_dir"
+docker build --target runner --tag "$candidate" "$build_dir"
+
+replace_app() {
+  "${compose[@]}" up -d --no-deps --no-build --force-recreate app
+}
+
+check_origin() {
+  "${compose[@]}" exec -T app node - <<'NODE'
+const assert = require('node:assert/strict');
+(async () => {
+  const origin = 'http://127.0.0.1:3000';
+  const check = async (path) => {
+    const response = await fetch(origin + path, { signal: AbortSignal.timeout(12000) });
+    assert.equal(response.status, 200, path);
+    return response.text();
+  };
+  await check('/healthz.txt');
+  await check('/');
+  await check('/guides-football');
+  const sitemap = await check('/sitemap.xml');
+  assert.match(sitemap, /https:\/\/proba-match\.com\/guides-football\//);
+})().catch((error) => { console.error(error.message); process.exitCode = 1; });
+NODE
+}
+
+docker tag "$candidate" "$image"
+if replace_app; then
+  for attempt in {1..15}; do
+    if check_origin; then
+      printf 'Version %s déployée, accueil, guides et sitemap vérifiés sur le conteneur.\n' "$revision"
+      exit 0
+    fi
+    sleep 4
+  done
+fi
+printf 'Contrôle de la nouvelle version en échec. Rétablissement de l’image précédente.\n' >&2
+docker tag "$previous" "$image"
+replace_app
+exit 1
