@@ -1,0 +1,77 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { JsonLd } from '@/components/json-ld';
+import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/football-guides';
+import { absoluteUrl, seoMetadata } from '@/lib/seo';
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function readGuide({ params }: Props) {
+  const { slug } = await params;
+  const guide = footballGuides.find((entry) => entry.slug === slug);
+  if (!guide) notFound();
+  return guide;
+}
+
+export async function generateMetadata(props: Props) {
+  const guide = await readGuide(props);
+  const metadata = seoMetadata(footballGuidePath(guide.slug), guide.title, guide.description, true);
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const } };
+}
+
+export default async function FootballGuidePage(props: Props) {
+  const guide = await readGuide(props);
+  const href = footballGuidePath(guide.slug);
+  const related = footballGuides.filter((entry) => guide.related.includes(entry.slug));
+  return (
+    <article className="page prose reading-guide">
+      <Breadcrumbs
+        items={[
+          { name: 'Guides football', href: footballGuidesPath },
+          { name: guide.title, href },
+        ]}
+        real
+      />
+      <JsonLd
+        value={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.description,
+          inLanguage: 'fr',
+          mainEntityOfPage: absoluteUrl(href),
+          citation: guide.source.url,
+        }}
+      />
+      <h1>{guide.title}</h1>
+      <p className="intro-text">{guide.intro}</p>
+      {guide.sections.map((section) => (
+        <section className="reading-term" key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
+      <p>
+        <a href={guide.source.url}>{guide.source.label}</a>
+      </p>
+      {related.length > 0 && (
+        <section className="reading-term">
+          <h2>À lire aussi</h2>
+          <ul>
+            {related.map((entry) => (
+              <li key={entry.slug}>
+                <Link href={footballGuidePath(entry.slug)}>{entry.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <p>
+        <Link href="/matchs">Voir le calendrier des matchs</Link>
+      </p>
+    </article>
+  );
+}

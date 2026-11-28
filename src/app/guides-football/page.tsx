@@ -1,0 +1,37 @@
+import Link from 'next/link';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/football-guides';
+import { publicMetadata } from '@/lib/seo';
+
+export const metadata = publicMetadata(footballGuidesPath);
+
+export default function FootballGuidesPage() {
+  return (
+    <section className="page prose reading-guide">
+      <Breadcrumbs items={[{ name: 'Guides football', href: footballGuidesPath }]} real />
+      <h1>Guides du football</h1>
+      <p className="intro-text">Comprendre les règles et lire les statistiques d’un match.</p>
+      {[
+        { topic: 'regles', heading: 'Règles et arbitrage' },
+        { topic: 'statistiques', heading: 'Statistiques et analyse du jeu' },
+      ].map(({ topic, heading }) => (
+        <section className="reading-term" key={topic}>
+          <h2>{heading}</h2>
+          {footballGuides
+            .filter((guide) => guide.topic === topic)
+            .map((guide) => (
+              <div key={guide.slug}>
+                <h3>
+                  <Link href={footballGuidePath(guide.slug)}>{guide.title}</Link>
+                </h3>
+                <p>{guide.description}</p>
+              </div>
+            ))}
+        </section>
+      ))}
+      <p>
+        <Link href="/lexique-football">Lexique des statistiques du football</Link>
+      </p>
+    </section>
+  );
+}

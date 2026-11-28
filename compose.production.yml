@@ -41,6 +41,9 @@ services:
       NEXT_PUBLIC_SITE_URL: https://proba-match.com
     restart: unless-stopped
     cpus: 1.00
+    # Leave RAM available for the public application during background imports.
+    mem_limit: 2g
+    memswap_limit: 3g
     # Background imports can monopolize their own CPU allocation; they must not
     # supervise or replace the public application process.
     command: ["node", "server.js"]

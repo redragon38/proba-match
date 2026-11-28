@@ -16,6 +16,7 @@ export function EditorialLinks() {
     <nav className="reading-links" aria-label="Guides et transparence">
       <Link href="/comprendre-probabilites">Comprendre les probabilités</Link>
       <Link href="/lexique-football">Lexique des statistiques</Link>
+      <Link href="/guides-football">Guides du football</Link>
       <Link href="/methodologie">Méthode de calcul</Link>
       <Link href="/sources-donnees">Sources et couverture</Link>
     </nav>

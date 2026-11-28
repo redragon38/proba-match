@@ -260,6 +260,7 @@ export function Shell({
               <Link href="/bilan-predictions">Bilan des prédictions</Link>
               <Link href="/comprendre-probabilites">Comprendre les probabilités</Link>
               <Link href="/lexique-football">Lexique football</Link>
+              <Link href="/guides-football">Guides du football</Link>
               <Link href="/sources-donnees">Sources des données</Link>
               <Link href="/confidentialite">Confidentialité</Link>
               <Link href="/cookies">Cookies</Link>

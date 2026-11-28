@@ -1,3 +1,4 @@
+import { footballGuidePath, footballGuides, footballGuidesPath } from './football-guides';
 import type { Metadata } from 'next';
 import type { Dataset, Match } from '@/types/football';
 import { isPreviewDeployment } from './deployment';
@@ -141,6 +142,10 @@ export const publicPages: Record<string, [string, string]> = {
     'Lexique football — probabilités, xG, Elo et statistiques',
     'Définitions simples de 28 termes football : 1N2, xG, xGOT, xA, PPDA, field tilt, xT et Elo. Méthodes de calcul et limites expliquées.',
   ],
+  [footballGuidesPath]: [
+    'Guides du football, règles et statistiques | Proba Match',
+    'Comprenez les règles du football et les statistiques de match avec des situations commentées et des sources de référence.',
+  ],
   '/sources-donnees': [
     'Sources des données football et limites de couverture',
     'Origine des résultats et statistiques Proba Match : OpenFootball, ESPN et enrichissement API-Football. Synchronisation, données manquantes et limites.',
@@ -151,6 +156,8 @@ export const publicPages: Record<string, [string, string]> = {
   ],
 };
 export const editorialPaths = [
+  footballGuidesPath,
+  ...footballGuides.map((guide) => footballGuidePath(guide.slug)),
   '/a-propos',
   '/methodologie',
   '/comprendre-probabilites',
@@ -247,8 +254,13 @@ export function indexablePaths(data: Dataset): string[] {
   const counts = new Map<string, number>();
   const documented = documentedResultIds(data);
   const teamIds = new Set(data.teams.map((t) => t.id));
-  for (const match of data.matches)
+  const competitionSeasons = new Map(data.competitions.map((c) => [c.id, new Set<number>()]));
+  const defaultSeasons = new Map(data.competitions.map((c) => [c.id, c.season]));
+  for (const match of data.matches) {
     for (const id of [match.homeId, match.awayId]) counts.set(id, (counts.get(id) ?? 0) + 1);
+    const season = match.season ?? defaultSeasons.get(match.competitionId);
+    if (season !== undefined) competitionSeasons.get(match.competitionId)?.add(season);
+  }
   const paths = Object.keys(publicPages).filter(
     (path) => path !== '/joueurs' || data.players.length > 0,
   );
@@ -266,15 +278,14 @@ export function indexablePaths(data: Dataset): string[] {
       paths.push(`${path}?page=${page}`);
   }
   paths.push(
+    ...footballGuides.map((guide) => footballGuidePath(guide.slug)),
     ...data.teams.filter((t) => (counts.get(t.id) ?? 0) >= 5).map((t) => `/equipe/${t.slug}`),
     ...data.players
       .filter((p) => playerIndexable(p.stats.appearances) && teamIds.has(p.teamId))
       .map((p) => `/joueur/${p.slug}`),
     ...data.competitions.flatMap((c) => {
-      const seasons = new Set(
-        data.matches.filter((m) => m.competitionId === c.id).map((m) => m.season ?? c.season),
-      );
-      if (!seasons.size) return [];
+      const seasons = competitionSeasons.get(c.id);
+      if (!seasons?.size) return [];
       return [
         ...(seasons.has(c.season) ? [`/competition/${c.slug}`] : []),
         ...[...seasons]

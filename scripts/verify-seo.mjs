@@ -120,6 +120,8 @@ try {
     'Public HTTPS origin required at launch',
     !strict,
   );
+  const guide = parsed.urls.map(pathOf).find((path) => path.startsWith('/guides-football/'));
+  const guidePaths = guide ? ['/guides-football', guide] : [];
   const paths = [
     ...new Set([
       '/',
@@ -130,6 +132,7 @@ try {
       '/competitions',
       '/classements',
       '/analyses',
+      ...guidePaths,
       '/bilan-predictions',
       '/a-propos',
       '/methodologie',
@@ -566,6 +569,7 @@ try {
         '/lexique-football',
         '/sources-donnees',
         '/bilan-predictions',
+        ...guidePaths,
         dynamic,
         matchPath,
       ].filter(Boolean)) {

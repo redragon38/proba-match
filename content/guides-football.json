@@ -1,0 +1,368 @@
+[
+  {
+    "slug": "hors-jeu-football",
+    "title": "Hors-jeu au football : lire la règle sur une action",
+    "description": "Comprenez le hors-jeu au football avec des exemples de passes en retrait, de déviations et de corners. Les repères pour juger une action.",
+    "intro": "Un attaquant part derrière la défense et reçoit le ballon seul face au gardien. Avant de suivre sa course, revenez à l’image de départ. Pour juger sa position, le repère est le premier contact du coéquipier avec le ballon lorsqu’il le joue ou le touche. Sa position à la réception peut être totalement différente.",
+    "sections": [
+      {
+        "heading": "Où tracer mentalement la ligne ?",
+        "paragraphs": [
+          "L’attaquant est en position de hors-jeu si une partie de sa tête, de son corps ou de ses pieds est dans la moitié adverse et plus près de la ligne de but adverse que le ballon et l’avant-dernier adversaire. Les mains et les bras sont exclus. Être à hauteur suffit pour rester en jeu. Comptez les adversaires par leur position réelle. Le gardien est souvent le dernier, mais il peut être sorti de son but.",
+          "Imaginez qu’un ailier arrive près de la ligne de but puis passe en retrait. Son partenaire peut être devant presque tous les défenseurs. S’il est à hauteur du ballon ou derrière lui au moment de la passe, sa position est régulière."
+        ]
+      },
+      {
+        "heading": "Quand la position devient-elle une faute ?",
+        "paragraphs": [
+          "Le joueur doit intervenir dans l’action. Il peut jouer le ballon, gêner un adversaire en lui masquant clairement la vue ou en le disputant, ou profiter d’un rebond sur un poteau ou d’un sauvetage. Un attaquant en position de hors-jeu qui reste à l’écart pendant qu’un coéquipier en jeu marque ne commet pas automatiquement une infraction.",
+          "Si un défenseur joue volontairement le ballon, cela peut changer l’analyse. Une simple déviation ou un sauvetage délibéré suit une autre règle. À vitesse réelle, la question utile est de savoir si le défenseur avait la possibilité de contrôler son geste, par exemple pour dégager, ou s’il a seulement réagi à un ballon qui lui arrivait dessus."
+        ]
+      },
+      {
+        "heading": "Les trois remises en jeu à reconnaître",
+        "paragraphs": [
+          "Il n’y a pas de hors-jeu si le joueur reçoit le ballon directement sur une touche, un coup de pied de but ou un corner. Dès qu’un coéquipier le rejoue, il faut examiner cette nouvelle action. Sur un corner joué à deux, regardez donc le deuxième contact avant le centre."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 11 sur le hors-jeu",
+      "url": "https://theifab.com/laws/latest/offside/"
+    },
+    "related": [
+      "touche-football",
+      "coup-de-pied-de-but-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "temps-additionnel-football",
+    "title": "Temps additionnel au football : que signifie le panneau +5 ?",
+    "description": "Pourquoi le match peut-il continuer après 90+5 ? Comprenez le temps additionnel, les arrêts de jeu et la différence avec la prolongation.",
+    "intro": "À la 90e minute, un panneau affiche +5. L’arbitre annonce au moins cinq minutes supplémentaires. Si un joueur se blesse pendant cette période et que le jeu s’arrête, le coup de sifflet peut intervenir après la 95e minute. Le panneau indique un minimum. Il ne fixe pas une heure de fin.",
+    "sections": [
+      {
+        "heading": "Quels arrêts l’arbitre prend-il en compte ?",
+        "paragraphs": [
+          "La loi 7 prévoit de récupérer du temps perdu pour les remplacements, la prise en charge des blessés, les sanctions disciplinaires, les célébrations de but et les retards importants avant une reprise. Les vérifications vidéo et certaines pauses prévues par le règlement en font aussi partie. Chaque période a son propre décompte.",
+          "Prenons une seconde période avec plusieurs remplacements, une blessure et une longue vérification vidéo. Le nombre de buts ne suffit pas à prédire le temps additionnel. Ce sont la durée et la nature des interruptions que l’arbitre doit apprécier. Une fois le minimum annoncé, il ne peut pas être réduit."
+        ]
+      },
+      {
+        "heading": "Quelle différence avec la prolongation ?",
+        "paragraphs": [
+          "Le temps additionnel complète une mi-temps. Le règlement d’une compétition peut prévoir une prolongation pour départager des équipes à égalité après le temps réglementaire. Il s’agit alors de deux nouvelles périodes, qui peuvent elles-mêmes comporter du temps additionnel. Un but inscrit à 90+4 appartient donc au temps réglementaire."
+        ]
+      },
+      {
+        "heading": "Comment lire 45+2 et 90+4 sur une fiche ?",
+        "paragraphs": [
+          "45+2 indique la deuxième minute du temps additionnel de la première période. 90+4 indique la quatrième minute de celui de la seconde période. Lorsqu’un fil d’événements indique 90+4, cela aide à replacer l’action. Pour reconstituer la seconde exacte, il faut une source qui fournit ce niveau de détail.",
+          "Si un penalty doit être tiré ou retiré, la période est prolongée jusqu’à l’achèvement du tir selon les Lois du jeu. C’est un cas précis qui explique pourquoi la fin peut encore être repoussée."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 7 sur la durée du match",
+      "url": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
+    },
+    "related": [
+      "tirs-au-but-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "tirs-au-but-football",
+    "title": "Tirs au but au football : comment se décide la séance ?",
+    "description": "Quand une séance de tirs au but s’arrête-t-elle ? Exemples de série gagnée avant cinq tirs, d’égalité et de lecture du score final.",
+    "intro": "Une équipe mène 3–0 après trois tirs de chaque côté. La séance est déjà terminée. L’autre équipe n’a plus que deux tentatives dans la première série et ne peut plus revenir. Compter les tirs restants éclaire la décision de l’arbitre.",
+    "sections": [
+      {
+        "heading": "Comment fonctionne la première série ?",
+        "paragraphs": [
+          "Les deux équipes tirent à tour de rôle. Chacune a droit à cinq tentatives dans la première série, sauf si l’écart devient impossible à combler avant la fin. Pour suivre le décompte, notez les buts et le nombre de tirs déjà effectués de chaque côté.",
+          "Prenez une équipe qui mène 4–2 après son cinquième tir. Si l’autre équipe n’a tiré que quatre fois, elle peut encore marquer, mais elle ne pourra atteindre que 3. Le cinquième tir adverse n’est donc pas nécessaire."
+        ]
+      },
+      {
+        "heading": "Que se passe-t-il après une égalité ?",
+        "paragraphs": [
+          "Après cinq tentatives de chaque côté, une égalité entraîne des tours supplémentaires. Si les deux équipes en sont à 4–4, que la première marque et que la seconde marque aussi, la séance continue. La décision arrive quand une seule des deux marque dans le même tour.",
+          "Chaque joueur autorisé doit avoir tiré avant qu’un joueur de son équipe ne tire une deuxième fois. L’ordre peut changer quand l’équipe entame un nouveau passage parmi ses tireurs."
+        ]
+      },
+      {
+        "heading": "Comment lire le résultat sur une feuille de match ?",
+        "paragraphs": [
+          "Une fiche qui indique « 1–1, 4–3 aux tirs au but » donne deux informations. Le match s’est terminé sur le score de 1–1. La première équipe a remporté la séance 4–3. Pour lire le bilan des buteurs de la rencontre, gardez les deux décomptes séparés.",
+          "Le règlement de la compétition détermine quand il faut une séance. Certaines rencontres passent directement aux tirs au but après le temps réglementaire, tandis que d’autres passent d’abord par une prolongation. Consultez le règlement de l’épreuve pour connaître la procédure applicable au match."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 10 sur l’issue du match",
+      "url": "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/"
+    },
+    "related": [
+      "temps-additionnel-football",
+      "penalty-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "touche-football",
+    "title": "Touche au football : quand faut-il la refaire ?",
+    "description": "Pieds, ballon sorti et but direct : suivez trois situations de match pour comprendre les décisions sur une remise en touche.",
+    "intro": "Une longue touche rebondit à l’extérieur du terrain avant d’arriver dans les pieds d’un attaquant. L’arbitre fait rejouer la touche par la même équipe. Le ballon doit entrer sur le terrain avant de toucher le sol pour que cette remise en jeu soit valable.",
+    "sections": [
+      {
+        "heading": "À quel moment le ballon est-il sorti ?",
+        "paragraphs": [
+          "Regardez la ligne de touche depuis le dessus. Le ballon doit l’avoir franchie entièrement, au sol ou en l’air. Tant qu’une partie du ballon surplombe la ligne, le jeu continue. Une fois sorti, il revient à l’équipe opposée au joueur qui l’a touché en dernier, même si le contact se limite à une déviation."
+        ]
+      },
+      {
+        "heading": "Que doit faire le joueur qui lance ?",
+        "paragraphs": [
+          "Au moment de lâcher le ballon, le joueur fait face au terrain. Une partie de chacun de ses pieds touche la ligne ou le sol à l’extérieur. Il lance à deux mains, de derrière et par-dessus la tête, depuis le point de sortie. Un pied levé complètement au moment du lancer rend le geste irrégulier.",
+          "Si une touche mal exécutée entre sur le terrain, l’autre équipe récupère la remise en jeu au même endroit. Si un lancer correctement effectué touche d’abord le sol à l’extérieur, la même équipe recommence. Les adversaires doivent rester à au moins deux mètres du point de remise en jeu."
+        ]
+      },
+      {
+        "heading": "Peut-on marquer directement ?",
+        "paragraphs": [
+          "Si une touche entre directement dans le but adverse, la reprise est un coup de pied de but. Si elle entre directement dans le propre but du lanceur, la reprise est un corner pour l’adversaire. Cherchez donc un contact intermédiaire avant de conclure sur un ballon qui finit dans les filets.",
+          "Un coéquipier peut recevoir directement une touche derrière la défense sans infraction de hors-jeu. Si ce joueur transmet ensuite le ballon, le hors-jeu s’apprécie à nouveau sur cette passe."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 15 sur la rentrée de touche",
+      "url": "https://www.theifab.com/laws/latest/the-throw-in/"
+    },
+    "related": [
+      "hors-jeu-football",
+      "coup-de-pied-de-but-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "coup-de-pied-de-but-football",
+    "title": "Coup de pied de but : quand le ballon est-il en jeu ?",
+    "description": "Comprenez le six mètres au football, les relances courtes dans la surface et ce qui se passe lorsqu’un adversaire presse trop tôt.",
+    "intro": "Un gardien joue court vers son défenseur, qui reçoit le ballon encore dans la surface de réparation. La relance est régulière. Le ballon est en jeu dès qu’il a été botté et qu’il a clairement bougé. Il peut rester dans la surface.",
+    "sections": [
+      {
+        "heading": "Comment reconnaître un six mètres ?",
+        "paragraphs": [
+          "Si le ballon franchit entièrement la ligne de but après avoir touché en dernier un attaquant, et qu’aucun but n’est marqué, l’équipe qui défend obtient normalement un coup de pied de but. Si le dernier contact vient d’un défenseur dans le même scénario, la reprise est un corner.",
+          "« Six mètres » désigne couramment le coup de pied de but. Le ballon doit être immobile et peut être placé n’importe où dans la surface de but, le petit rectangle tracé devant la cage. Un joueur de l’équipe qui défend exécute le coup de pied."
+        ]
+      },
+      {
+        "heading": "À quel moment le pressing peut-il commencer ?",
+        "paragraphs": [
+          "Les adversaires doivent se tenir à l’extérieur de la surface de réparation jusqu’à ce que le ballon soit en jeu. Pour lire un pressing, observez les pieds de l’attaquant et le mouvement du ballon sur la même image. Après une relance régulière, l’adversaire peut entrer et disputer le ballon.",
+          "Une relance rapide peut commencer pendant qu’un adversaire n’a pas eu le temps de sortir. L’arbitre peut laisser jouer. Si un adversaire présent dans la surface, ou entré trop tôt, touche ou dispute le ballon avant qu’il soit en jeu, le coup est retiré."
+        ]
+      },
+      {
+        "heading": "Que se passe-t-il sur une relance très longue ?",
+        "paragraphs": [
+          "Un but peut être marqué directement dans le but adverse sur un coup de pied de but. Si le ballon entre directement dans le but de l’équipe qui relance, l’adversaire obtient un corner. Sur une relance longue jouée directement vers un attaquant, la réception ne peut pas être sanctionnée pour hors-jeu. Il faut réévaluer la position si un coéquipier prolonge ensuite le ballon."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 16 sur le coup de pied de but",
+      "url": "https://www.theifab.com/laws/latest/the-goal-kick/"
+    },
+    "related": [
+      "hors-jeu-football",
+      "touche-football",
+      "corner-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "corner-football",
+    "title": "Corner au football : quand est-il accordé ?",
+    "description": "Du ballon qui frôle la ligne au corner rentrant, comprenez l’attribution du coup de pied de coin et les règles de la remise en jeu.",
+    "intro": "Un tir est dévié par un défenseur et le ballon sort à côté du poteau. Le défenseur l’a touché en dernier, mais ce contact ne suffit pas à lui seul. Pour accorder un corner dans cette situation, il faut aussi que le ballon ait entièrement franchi la ligne de but sans qu’un but soit marqué.",
+    "sections": [
+      {
+        "heading": "Pourquoi un corner plutôt qu’un six mètres ?",
+        "paragraphs": [
+          "Quand le ballon sort derrière le but, identifiez le dernier contact. Un contact d’un défenseur donne normalement un corner à l’équipe qui attaque. Un contact d’un attaquant donne normalement un coup de pied de but. Si un tir touche seulement le poteau puis sort, le poteau ne change pas l’origine du dernier contact."
+        ]
+      },
+      {
+        "heading": "Où placer le ballon et quand peut-on le disputer ?",
+        "paragraphs": [
+          "Le corner ordinaire se prend dans la surface de coin la plus proche de l’endroit où le ballon a franchi la ligne de but. Le ballon est immobile avant le coup de pied. Il est en jeu quand il a été botté et a clairement bougé. Il peut donc rester à l’intérieur de la surface de coin sur un corner joué court.",
+          "Le drapeau de coin reste en place. Les adversaires doivent rester à au moins 9,15 m de l’arc de coin jusqu’à ce que le ballon soit en jeu. Le tireur doit attendre qu’un autre joueur touche le ballon avant de pouvoir le rejouer."
+        ]
+      },
+      {
+        "heading": "Un corner peut-il entrer directement ?",
+        "paragraphs": [
+          "Si le ballon entre directement dans le but adverse sur un corner régulièrement exécuté, le but compte. Si, sans autre contact, il entre dans le propre but du tireur, l’adversaire obtient un corner. Sur un corner joué à deux, la réception du corner lui-même est exemptée de hors-jeu. Une passe effectuée ensuite se juge comme une nouvelle action."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 17 sur le corner",
+      "url": "https://www.theifab.com/laws/latest/the-corner-kick/"
+    },
+    "related": [
+      "coup-de-pied-de-but-football",
+      "hors-jeu-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "coup-franc-direct-indirect-football",
+    "title": "Coup franc direct ou indirect : comment les distinguer ?",
+    "description": "Repérez le signe de l’arbitre et découvrez ce qui arrive si un coup franc indirect entre dans le but sans deuxième contact.",
+    "intro": "L’arbitre lève un bras au-dessus de la tête alors qu’un joueur place le ballon devant la surface. Ce signal indique un coup franc indirect. Si le tir entre dans le but adverse sans aucun autre contact, le score reste inchangé et l’équipe qui défend obtient un coup de pied de but.",
+    "sections": [
+      {
+        "heading": "Ce que change un deuxième contact",
+        "paragraphs": [
+          "Sur un coup franc direct, un tir peut entrer directement dans le but adverse. Sur un coup franc indirect, il faut que le ballon touche un autre joueur avant de pouvoir donner un but. Le contact peut venir d’un coéquipier ou d’un adversaire. Un ballon qui effleure les doigts du gardien avant d’entrer a bien touché un autre joueur.",
+          "Si un coup franc, direct ou indirect, entre directement dans le propre but du tireur, l’adversaire obtient un corner. Dans les deux cas, le tireur doit attendre le contact d’un autre joueur avant de pouvoir jouer le ballon une deuxième fois."
+        ]
+      },
+      {
+        "heading": "Comment reconnaître le signal ?",
+        "paragraphs": [
+          "Pour un coup franc indirect, l’arbitre maintient le bras levé jusqu’à ce que le ballon touche un autre joueur, sorte du jeu ou qu’il soit clair qu’un but direct ne peut pas être marqué. Si l’arbitre oublie de signaler le caractère indirect et que le ballon entre directement dans le but, le coup franc doit être rejoué."
+        ]
+      },
+      {
+        "heading": "Que regarder sur une remise en jeu rapide ?",
+        "paragraphs": [
+          "Le ballon doit être immobile avant d’être botté, puis bouger clairement pour être en jeu. Les adversaires doivent normalement se tenir à 9,15 m du ballon. Si l’équipe choisit de reprendre rapidement et qu’un adversaire déjà plus proche intercepte le ballon, l’arbitre peut laisser jouer. Un adversaire qui empêche délibérément cette reprise rapide peut recevoir un avertissement."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 13 sur les coups francs",
+      "url": "https://www.theifab.com/laws/latest/free-kicks/"
+    },
+    "related": [
+      "corner-football",
+      "coup-de-pied-de-but-football"
+    ],
+    "topic": "regles"
+  },
+  {
+    "slug": "xg-lire-match-football",
+    "topic": "statistiques",
+    "title": "xG au football : comment lire les occasions d’un match ?",
+    "description": "Deux équipes peuvent finir avec le même total de xG en créant des occasions très différentes. Apprenez à lire les tirs derrière le chiffre.",
+    "intro": "Une équipe prend dix tirs évalués à 0,10 xG chacun. Son adversaire en prend deux évalués à 0,50. Les deux atteignent 1,00 xG. Le premier total repose sur beaucoup de petites occasions. Le second repose sur deux occasions bien plus franches.",
+    "sections": [
+      {
+        "heading": "Que mesure la valeur d’un tir ?",
+        "paragraphs": [
+          "Un modèle de xG estime la probabilité qu’un tir donné devienne un but à partir de tirs comparables. La distance, l’angle et la partie du corps utilisée peuvent compter dans l’estimation. Certains modèles disposent aussi de la position du gardien ou des défenseurs. Deux fournisseurs peuvent donner des valeurs différentes pour la même action.",
+          "Sur une carte de tirs, repérez d’abord les occasions qui pèsent le plus. Un tir depuis un angle fermé et un tir proche du but face au gardien racontent des actions différentes, même quand les deux finissent hors cadre."
+        ]
+      },
+      {
+        "heading": "Pourquoi le total ne prédit pas le score ?",
+        "paragraphs": [
+          "Le total additionne les valeurs des tirs. Pour revenir à notre exemple, 1,00 xG signifie un but en moyenne si l’on rejouait de nombreuses séries de tirs semblables. Dans le match observé, chaque tentative a son propre résultat. L’équipe peut finir avec zéro but, un but ou davantage.",
+          "Une grosse occasion manquée peut changer le total d’une équipe sans changer le score. Lisez aussi le moment des tirs. Une équipe peut créer l’essentiel de ses occasions après avoir concédé deux buts, quand l’adversaire protège son avance."
+        ]
+      },
+      {
+        "heading": "Comment comparer deux matchs ?",
+        "paragraphs": [
+          "Vérifiez que les chiffres viennent du même fournisseur et que les penalties sont traités de la même façon. Regardez ensuite la part du total portée par le meilleur tir. Sur Proba Match, le terme « buts attendus » peut désigner une estimation avant le coup d’envoi. Pour lire des xG de tirs, cherchez une source qui décrit les occasions réellement jouées."
+        ]
+      }
+    ],
+    "source": {
+      "label": "StatsBomb, définition et lecture des xG",
+      "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/"
+    },
+    "related": [
+      "statistiques-par-90-minutes"
+    ]
+  },
+  {
+    "slug": "statistiques-par-90-minutes",
+    "topic": "statistiques",
+    "title": "Statistiques par 90 minutes : comparer deux joueurs",
+    "description": "Calculez les buts ou les tirs par 90 minutes et apprenez à repérer quand le temps de jeu rend la comparaison fragile.",
+    "intro": "Deux attaquants ont marqué trois buts. Le premier a joué 450 minutes, le second 900. Le premier a marqué 0,60 but par 90 minutes et le second 0,30. Le total répond à la question « combien ? ». Le chiffre par 90 répond à « à quel rythme pendant son temps de jeu ? ».",
+    "sections": [
+      {
+        "heading": "Comment faire le calcul ?",
+        "paragraphs": [
+          "Multipliez le nombre d’actions par 90 puis divisez par les minutes jouées. Avec 18 tirs en 360 minutes, vous obtenez 4,5 tirs par 90. Utilisez le total des actions et le total des minutes sur la période choisie. Donner le même poids à un match complet et à une entrée de dix minutes peut déformer le résultat."
+        ]
+      },
+      {
+        "heading": "Pourquoi afficher aussi les minutes ?",
+        "paragraphs": [
+          "Un but en dix minutes donne 9 buts par 90. Le calcul est exact et l’échantillon minuscule. Sur une fiche joueur, lisez toujours le total, les minutes et le taux ensemble. Vous pouvez alors voir si une action isolée détermine presque tout le chiffre.",
+          "Les entrées en cours de match ont aussi leur contexte. Un remplaçant peut rejoindre une équipe menée qui multiplie les tirs en fin de rencontre, ou une équipe qui défend sa victoire. Le taux décrit ce qui s’est passé sur le terrain pendant ses minutes."
+        ]
+      },
+      {
+        "heading": "Que comparer entre deux fiches ?",
+        "paragraphs": [
+          "Alignez la compétition, la période et la définition de la statistique. Pour comparer les buts en jeu ouvert, vérifiez que les penalties ont bien été retirés des deux totaux. Pour comparer des actions défensives, regardez aussi le rôle des joueurs et les phases où leur équipe leur donne l’occasion d’intervenir."
+        ]
+      }
+    ],
+    "source": {
+      "label": "StatsBomb, normalisation des statistiques par 90 minutes",
+      "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/"
+    },
+    "related": [
+      "xg-lire-match-football"
+    ]
+  },
+  {
+    "slug": "penalty-football",
+    "topic": "regles",
+    "title": "Penalty au football : les règles du tir en match",
+    "description": "Placement du gardien, entrée des joueurs dans la surface et ballon repoussé par le poteau. Trois repères pour lire un penalty en match.",
+    "intro": "Le tireur frappe le poteau et le ballon lui revient sans avoir touché le gardien. Il ne peut pas marquer sur ce rebond lui-même. Le ballon est encore en jeu, mais le tireur doit attendre le contact d’un autre joueur.",
+    "sections": [
+      {
+        "heading": "Quand l’arbitre accorde-t-il un penalty ?",
+        "paragraphs": [
+          "Une faute normalement sanctionnée par un coup franc direct donne lieu à un penalty lorsqu’un joueur la commet dans sa propre surface de réparation, sous réserve des conditions prévues par les Lois du Jeu. La ligne fait partie de la surface. Pour une faute de contact, repérez l’endroit de la faute, même si le joueur tombe ensuite plus loin.",
+          "Certaines infractions dans la surface conduisent à un coup franc indirect. Par exemple, le gardien qui saisit directement une rentrée de touche d’un coéquipier avec les mains commet une infraction sanctionnée par un coup franc indirect."
+        ]
+      },
+      {
+        "heading": "Où se placent le gardien et les autres joueurs ?",
+        "paragraphs": [
+          "Au moment du tir, le gardien doit avoir au moins une partie d’un pied qui touche la ligne de but, est à sa verticale ou se trouve derrière elle. Il doit faire face au tireur et rester entre les poteaux jusqu’au tir.",
+          "Les autres joueurs restent sur le terrain, hors de la surface de réparation, derrière le point de penalty et à au moins 9,15 m de celui-ci. L’arc tracé devant la surface aide à respecter la distance. Regardez le moment précis du tir pour juger une entrée trop tôt. Les conséquences varient selon l’infraction et son effet sur l’action."
+        ]
+      },
+      {
+        "heading": "Quand un rebond peut-il être joué ?",
+        "paragraphs": [
+          "Sur un penalty tiré pendant le jeu, un arrêt du gardien compte comme un contact d’un autre joueur. En jeu courant, le tireur peut alors reprendre le ballon. Si le ballon a seulement touché le poteau ou la barre, un coéquipier peut jouer le rebond, sous réserve d’une éventuelle infraction. Une séance de tirs au but suit des règles différentes et les joueurs ne reprennent pas un rebond pour tirer à nouveau."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 14 sur le penalty",
+      "url": "https://www.theifab.com/laws/latest/the-penalty-kick/"
+    },
+    "related": [
+      "tirs-au-but-football",
+      "coup-franc-direct-indirect-football"
+    ]
+  }
+]
