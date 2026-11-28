@@ -217,7 +217,8 @@
     },
     "related": [
       "coup-de-pied-de-but-football",
-      "hors-jeu-football"
+      "hors-jeu-football",
+      "gardien-huit-secondes-football"
     ],
     "topic": "regles"
   },
@@ -362,6 +363,80 @@
     },
     "related": [
       "tirs-au-but-football",
+      "coup-franc-direct-indirect-football"
+    ]
+  },
+  {
+    "slug": "ballon-touche-arbitre-football",
+    "topic": "regles",
+    "title": "Le ballon touche l’arbitre : quand faut-il arrêter le jeu ?",
+    "description": "Comprenez pourquoi le jeu continue sur certaines déviations et pourquoi l’arbitre rend parfois le ballon à une équipe.",
+    "intro": "Un milieu tente une passe latérale. Le ballon touche l’arbitre et arrive chez l’adversaire. Si le ballon est resté sur le terrain, ce changement de possession déclenche un arrêt et une balle à terre.",
+    "sections": [
+      {
+        "heading": "Quelles déviations obligent à arrêter le jeu ?",
+        "paragraphs": [
+          "Repérez d’abord si le ballon est resté sur le terrain après le contact. Si une équipe récupère la possession au détriment de l’autre, commence une attaque prometteuse ou si le ballon entre directement dans un but, l’arbitre arrête le jeu. Même une équipe qui conserve le ballon peut donc voir son action interrompue.",
+          "Imaginez une passe qui effleure l’arbitre et revient sans avantage particulier à l’équipe qui jouait déjà le ballon. Si aucun des trois cas ne se produit, le jeu continue. Le simple contact avec un officiel ne rend pas automatiquement le ballon mort."
+        ]
+      },
+      {
+        "heading": "À quelle équipe rend-on le ballon ?",
+        "paragraphs": [
+          "Pour une déviation à l’extérieur de la surface, l’arbitre considère qui aurait conservé ou gagné la possession sans le contact. Si cela ne peut pas être déterminé, il donne le ballon à un joueur de l’équipe qui l’a touché en dernier. Par exemple, une passe manifestement interceptable déviée vers le passeur peut conduire à une reprise pour l’adversaire.",
+          "Lorsque le ballon se trouve dans la surface de réparation au moment de l’arrêt, la balle à terre est donnée au gardien de l’équipe qui défend. La loi 8 précise la procédure de reprise."
+        ]
+      },
+      {
+        "heading": "Et si le ballon sort directement après le contact ?",
+        "paragraphs": [
+          "Si le ballon franchit entièrement la ligne et sort directement après avoir touché l’arbitre, la condition de rester sur le terrain ne s’applique plus. On reprend normalement par une touche, un coup de pied de but ou un corner selon la ligne franchie et le dernier joueur qui a touché le ballon."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 9 sur le ballon en jeu et hors du jeu",
+      "url": "https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/"
+    },
+    "related": [
+      "touche-football",
+      "corner-football",
+      "coup-de-pied-de-but-football"
+    ]
+  },
+  {
+    "slug": "gardien-huit-secondes-football",
+    "topic": "regles",
+    "title": "Gardien et règle des huit secondes : pourquoi un corner ?",
+    "description": "Quand le décompte commence-t-il ? Comprenez le geste de l’arbitre et le corner accordé si le gardien garde le ballon trop longtemps.",
+    "intro": "Le gardien garde le ballon dans ses mains et l’arbitre lève la main. Le décompte a déjà commencé. Le geste montre les cinq dernières secondes. Si le gardien conserve le contrôle du ballon avec les mains ou les bras pendant plus de huit secondes dans sa surface, l’adversaire obtient un corner.",
+    "sections": [
+      {
+        "heading": "Quand les huit secondes commencent-elles ?",
+        "paragraphs": [
+          "L’arbitre décide quand le gardien contrôle le ballon. Sur un tir repoussé, le ballon peut rebondir avant que le gardien le saisisse. Ne partez donc pas forcément du premier contact. Une fois le contrôle établi, l’arbitre compte visuellement les cinq dernières secondes avec la main levée."
+        ]
+      },
+      {
+        "heading": "Faire rebondir le ballon arrête-t-il le décompte ?",
+        "paragraphs": [
+          "Le gardien garde le contrôle quand il maintient le ballon entre ses mains ou le bloque contre son corps ou le sol. Il le garde aussi en le faisant rebondir au sol ou en le lançant en l’air pour le reprendre. Un adversaire ne peut pas lui disputer le ballon pendant ce contrôle avec les mains ou les bras.",
+          "Imaginez un gardien qui fait deux rebonds en regardant ses options de relance. Tant qu’il garde le contrôle de cette manière, le temps continue de s’écouler. S’il pose le ballon au sol pour le jouer aux pieds, surveillez la relance : il ne peut généralement pas le reprendre à la main avant le contact d’un autre joueur."
+        ]
+      },
+      {
+        "heading": "Où se joue le corner ?",
+        "paragraphs": [
+          "Le corner se prend du côté le plus proche de la position du gardien lorsque l’arbitre l’a sanctionné. Comparez la position du gardien sur la largeur du terrain, même si le ballon n’a jamais franchi la ligne de but."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 12 sur le contrôle du ballon par le gardien",
+      "url": "https://www.theifab.com/laws/latest/fouls-and-misconduct/"
+    },
+    "related": [
+      "corner-football",
       "coup-franc-direct-indirect-football"
     ]
   }
