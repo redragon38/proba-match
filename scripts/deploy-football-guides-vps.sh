@@ -3,6 +3,8 @@
 set -Eeuo pipefail
 
 cd /opt/proba-match/app
+exec 9>/run/lock/proba-match-guides-deploy.lock
+flock -n 9
 revision=$(git rev-parse --verify "${1:?commit Git requis}^{commit}")
 current=$(git rev-parse HEAD)
 compose=(docker compose -f compose.production.yml)
@@ -19,6 +21,8 @@ candidate="proba-match-guides:${revision:0:12}"
 build_dir=$(mktemp -d)
 trap 'rm -rf -- "$build_dir"' EXIT
 git archive "$revision" | tar -xf - -C "$build_dir"
+guide_slugs=$(sed -n 's/^    "slug": "\([a-z0-9-]*\)",$/\1/p' "$build_dir/content/guides-football.json")
+[[ -n "$guide_slugs" ]]
 docker build --target runner --tag "$candidate" "$build_dir"
 
 replace_app() {
@@ -26,7 +30,7 @@ replace_app() {
 }
 
 check_origin() {
-  "${compose[@]}" exec -T app node - <<'NODE'
+  "${compose[@]}" exec -T app node - "$guide_slugs" <<'NODE'
 const assert = require('node:assert/strict');
 (async () => {
   const origin = 'http://127.0.0.1:3000';
@@ -39,7 +43,11 @@ const assert = require('node:assert/strict');
   await check('/');
   await check('/guides-football');
   const sitemap = await check('/sitemap.xml');
-  assert.match(sitemap, /https:\/\/proba-match\.com\/guides-football\//);
+  const slugs = process.argv[2].split('\n');
+  for (const slug of slugs) {
+    assert.ok(sitemap.includes('<loc>https://proba-match.com/guides-football/' + slug + '</loc>'), slug);
+  }
+  await check('/guides-football/' + slugs.at(-1));
 })().catch((error) => { console.error(error.message); process.exitCode = 1; });
 NODE
 }

@@ -28,7 +28,10 @@
       "label": "UEFA, source officielle 2026/27",
       "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
     },
-    "related": ["aston-villa-psg-enjeu-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "related": [
+      "aston-villa-psg-enjeu-decembre-2026",
+      "ligue-champions-departage-egalite-2026"
+    ],
     "topic": "competitions"
   },
   {
@@ -132,7 +135,10 @@
       "label": "UEFA, source officielle 2026/27",
       "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-17-Match-system-league-phase-Online"
     },
-    "related": ["ligue-champions-j6-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "related": [
+      "ligue-champions-j6-decembre-2026",
+      "ligue-champions-departage-egalite-2026"
+    ],
     "topic": "competitions"
   },
   {
@@ -200,7 +206,10 @@
       "label": "UEFA, source officielle 2026/27",
       "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-16-Draw-system-league-phase-Online"
     },
-    "related": ["ligue-champions-j6-decembre-2026", "ligue-champions-departage-egalite-2026"],
+    "related": [
+      "ligue-champions-j6-decembre-2026",
+      "ligue-champions-departage-egalite-2026"
+    ],
     "topic": "competitions"
   },
   {
@@ -270,7 +279,10 @@
       "label": "IFAB, loi 15 sur la rentrée de touche",
       "url": "https://www.theifab.com/laws/latest/the-throw-in/"
     },
-    "related": ["compte-rebours-touche-six-metres-2026", "coup-de-pied-de-but-football"],
+    "related": [
+      "compte-rebours-touche-six-metres-2026",
+      "coup-de-pied-de-but-football"
+    ],
     "topic": "regles"
   },
   {
@@ -304,7 +316,10 @@
       "label": "IFAB, loi 16 sur le coup de pied de but",
       "url": "https://www.theifab.com/laws/latest/the-goal-kick/"
     },
-    "related": ["compte-rebours-touche-six-metres-2026", "touche-football"],
+    "related": [
+      "compte-rebours-touche-six-metres-2026",
+      "touche-football"
+    ],
     "topic": "regles"
   },
   {
@@ -338,6 +353,359 @@
       "label": "IFAB, loi 12 sur le contrôle du ballon par le gardien",
       "url": "https://www.theifab.com/laws/latest/fouls-and-misconduct/"
     },
-    "related": ["compte-rebours-touche-six-metres-2026"]
+    "related": [
+      "compte-rebours-touche-six-metres-2026"
+    ]
+  },
+  {
+    "slug": "lille-bayern-2-1-course-barrages-2026",
+    "topic": "competitions",
+    "title": "Lille–Bayern 2–1 : le LOSC relance sa course aux barrages",
+    "description": "Avec sa victoire du 25 novembre contre le Bayern, Lille atteint quatre points. Découvrez le bilan du LOSC et ses trois derniers matchs européens.",
+    "intro": "Lille a battu le Bayern Munich 2–1 le 25 novembre. Après un nul à Bodø/Glimt et trois défaites lors des premières journées, le LOSC obtient sa première victoire de la phase de ligue 2026/27.",
+    "sections": [
+      {
+        "heading": "Quatre points après cinq journées",
+        "paragraphs": [
+          "Le LOSC avait perdu contre le Betis (2–3), Arsenal (0–3) et Galatasaray (2–4) avant le 0–0 à Bodø/Glimt. Le succès contre le Bayern le fait passer de un à quatre points. Sur ces cinq matchs, Lille a marqué six buts et en a encaissé onze."
+        ]
+      },
+      {
+        "heading": "Stuttgart, Bratislava et Rome au programme",
+        "paragraphs": [
+          "Le prochain déplacement est à Stuttgart le 9 décembre. Lille recevra ensuite le Slovan Bratislava le 19 janvier, avant de terminer sur le terrain de la Roma le 27 janvier. Le calendrier laisse donc un seul match à domicile sur les trois derniers."
+        ]
+      },
+      {
+        "heading": "Le repère pour suivre la qualification",
+        "paragraphs": [
+          "Trois victoires porteraient Lille à 13 points. Deux victoires et un nul l’amèneraient à 11. Ces scénarios donnent des repères, mais la qualification se joue au classement. Pour mesurer la progression du LOSC, comparez son total et sa différence de buts avec ceux des équipes autour de la 24e place après chaque journée complète."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "ligue-champions-top-8-top-24-2026",
+      "ligue-champions-j6-decembre-2026"
+    ]
+  },
+  {
+    "slug": "lens-bodo-glimt-decembre-2026-enjeu",
+    "topic": "competitions",
+    "title": "Lens–Bodø/Glimt : ce qui se joue pour Lens le 9 décembre",
+    "description": "Après la défaite à Leipzig, Lens reçoit Bodø/Glimt le 9 décembre. Voici les points encore accessibles et les deux affiches qui suivront.",
+    "intro": "Lens reçoit Bodø/Glimt le mercredi 9 décembre, après sa défaite 3–1 à Leipzig. Le club artésien joue son dernier match européen à domicile de 2026 contre un adversaire qui vient de battre le LASK 1–0.",
+    "sections": [
+      {
+        "heading": "Les trois points à prendre à domicile",
+        "paragraphs": [
+          "Lens compte trois points après sa victoire à Prague contre le Slavia (3–2) suivie de quatre défaites. Un succès contre Bodø/Glimt le porterait à six points. En cas de nul, Lens passerait à quatre points et pourrait encore atteindre dix points en remportant ses deux rencontres de janvier."
+        ]
+      },
+      {
+        "heading": "Un calendrier qui change d’échelle en janvier",
+        "paragraphs": [
+          "Lens reçoit Manchester City le 20 janvier, puis se déplace à Liverpool le 27 janvier. Bodø/Glimt est donc le dernier rendez-vous lensois à domicile en 2026 dans la compétition. Le match contre Manchester City sera la dernière rencontre à domicile de cette phase."
+        ]
+      },
+      {
+        "heading": "Comment lire les chances après cette journée ?",
+        "paragraphs": [
+          "Le plafond de Lens est de douze points avant la rencontre. Après le match, comparez le maximum encore accessible au total des équipes proches de la 24e place et regardez quels matchs il leur reste. En cas d’égalité finale, la différence de buts est le premier critère."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "ligue-champions-j6-decembre-2026",
+      "ligue-champions-departage-egalite-2026"
+    ]
+  },
+  {
+    "slug": "remplacement-dix-secondes-football-2026",
+    "topic": "regles",
+    "title": "Remplacement en 10 secondes : pourquoi l’entrant doit parfois attendre ?",
+    "description": "En 2026/27, un changement trop lent peut laisser une équipe temporairement à dix. Voici quand démarre le délai et quand l’entrant peut jouer.",
+    "intro": "Le panneau de remplacement s’allume, le joueur sort trop lentement et l’arbitre fait reprendre le match sans autoriser son remplaçant à entrer. Le protocole 2026/27 prévoit cette séquence quand le joueur remplacé dépasse le délai prévu.",
+    "sections": [
+      {
+        "heading": "Quand les dix secondes commencent-elles ?",
+        "paragraphs": [
+          "Le point de départ est l’affichage du panneau ou, sans panneau, le signal de l’arbitre. Le joueur rejoint en principe la limite du terrain la plus proche. Quand l’arbitre doit contrôler l’équipement du remplaçant à la ligne médiane, le délai démarre après cette vérification, au signal autorisant le changement.",
+          "Lors d’un changement multiple pendant le même arrêt, le délai court à partir du dernier panneau ou du dernier signal. L’arbitre peut montrer les cinq dernières secondes avec la main."
+        ]
+      },
+      {
+        "heading": "Quand le remplaçant peut-il entrer ?",
+        "paragraphs": [
+          "Une fois le délai dépassé, le joueur sort, mais le remplaçant attend. Si le jeu reprend à 72:10, la minute s’achève à 73:10. Un arrêt à 72:50 est trop tôt. Si le premier arrêt après 73:10 arrive à 73:25, le remplaçant peut alors entrer au signal de l’arbitre. Le changement est maintenu et le banc ne peut pas choisir un autre entrant."
+        ]
+      },
+      {
+        "heading": "Quelles situations laissent une marge à l’arbitre ?",
+        "paragraphs": [
+          "L’arbitre peut écarter la limite si une blessure empêche clairement le joueur de sortir assez vite ou si une question de sécurité rend impossible la sortie au point le plus proche. Il peut aussi laisser entrer le remplaçant si le joueur est déjà sur le point de franchir la ligne à la fin du compte à rebours."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, protocole des remplacements chronométrés 2026/27",
+      "url": "https://www.theifab.com/laws/latest/time-limited-substitution-protocol/"
+    },
+    "related": [
+      "sortie-joueur-blesse-une-minute-2026",
+      "compte-rebours-touche-six-metres-2026"
+    ]
+  },
+  {
+    "slug": "sortie-joueur-blesse-une-minute-2026",
+    "topic": "regles",
+    "title": "Joueur blessé hors du terrain : quand commence la minute d’attente ?",
+    "description": "Découvrez dans quels cas un joueur de champ doit rester dehors une minute en 2026/27, quand il peut revenir et quelles exceptions s’appliquent.",
+    "intro": "Le soigneur quitte la pelouse, mais le joueur reste sur le bord. En 2026/27, lorsqu’un joueur de champ doit patienter après un arrêt lié à sa blessure, la minute commence à la reprise du match. Le temps passé au sol avant la reprise ne compte pas dans cette minute.",
+    "sections": [
+      {
+        "heading": "Dans quels cas le joueur doit-il sortir ?",
+        "paragraphs": [
+          "Le protocole vise notamment les cas où l’arbitre arrête le jeu pour une blessure réelle ou suspectée, autorise le personnel médical à entrer ou accepte une demande de soins sur le terrain. Regardez le motif de l’arrêt. Un joueur qui sort de lui-même sans retarder la reprise peut relever d’une autre procédure."
+        ]
+      },
+      {
+        "heading": "Quand l’arbitre peut-il autoriser le retour ?",
+        "paragraphs": [
+          "Si le match reprend à 64:20, la minute est écoulée à 65:20. Le joueur attend encore le signal de l’arbitre. Si le ballon est en jeu, il revient par une ligne de touche. Si le jeu est arrêté, il peut revenir par une autre ligne délimitant le terrain. Si le joueur est remplacé, cette règle de la minute ne retarde pas le changement."
+        ]
+      },
+      {
+        "heading": "Pourquoi certains joueurs restent-ils sur le terrain ?",
+        "paragraphs": [
+          "La loi prévoit des exceptions, notamment pour un gardien blessé, une blessure grave et une blessure causée par une faute physique qui vaut un carton à l’adversaire. Le joueur blessé désigné pour tirer un penalty fait aussi partie des exceptions."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, protocole d’évaluation et de soins hors du terrain",
+      "url": "https://www.theifab.com/laws/latest/off-field-treatment-and-assessment-protocol/"
+    },
+    "related": [
+      "remplacement-dix-secondes-football-2026",
+      "compte-rebours-touche-six-metres-2026"
+    ]
+  },
+  {
+    "slug": "var-corner-2026-2027",
+    "topic": "regles",
+    "title": "VAR et corner en 2026/27 : quand peut-elle corriger la décision ?",
+    "description": "Un corner clairement mal attribué peut être corrigé sous conditions. Découvrez ce que la compétition doit autoriser et pourquoi la reprise compte.",
+    "intro": "L’arbitre indique le poteau de corner après un ballon sorti derrière le but. Un ralenti montre que le dernier contact vient clairement de l’attaquant. Si la compétition applique l’option prévue en 2026/27 et qu’une correction immédiate est possible, la décision peut être changée en coup de pied de but.",
+    "sections": [
+      {
+        "heading": "Les trois conditions à vérifier",
+        "paragraphs": [
+          "L’épreuve doit avoir adopté cette option du protocole VAR. Le corner doit avoir été accordé à tort de façon claire. Enfin, la correction doit pouvoir être communiquée immédiatement, sans retarder la remise en jeu. Si les images ne tranchent pas tout de suite, le jeu reprend sur la décision initiale."
+        ]
+      },
+      {
+        "heading": "Pourquoi regarder le signal initial de l’arbitre ?",
+        "paragraphs": [
+          "L’option vise un corner déjà accordé. Elle ne donne pas à la VAR un droit général de revoir chaque ballon sorti. Par exemple, un six mètres accordé alors qu’un défenseur semble avoir touché le ballon se trouve dans la situation inverse. Le texte de cette option ne permet pas de transformer ce six mètres en corner."
+        ]
+      },
+      {
+        "heading": "Que faire si vous suivez deux compétitions ?",
+        "paragraphs": [
+          "Vérifiez le règlement ou les annonces d’arbitrage de chacune pour savoir si cette option est utilisée. Le fait qu’une compétition dispose de la VAR ne suffit pas. Pendant le match, le premier détail à suivre reste la remise en jeu initialement signalée, puis la possibilité de corriger sans faire attendre les joueurs."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, protocole officiel de la VAR 2026/27",
+      "url": "https://www.theifab.com/laws/latest/video-assistant-referee-var-protocol/"
+    },
+    "related": [
+      "var-deuxieme-carton-jaune-2026-2027",
+      "coup-de-pied-de-but-football"
+    ]
+  },
+  {
+    "slug": "var-deuxieme-carton-jaune-2026-2027",
+    "topic": "regles",
+    "title": "VAR et deuxième carton jaune : ce qui change en 2026/27",
+    "description": "La VAR peut signaler un deuxième jaune clairement erroné qui entraîne une expulsion. Voici ce qui change et ce qui reste hors du protocole.",
+    "intro": "Un défenseur déjà averti reçoit un deuxième jaune et doit sortir. Le ralenti montre une erreur claire sur cet avertissement. Le protocole 2026/27 prévoit que la VAR puisse intervenir dans ce cas précis.",
+    "sections": [
+      {
+        "heading": "Quel deuxième jaune peut être revu ?",
+        "paragraphs": [
+          "Le deuxième avertissement doit avoir été montré et avoir entraîné l’expulsion. L’assistance vidéo peut signaler qu’il est clairement erroné. Une action discutable ne suffit pas. L’arbitre reste responsable de la décision finale."
+        ]
+      },
+      {
+        "heading": "Pourquoi un jaune oublié n’entre-t-il pas dans ce cas ?",
+        "paragraphs": [
+          "Prenez la situation inverse : un joueur déjà averti commet une faute, mais l’arbitre n’inflige aucun carton. D’après la réponse de l’IFAB à ce scénario, la VAR ne peut pas intervenir au motif qu’un deuxième jaune aurait pu être donné. Il faut distinguer un avertissement effectivement montré d’un avertissement simplement réclamé."
+        ]
+      },
+      {
+        "heading": "Que faire si le mauvais joueur a été averti ?",
+        "paragraphs": [
+          "L’erreur d’identité relève d’un autre volet du protocole. Si l’arbitre désigne clairement le mauvais joueur, la VAR peut aider à identifier l’auteur de la faute. Dans ce cadre, le contrôle porte sur l’identité. Un contrôle de la faute elle-même relève des autres situations prévues, comme un incident de penalty ou un rouge direct potentiel."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, protocole officiel de la VAR 2026/27",
+      "url": "https://www.theifab.com/laws/latest/video-assistant-referee-var-protocol/"
+    },
+    "related": [
+      "var-corner-2026-2027",
+      "remplacement-dix-secondes-football-2026"
+    ]
+  },
+  {
+    "slug": "arsenal-real-madrid-j6-decembre-2026",
+    "title": "Arsenal–Real Madrid : ce que peut changer le match du 9 décembre",
+    "description": "Le Real a gagné ses cinq premiers matchs et Arsenal est invaincu. Découvrez les écarts possibles après leur duel de Ligue des champions.",
+    "intro": "Arsenal reçoit le Real Madrid le mercredi 9 décembre. À la sortie de la cinquième journée, le Real compte 15 points et Arsenal 11. Une victoire d’Arsenal ramènerait l’écart à un point.",
+    "topic": "competitions",
+    "sections": [
+      {
+        "heading": "Deux parcours sans défaite",
+        "paragraphs": [
+          "Arsenal a gagné contre Naples, Lille et le Slavia Prague. Il a partagé les points avec le Bayern puis Dortmund. Le Real a pris les trois points lors de chacune de ses cinq rencontres, dont le succès 5–1 contre le PSV à la cinquième journée."
+        ]
+      },
+      {
+        "heading": "L’écart possible après le coup de sifflet",
+        "paragraphs": [
+          "Une victoire d’Arsenal donnerait 14 points aux Londoniens contre 15 au Real. En cas de nul, l’écart resterait de quatre points. Si Madrid gagne, il monte à 18 points et creuse un écart de sept points avec Arsenal."
+        ]
+      },
+      {
+        "heading": "Ce que cet écart dit du top 8",
+        "paragraphs": [
+          "Ces calculs comparent seulement les deux équipes. Le top 8 dépend du classement des 36 clubs. Après leur sixième match, les deux équipes auront encore six points à prendre. Comparez leur rang une fois les autres matchs du mercredi terminés."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "ligue-champions-top-8-top-24-2026",
+      "ligue-champions-j6-decembre-2026"
+    ]
+  },
+  {
+    "slug": "barcelone-manchester-city-j6-decembre-2026",
+    "title": "Barcelone–Manchester City : points et différence de buts avant la J6",
+    "description": "Barcelone et City abordent le 8 décembre avec deux points d’écart. Bilan offensif, résultats récents et scénarios au classement.",
+    "intro": "Barcelone reçoit Manchester City le mardi 8 décembre. Le Barça a 12 points après son succès 4–1 contre Sabah. City compte 10 points après son nul 2–2 contre Naples.",
+    "topic": "competitions",
+    "sections": [
+      {
+        "heading": "Des écarts devant le but sur les cinq premiers matchs",
+        "paragraphs": [
+          "Barcelone a marqué 18 buts et en a encaissé sept, pour une différence de +11. City a marqué 14 buts et en a encaissé neuf, pour +5. Barcelone a notamment battu Aston Villa 3–0 en J4, tandis que City a gagné 3–2 à Leipzig lors de cette journée."
+        ]
+      },
+      {
+        "heading": "Un résultat peut inverser leur ordre",
+        "paragraphs": [
+          "Si City gagne, il passe de 10 à 13 points, un de plus que Barcelone. En cas de nul, Barcelone atteint 13 points et City 11. Un succès catalan place Barcelone à 15 points et City reste à 10."
+        ]
+      },
+      {
+        "heading": "Comment regarder les statistiques en match",
+        "paragraphs": [
+          "Le total de buts sur cinq journées dépend aussi des adversaires. Pendant cette rencontre, observez d’où partent les tirs et si la pression force des pertes de balle hautes. Le score seul ne permet pas de savoir si une équipe a créé beaucoup d’occasions franches."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "ligue-champions-departage-egalite-2026",
+      "ligue-champions-j6-decembre-2026"
+    ]
+  },
+  {
+    "slug": "liverpool-porto-j6-decembre-2026",
+    "title": "Liverpool–Porto : le calendrier et les points à prendre en J6",
+    "description": "Porto arrive à Liverpool avec six points. Le club portugais peut encore atteindre 15 points, et ses deux derniers adversaires sont connus.",
+    "intro": "Liverpool reçoit Porto le mercredi 9 décembre. Porto a battu Feyenoord 1–0 en J5 et totalise six points. Liverpool en compte 12 après sa victoire 3–0 à Bruges.",
+    "topic": "competitions",
+    "sections": [
+      {
+        "heading": "Le bilan de Porto avant Anfield",
+        "paragraphs": [
+          "Porto a perdu contre Manchester City, le Betis et le PSV. Les victoires contre Naples (4–1) et Feyenoord lui ont rapporté ses six points. À Liverpool, il peut atteindre neuf points avec une victoire ou sept avec un nul."
+        ]
+      },
+      {
+        "heading": "Les deux matchs qui restent en janvier",
+        "paragraphs": [
+          "Après Liverpool, Porto reçoit le Slavia Prague le 19 janvier puis se déplace au LASK le 27 janvier. S’il remporte les trois rencontres restantes, il finit à 15 points. Avec un nul à Liverpool puis deux victoires en janvier, il atteint 13 points."
+        ]
+      },
+      {
+        "heading": "Liverpool joue pour le haut du classement",
+        "paragraphs": [
+          "Les Reds ont gagné quatre de leurs cinq premières rencontres. Leur défaite est venue à Fenerbahçe en J4. Un succès contre Porto les porterait à 15 points, et la comparaison avec les autres équipes de tête restera nécessaire pour apprécier leur position."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "ligue-champions-top-8-top-24-2026",
+      "ligue-champions-j6-decembre-2026"
+    ]
+  },
+  {
+    "slug": "aston-villa-parcours-avant-psg-decembre-2026",
+    "title": "Aston Villa avant le PSG : neuf points et un retour à domicile",
+    "description": "Aston Villa a gagné ses deux matchs européens à domicile avant de recevoir Paris. Retour sur son parcours et les deux rencontres de janvier.",
+    "intro": "Aston Villa reçoit le PSG le 8 décembre avec neuf points. L’équipe a gagné ses trois premiers matchs européens, puis s’est inclinée lors de ses deux derniers déplacements, à Barcelone et chez Galatasaray.",
+    "topic": "competitions",
+    "sections": [
+      {
+        "heading": "Deux réceptions, deux victoires",
+        "paragraphs": [
+          "Villa a débuté par une victoire 3–2 à Bruges. Ses deux matchs à domicile se sont terminés par des succès contre Fenerbahçe (6–0) et Viking (3–1). Ces scores donnent le bilan des réceptions disputées, mais les adversaires et le déroulement des matchs diffèrent."
+        ]
+      },
+      {
+        "heading": "La reprise après deux déplacements sans but",
+        "paragraphs": [
+          "Villa s’est incliné 3–0 à Barcelone puis 1–0 chez Galatasaray. Une victoire contre Paris le porterait à 12 points, un nul à 10. En cas de défaite, il resterait à neuf points avec deux journées à jouer."
+        ]
+      },
+      {
+        "heading": "Deux rendez-vous encore à prévoir",
+        "paragraphs": [
+          "Après Paris, Villa recevra Dortmund le 19 janvier, puis se déplacera à Prague pour affronter le Slavia le 27 janvier. Le duel du 8 décembre ouvre donc une série de deux réceptions, avant la dernière journée à l’extérieur."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, calendrier et résultats de la phase de ligue 2026/27",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    "related": [
+      "aston-villa-psg-enjeu-decembre-2026",
+      "psg-roma-2-2-bilan-j5-2026"
+    ]
   }
 ]
