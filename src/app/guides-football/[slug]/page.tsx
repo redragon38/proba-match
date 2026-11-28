@@ -70,7 +70,11 @@ export default async function FootballGuidePage(props: Props) {
         </section>
       )}
       <p>
-        <Link href="/matchs">Voir le calendrier des matchs</Link>
+        {guide.topic === 'statistiques' ? (
+          <Link href="/joueurs">Voir les fiches et statistiques des joueurs</Link>
+        ) : (
+          <Link href="/matchs">Voir le calendrier des matchs</Link>
+        )}
       </p>
     </article>
   );

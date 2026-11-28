@@ -254,7 +254,8 @@
     },
     "related": [
       "corner-football",
-      "coup-de-pied-de-but-football"
+      "coup-de-pied-de-but-football",
+      "regle-avantage-football"
     ],
     "topic": "regles"
   },
@@ -291,7 +292,8 @@
       "url": "https://blogarchive.statsbomb.com/articles/soccer/understanding-statsbomb-radars/"
     },
     "related": [
-      "statistiques-par-90-minutes"
+      "statistiques-par-90-minutes",
+      "clean-sheet-football"
     ]
   },
   {
@@ -438,6 +440,78 @@
     "related": [
       "corner-football",
       "coup-franc-direct-indirect-football"
+    ]
+  },
+  {
+    "slug": "clean-sheet-football",
+    "topic": "statistiques",
+    "title": "Clean sheet au football : que compte cette statistique ?",
+    "description": "Que signifie clean sheet pour une équipe ou un gardien ? Des exemples pour lire la statistique sur une fiche et comparer deux bilans.",
+    "intro": "Une équipe gagne 2–0, une autre fait match nul 0–0. Les deux terminent sans encaisser de but. Chacune signe donc un clean sheet, même si leurs résultats au classement sont différents.",
+    "sections": [
+      {
+        "heading": "Comment compter les matchs sans but encaissé ?",
+        "paragraphs": [
+          "Sur une série de cinq matchs, comptez ceux où le score de l’adversaire est zéro. Après des résultats de 2–0, 1–1, 0–0, 0–2 et 3–0, le total est de trois clean sheets. Cela donne 60 % sur cinq rencontres. Le taux aide à comparer deux équipes qui ont disputé un nombre de matchs différent."
+        ]
+      },
+      {
+        "heading": "Pourquoi la fiche d’un joueur peut-elle différer du résultat ?",
+        "paragraphs": [
+          "Un résultat d’équipe couvre toute la rencontre. Une statistique individuelle peut appliquer ses propres critères quand un gardien est remplacé ou quand un défenseur sort avant un but encaissé. Vérifiez le règlement ou la définition du fournisseur avant de comparer les chiffres.",
+          "Fantasy Premier League, par exemple, applique sa propre règle de points. Un joueur remplacé avant un but adverse peut garder ses points de clean sheet s’il a joué au moins 60 minutes. Cette convention concerne le jeu Fantasy et illustre pourquoi il faut distinguer une règle de points d’un résultat sportif."
+        ]
+      },
+      {
+        "heading": "Que regarder en plus du total ?",
+        "paragraphs": [
+          "Deux équipes peuvent chacune finir à 0–0 avec des matchs très différents. L’une peut avoir concédé une seule tentative, l’autre plusieurs tirs dangereux repoussés par son gardien. Pour savoir si la défense a limité les occasions, examinez les tirs concédés, leur qualité et les arrêts, lorsque ces données sont disponibles."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Premier League, règles de comptage du clean sheet dans Fantasy Premier League",
+      "url": "https://www.premierleague.com/en/news/2174909/fpl-basics-scoring"
+    },
+    "related": [
+      "xg-lire-match-football",
+      "statistiques-par-90-minutes"
+    ]
+  },
+  {
+    "slug": "regle-avantage-football",
+    "topic": "regles",
+    "title": "Règle de l’avantage au football : pourquoi le jeu continue ?",
+    "description": "Quand l’arbitre laisse jouer après une faute, peut-il revenir au coup franc ? Trois situations pour comprendre la règle de l’avantage.",
+    "intro": "Un défenseur accroche un ailier. Le ballon arrive chez un coéquipier qui part seul vers la surface. Siffler immédiatement lui ferait perdre cette occasion. L’arbitre peut laisser l’action se développer, puis revenir à la faute si l’avantage attendu ne se concrétise pas dans les secondes qui suivent.",
+    "sections": [
+      {
+        "heading": "Pourquoi conserver le ballon ne suffit pas toujours ?",
+        "paragraphs": [
+          "Comparez la situation qui suit la faute avec ce que donnerait un coup franc. Une passe reçue dos au jeu, sous pression et loin du but, peut offrir peu de bénéfice. Une réception dans un espace libre avec plusieurs options vers le but peut justifier que l’arbitre laisse jouer. Il apprécie l’action sur le moment."
+        ]
+      },
+      {
+        "heading": "Quand l’arbitre peut-il revenir à la faute ?",
+        "paragraphs": [
+          "Imaginez que le joueur lancé ne puisse finalement pas atteindre le ballon et que le défenseur le récupère aussitôt. L’avantage anticipé ne s’est pas produit. L’arbitre peut revenir à l’infraction initiale. Si le joueur reçoit le ballon dans de bonnes conditions et tire ensuite à côté, la réalisation de l’avantage s’apprécie avant de juger le résultat du tir.",
+          "La loi prévoit un délai bref, de quelques secondes. L’arbitre ne revient pas à une faute ancienne simplement parce que l’attaque se termine plus tard sans but."
+        ]
+      },
+      {
+        "heading": "Pourquoi un carton peut-il arriver au prochain arrêt ?",
+        "paragraphs": [
+          "L’arbitre peut attendre le prochain arrêt de jeu pour traiter une sanction disciplinaire liée à la faute. Laisser jouer et prendre une décision disciplinaire sont deux étapes distinctes. Certaines infractions tactiques ont des règles particulières lorsque l’avantage est appliqué. Une faute grave demande normalement un arrêt immédiat, sauf si une occasion nette de marquer se présente."
+        ]
+      }
+    ],
+    "source": {
+      "label": "IFAB, loi 5 sur l’avantage et le rôle de l’arbitre",
+      "url": "https://www.theifab.com/laws/latest/the-referee/"
+    },
+    "related": [
+      "coup-franc-direct-indirect-football",
+      "ballon-touche-arbitre-football"
     ]
   }
 ]
