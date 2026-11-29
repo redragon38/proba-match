@@ -1,6 +1,6 @@
 import { matchPageStructuredData } from '@/lib/sports-structured-data';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { seoMetadata, matchIndexable } from '@/lib/seo';
+import { absoluteUrl, seoMetadata, matchIndexable } from '@/lib/seo';
 import { matchDetailDataset } from '@/services/football/read-model';
 import { getDataset } from '@/services/football';
 import {
@@ -20,12 +20,22 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!m) notFound();
   const prediction = (await getPredictions(data, new Set([m.id]), false))[m.id];
   const copy = matchSeoCopy(m, data, Boolean(prediction));
-  return seoMetadata(
-    `/match/${m.slug}`,
+  const path = `/match/${m.slug}`;
+  const metadata = seoMetadata(
+    path,
     copy.title,
     copy.description,
     data.source !== 'demo' && matchIndexable(m, data),
   );
+  const image = {
+    url: absoluteUrl(`${path}/opengraph-image`),
+    alt: 'Fiche de match — Proba Match',
+  };
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [{ ...image, width: 1200, height: 630 }] },
+    twitter: { ...metadata.twitter, images: [image] },
+  };
 }
 export default async function Page({
   params,
