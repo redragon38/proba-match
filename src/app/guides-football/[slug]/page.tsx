@@ -35,7 +35,7 @@ export default async function FootballGuidePage(props: Props) {
     url: absoluteUrl('/a-propos'),
   };
   return (
-    <article className="page prose reading-guide">
+    <article className="page prose reading-guide football-article">
       <Breadcrumbs
         items={[
           { name: 'Articles de football', href: footballGuidesPath },
@@ -56,20 +56,34 @@ export default async function FootballGuidePage(props: Props) {
           publisher,
         }}
       />
-      <h1>{guide.title}</h1>
-      <p>
-        Par <Link href="/a-propos">Proba Match</Link>
-      </p>
-      <p className="intro-text">{guide.intro}</p>
-      {guide.sections.map((section) => (
-        <section className="reading-term" key={section.heading}>
+      <header>
+        <h1>{guide.title}</h1>
+        <p>
+          Par <Link href="/a-propos">Proba Match</Link>
+        </p>
+        <p className="intro-text">{guide.intro}</p>
+      </header>
+      {guide.sections.length >= 3 && (
+        <nav className="article-contents" aria-label="Sommaire de l’article">
+          <ul>
+            {guide.sections.map((section, index) => (
+              <li key={section.heading}>
+                <a href={`#section-${index + 1}`}>{section.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {guide.sections.map((section, index) => (
+        <section className="reading-term" id={`section-${index + 1}`} key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </section>
       ))}
-      <p>
+      <p className="article-source">
+        <strong>Source · </strong>
         <a href={guide.source.url}>{guide.source.label}</a>
       </p>
       {related.length > 0 && (
@@ -91,6 +105,9 @@ export default async function FootballGuidePage(props: Props) {
           <Link href="/matchs">Voir le calendrier des matchs</Link>
         )}
       </p>
+      <Link className="button secondary" href={footballGuidesPath}>
+        Tous les articles
+      </Link>
     </article>
   );
 }
