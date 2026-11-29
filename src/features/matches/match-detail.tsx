@@ -24,7 +24,7 @@ import { competitionSeason } from '@/lib/competition-season';
 import { isoDateTime } from '@/lib/factual-dates';
 import { matchDateLabel, matchFactSummary } from '@/lib/match-facts';
 import { isAwaitingResult } from '@/services/football/match-selection';
-import { compareEventTime } from '@/lib/event-time';
+import { compareEventTime, eventMinute } from '@/lib/event-time';
 const tabs = [
   ['apercu', 'Aperçu'],
   ['prediction', 'Prédiction'],
@@ -87,6 +87,12 @@ export function MatchDetail({
     [home.id, away.id].includes(injury.teamId),
   );
   const date = matchDateLabel(match);
+  const liveClock =
+    match.phase === 'halftime'
+      ? 'Mi-temps'
+      : match.minute == null
+        ? null
+        : `${eventMinute({ minute: match.minute, extra: match.extra })}′`;
   const detailsObservedAt = isoDateTime(match.detailsUpdatedAt);
   const hasObservedMatchStats = match.statistics.some((s) => s.home != null || s.away != null);
   return (
@@ -130,7 +136,9 @@ export function MatchDetail({
           <div className="score-block">
             <span className={match.status === 'live' ? 'live-label' : 'muted'}>
               {match.status === 'live' ? (
-                `${match.phase === 'halftime' ? 'Mi-temps' : `${match.minute ?? ''}′`} · ${data.source === 'demo' ? 'Direct simulé' : 'En direct'}`
+                [liveClock, data.source === 'demo' ? 'Direct simulé' : 'En direct']
+                  .filter(Boolean)
+                  .join(' · ')
               ) : match.status === 'finished' ? (
                 'Terminé'
               ) : match.status === 'postponed' ? (
@@ -449,14 +457,14 @@ export function MatchDetail({
         <>
           <SectionTitle title="Le fil de la rencontre" />
           {match.events.length ? (
-            <section className="card timeline">
+            <ol
+              className="card timeline match-event-list"
+              aria-label="Événements par ordre chronologique"
+            >
               {[...match.events].sort(compareEventTime).map((e, i) => (
-                <div key={i} className="timeline-event">
-                  <strong>
-                    {e.minute}
-                    {e.extra ? `+${e.extra}` : ''}′
-                  </strong>
-                  <span className={`event-symbol event-${e.type}`}>
+                <li key={i} className="timeline-event">
+                  <strong>{eventMinute(e)}′</strong>
+                  <span className={`event-symbol event-${e.type}`} aria-hidden="true">
                     {e.type === 'goal'
                       ? '⚽'
                       : e.type === 'penalty-miss'
@@ -496,9 +504,9 @@ export function MatchDetail({
                     </small>
                     {e.detail && <small>{e.detail}</small>}
                   </div>
-                </div>
+                </li>
               ))}
-            </section>
+            </ol>
           ) : (
             <div className="card">
               <Empty text="Aucun événement disponible pour cette rencontre." />

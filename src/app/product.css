@@ -938,3 +938,16 @@ body {
     word-break: normal;
   }
 }
+
+.match-event-list {
+  list-style: none;
+  margin-inline: 0;
+}
+.match-event-list .timeline-event > strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.match-event-list .timeline-event > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
