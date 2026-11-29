@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createDemoDataset } from '@/services/football/providers/mock';
 import { teamDataset } from '@/services/football/read-model';
 import { teamSummary } from '@/services/statistics';
+import { indexablePaths, matchIndexable } from '@/lib/seo';
 import { MatchDetail } from '@/features/matches/match-detail';
 
 const mocks = vi.hoisted(() => ({ dataset: vi.fn() }));
@@ -33,6 +34,34 @@ describe('Match route history payload', () => {
     expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
   });
+
+  it.each(['homeId', 'awayId', 'competitionId'] as const)(
+    'returns not-found and omits an otherwise indexable fixture with an unknown %s',
+    async (field) => {
+      const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
+      const target = {
+        ...data.matches[0],
+        events: [
+          { minute: 30, type: 'goal' as const, player: 'Joueur', teamId: data.matches[0].homeId },
+        ],
+      };
+      const broken = { ...target, [field]: 'missing' };
+      const scoped = { ...data, source: 'openfootball' as const, matches: [target] };
+      const path = `/match/${target.slug}`;
+      expect(matchIndexable(broken)).toBe(true);
+      expect(indexablePaths(scoped)).toContain(path);
+      const corrupted = { ...scoped, matches: [broken] };
+      expect(indexablePaths(corrupted)).not.toContain(path);
+      mocks.dataset.mockResolvedValue(corrupted);
+      const props = { params: Promise.resolve({ id: broken.slug }) };
+      await expect(generateMetadata(props)).rejects.toMatchObject({
+        digest: 'NEXT_HTTP_ERROR_FALLBACK;404',
+      });
+      await expect(
+        MatchPage({ ...props, searchParams: Promise.resolve({}) }),
+      ).rejects.toMatchObject({ digest: 'NEXT_HTTP_ERROR_FALLBACK;404' });
+    },
+  );
 
   it.each([
     ['official', 'apercu', '/match/official'],
