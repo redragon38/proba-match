@@ -12,6 +12,7 @@ import { MatchDetail } from '@/features/matches/match-detail';
 import { informationQuality, predictionInsights } from '@/prediction-engine/insights';
 import { JsonLd } from '@/components/json-ld';
 import { derivedStandings } from '@/services/derived-standings';
+import { matchDateKey } from '@/lib/match-date';
 import { isUpcoming } from '@/services/football/match-selection';
 import { matchDateLabel, matchSeoCopy } from '@/lib/match-facts';
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -87,15 +88,24 @@ export default async function Page({
               (row) =>
                 row.id !== m.id &&
                 (row.homeId === teamId || row.awayId === teamId) &&
-                Date.parse(row.kickoff) > cutoff &&
-                isUpcoming(row, now),
+                isUpcoming(row, now) &&
+                (row.kickoffKnown === false || m.kickoffKnown === false
+                  ? Boolean(matchDateLabel(row) && matchDateLabel(m)) &&
+                    matchDateKey(row) > matchDateKey(m)
+                  : Date.parse(row.kickoff) > cutoff),
             )
             .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff))[0];
           if (!next) return [];
-          const opponentId = next.homeId === teamId ? next.awayId : next.homeId;
-          const opponent = data.teams.find((team) => team.id === opponentId);
-          return opponent
-            ? [{ teamId, slug: next.slug, opponent: opponent.name, date: matchDateLabel(next) }]
+          const home = data.teams.find((team) => team.id === next.homeId);
+          const away = data.teams.find((team) => team.id === next.awayId);
+          return home && away
+            ? [
+                {
+                  slug: next.slug,
+                  label: `${home.name} – ${away.name}`,
+                  date: matchDateLabel(next),
+                },
+              ]
             : [];
         })
       : [];
@@ -128,7 +138,7 @@ export default async function Page({
         quality={prediction ? informationQuality(prediction, data.degraded) : undefined}
         tab={tab}
         standings={standings}
-        upcoming={upcoming}
+        upcoming={[...new Map(upcoming.map((row) => [row.slug, row])).values()]}
       />
     </>
   );

@@ -12,9 +12,8 @@ import {
   validMatchStats,
 } from './match-statistics';
 export type UpcomingTeamMatch = {
-  teamId: string;
   slug: string;
-  opponent: string;
+  label: string;
   date: string | null;
 };
 
@@ -179,11 +178,9 @@ export function MatchOverview({
           <h3>Prochaines rencontres</h3>
           <ul className="match-form-results">
             {upcoming.map((row) => (
-              <li key={row.teamId}>
+              <li key={row.slug}>
                 <Link href={`/match/${row.slug}`} prefetch={false}>
-                  <span>
-                    {teams.find((team) => team.id === row.teamId)?.name} – {row.opponent}
-                  </span>
+                  <span>{row.label}</span>
                   {row.date && <span>{row.date}</span>}
                 </Link>
               </li>
