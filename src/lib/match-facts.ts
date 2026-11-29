@@ -85,6 +85,8 @@ export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false)
       ? 'match reporté'
       : match.status === 'cancelled'
         ? 'match annulé'
-        : 'match abandonné';
+        : match.status === 'finished'
+          ? 'match terminé, score indisponible'
+          : 'match abandonné';
   return { title: `${fixture} : ${state} — ${competition}, ${date}`, description: summary };
 }

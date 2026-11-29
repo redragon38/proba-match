@@ -17,6 +17,12 @@ describe('status-aware match metadata', () => {
     expect(copy.description).toContain('Score enregistré : 0–0');
   });
 
+  it('labels a finished fixture with an unavailable score correctly', () => {
+    const copy = matchSeoCopy({ ...base, status: 'finished', homeScore: null }, data);
+    expect(copy.title).toContain('match terminé, score indisponible');
+    expect(copy.description).toContain('score confirmé indisponible');
+  });
+
   it('announces analysis only when a pre-match forecast exists', () => {
     const scheduled = { ...base, status: 'scheduled' as const, homeScore: null, awayScore: null };
     expect(matchSeoCopy(scheduled, data, true).title).toContain('analyse et probabilités');

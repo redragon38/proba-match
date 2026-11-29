@@ -10,6 +10,7 @@ import { dayLabel, number, roundLabel, time } from '@/lib/format';
 import { playerWatch } from '@/prediction-engine/player';
 import { MatchList } from './match-list';
 import { PlayerPerformances } from './player-performances';
+import { validResult } from '@/prediction-engine/availability';
 import { recordedGoals, teamSummary } from '@/services/statistics';
 import { useLive } from './use-live';
 import { LocalTime } from '@/components/local-time';
@@ -69,6 +70,11 @@ export function MatchDetail({
     .sort((a, b) => b.kickoff.localeCompare(a.kickoff))
     .slice(0, 10);
   const h2hGoals = recordedGoals(h2h);
+  const h2hResults = h2h.filter(validResult);
+  const homeWins = h2hResults.filter((row) =>
+    row.homeId === home.id ? row.homeScore! > row.awayScore! : row.awayScore! > row.homeScore!,
+  ).length;
+  const draws = h2hResults.filter((row) => row.homeScore === row.awayScore).length;
   const watched = data.players
     .filter((p) => [home.id, away.id].includes(p.teamId))
     .map((p) => ({ player: p, score: playerWatch(p) }))
@@ -496,6 +502,20 @@ export function MatchDetail({
                 />
                 <Metric label="Buts par rencontre" value={number(h2hGoals.average, 2)} />
               </div>
+              {h2hResults.length > 0 && (
+                <section aria-label="Bilan des scores enregistrés">
+                  <p className="data-note">
+                    Bilan sur {h2hResults.length} confrontations avec score enregistré. Un score
+                    à égalité reste compté comme tel, même si une séance de tirs au but a départagé
+                    les équipes.
+                  </p>
+                  <div className="metrics three">
+                    <Metric label={`Victoires · ${home.name}`} value={homeWins} />
+                    <Metric label="Scores à égalité" value={draws} />
+                    <Metric label={`Victoires · ${away.name}`} value={h2hResults.length - homeWins - draws} />
+                  </div>
+                </section>
+              )}
               <MatchList
                 matches={h2h}
                 teams={data.teams}
