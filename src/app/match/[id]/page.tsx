@@ -19,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const data = await getDataset();
   const m = data.matches.find((m) => m.slug === id || m.id === id);
-  if (!m) notFound();
+  if (
+    !m ||
+    !data.teams.some((team) => team.id === m.homeId) ||
+    !data.teams.some((team) => team.id === m.awayId) ||
+    !data.competitions.some((competition) => competition.id === m.competitionId)
+  ) notFound();
   const prediction = (await getPredictions(data, new Set([m.id]), false))[m.id];
   const copy = matchSeoCopy(m, data, Boolean(prediction));
   const path = `/match/${m.slug}`;
@@ -48,7 +53,12 @@ export default async function Page({
 }) {
   const [{ id }, q, data] = await Promise.all([params, searchParams, getDataset()]);
   const m = data.matches.find((m) => m.id === id || m.slug === id);
-  if (!m) notFound();
+  if (
+    !m ||
+    !data.teams.some((team) => team.id === m.homeId) ||
+    !data.teams.some((team) => team.id === m.awayId) ||
+    !data.competitions.some((competition) => competition.id === m.competitionId)
+  ) notFound();
   const allowed = [
     'apercu',
     'prediction',

@@ -254,6 +254,7 @@ export function indexablePaths(data: Dataset): string[] {
   const counts = new Map<string, number>();
   const documented = documentedResultIds(data);
   const teamIds = new Set(data.teams.map((t) => t.id));
+  const competitionIds = new Set(data.competitions.map((c) => c.id));
   const competitionSeasons = new Map(data.competitions.map((c) => [c.id, new Set<number>()]));
   const defaultSeasons = new Map(data.competitions.map((c) => [c.id, c.season]));
   for (const match of data.matches) {
@@ -294,7 +295,12 @@ export function indexablePaths(data: Dataset): string[] {
           .map((year) => `/competition/${c.slug}?saison=${year}`),
       ];
     }),
-    ...data.matches.filter((m) => matchIndexable(m, documented)).map((m) => `/match/${m.slug}`),
+    ...data.matches
+      .filter((m) =>
+        teamIds.has(m.homeId) && teamIds.has(m.awayId) &&
+        competitionIds.has(m.competitionId) && matchIndexable(m, documented),
+      )
+      .map((m) => `/match/${m.slug}`),
   );
   return [...new Set(paths)];
 }
