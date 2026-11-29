@@ -806,6 +806,27 @@ body {
   background: var(--green-light);
   color: var(--green);
 }
+.match-hero {
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface) 68%);
+}
+.match-hero .match-headline > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.match-hero .score-block > strong {
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.match-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+.match-detail-actions .button {
+  min-height: 44px;
+}
 .match-hero .match-meta {
   padding: 16px 20px 4px;
   font-size: 12px;

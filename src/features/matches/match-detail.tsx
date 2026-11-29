@@ -99,12 +99,12 @@ export function MatchDetail({
           </Link>{' '}
           · {roundLabel(match.round)} · {dayLabel(match.kickoff)}
         </div>
+        <h1 className="sr-only">
+          {home.name} – {away.name}
+        </h1>
         <div className="match-headline">
           <Link href={`/equipe/${home.slug}`}>
             <TeamBadge team={home} size={75} />
-            <h1 className="sr-only">
-              {home.name} – {away.name}
-            </h1>
             <h2>{home.name}</h2>
             <Form values={homeSummary.form} />
           </Link>
@@ -162,10 +162,12 @@ export function MatchDetail({
           ))}
         </nav>
       </section>
-      <ShareButton path={`/match/${match.slug}`} title={`${home.name} – ${away.name}`} />
-      <Link className="button secondary" href={`/match/${match.slug}/calendrier`} download>
-        Ajouter au calendrier (.ics)
-      </Link>
+      <div className="match-detail-actions">
+        <ShareButton path={`/match/${match.slug}`} title={`${home.name} – ${away.name}`} />
+        <Link className="button secondary" href={`/match/${match.slug}/calendrier`} download>
+          Ajouter au calendrier
+        </Link>
+      </div>
       <p className="match-fact-summary">
         {matchFactSummary(match, home.name, away.name, comp.name)}{' '}
         {prediction
