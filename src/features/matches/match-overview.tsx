@@ -4,7 +4,7 @@ import type { Dataset, Match, Standing } from '@/types/football';
 import { Form, SectionTitle } from '@/components/ui';
 import { matchDateLabel } from '@/lib/match-facts';
 import { teamSummary } from '@/services/statistics';
-import { matchStatsSummary, StatComparisonRow } from './match-statistics';
+import { matchStatsSummary, StatComparisonRow, validMatchStats } from './match-statistics';
 export function MatchOverview({
   data,
   match,
@@ -16,7 +16,8 @@ export function MatchOverview({
 }) {
   const teams = [match.homeId, match.awayId].map((id) => data.teams.find((t) => t.id === id)!);
   const form = teams.map((team) => ({ team, ...teamSummary(data, team.id, match.kickoff) }));
-  const stats = match.statistics.filter((s) =>
+  const observed = match.status === 'scheduled' ? [] : validMatchStats(match.statistics);
+  const stats = observed.filter((s) =>
     ['Possession', 'Tirs', 'Tirs cadrés', 'Corners'].includes(s.label),
   );
   const summary = matchStatsSummary(stats, teams[0], teams[1]);
@@ -24,8 +25,10 @@ export function MatchOverview({
     <section className="match-overview">
       <SectionTitle
         title="L’essentiel du match"
-        href={`/match/${match.slug}?onglet=statistiques`}
-        action="Toutes les statistiques"
+        {...(observed.length > 0 && {
+          href: `/match/${match.slug}?onglet=statistiques`,
+          action: 'Toutes les statistiques',
+        })}
       />
       <div className="profile-shortcuts">
         <div className="card padded">
@@ -130,9 +133,11 @@ export function MatchOverview({
           ) : (
             <p className="data-note">Aucun événement transmis pour ce match.</p>
           )}
-          <Link className="text-link" href={`/match/${match.slug}?onglet=evenements`}>
-            Voir le fil du match →
-          </Link>
+          {match.events.length > 0 && (
+            <Link className="text-link" href={`/match/${match.slug}?onglet=evenements`}>
+              Voir le fil du match →
+            </Link>
+          )}
         </div>
       </div>
       {standings.length === 2 && (
@@ -158,7 +163,7 @@ export function MatchOverview({
           </dl>
         </section>
       )}
-      {stats.some((s) => s.home != null || s.away != null) && (
+      {stats.length > 0 && (
         <div>
           {summary && <p className="card padded match-stats-summary">{summary}</p>}
           <div className="card match-stats-card">
