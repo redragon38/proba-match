@@ -62,6 +62,26 @@ const assert = require('node:assert/strict');
     assert.ok(sitemap.includes('<loc>https://proba-match.com/guides-football/' + slug + '</loc>'), slug);
   }
   await check('/guides-football/' + slugs.at(-1));
+  const matchEntry = sitemap.match(/<loc>https:\/\/proba-match\.com(\/match\/[a-z0-9-]+)<\/loc>/);
+  if (matchEntry) {
+    const path = matchEntry[1];
+    const match = await check(path);
+    assert.ok(match.includes('rel="canonical" href="https://proba-match.com' + path + '"'), 'match canonical');
+    const overview = await fetch(origin + path + '?onglet=apercu', {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(12000),
+    });
+    assert.equal(overview.status, 308, 'overview redirect');
+    assert.equal(new URL(overview.headers.get('location'), origin).pathname, path);
+    await overview.body?.cancel();
+    const image = await fetch(origin + path + '/opengraph-image', { signal: AbortSignal.timeout(12000) });
+    assert.equal(image.status, 200, 'match sharing image');
+    assert.match(image.headers.get('content-type') ?? '', /^image\/png/);
+    const png = Buffer.from(await image.arrayBuffer());
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  } else {
+    console.warn('Contrôle de fiche ignoré : aucun match indexable dans le sitemap.');
+  }
 })().catch((error) => { console.error(error.message); process.exitCode = 1; });
 NODE
 }
