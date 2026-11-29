@@ -67,6 +67,11 @@ const assert = require('node:assert/strict');
     const path = matchEntry[1];
     const match = await check(path);
     assert.ok(match.includes('rel="canonical" href="https://proba-match.com' + path + '"'), 'match canonical');
+    assert.ok(match.includes('aria-label="Rubriques du match"'), 'match navigation');
+    const statsPath = path + '?onglet=statistiques';
+    assert.ok(match.includes('href="' + statsPath + '"'), 'server-rendered statistics link');
+    const statistics = await check(statsPath);
+    assert.ok(statistics.includes('Le match en chiffres'), 'server-rendered statistics view');
     const overview = await fetch(origin + path + '?onglet=apercu', {
       redirect: 'manual',
       signal: AbortSignal.timeout(12000),
