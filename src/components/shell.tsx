@@ -14,6 +14,7 @@ import {
   Menu,
   Mail,
   Moon,
+  Newspaper,
   Search,
   Star,
   Sun,
@@ -31,6 +32,7 @@ const navigation = [
   { href: '/', label: 'Accueil', icon: Globe2 },
   { href: '/matchs', label: 'Tous les matchs', icon: CircleDot },
   { href: '/analyses', label: 'Analyses & prédictions', icon: Zap },
+  { href: '/guides-football', label: 'Articles', icon: Newspaper },
   { href: '/live', label: 'En direct', icon: Activity },
   { href: '/competitions', label: 'Compétitions', icon: Trophy },
   { href: '/classements', label: 'Classements', icon: Trophy },
@@ -190,7 +192,7 @@ export function Shell({
               <Link
                 key={item.href}
                 onClick={() => setMenu(false)}
-                className={`side-link ${pathname === item.href ? 'active' : ''}`}
+                className={`side-link ${pathname === item.href || (item.href === '/guides-football' && pathname.startsWith('/guides-football/')) ? 'active' : ''}`}
                 aria-current={pathname === item.href ? 'page' : undefined}
                 href={item.href}
               >
