@@ -484,6 +484,16 @@ small,
   font-weight: 600;
   margin-bottom: 10px;
 }
+.standing-points {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.standing-chevron {
+  color: var(--muted);
+}
+.standing-disclosure[open] .standing-chevron {
+  transform: rotate(180deg);
+}
 .standings-mobile {
   display: none;
 }
@@ -646,7 +656,7 @@ small,
   .standings-mobile-head,
   .standing-disclosure summary {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) 28px 32px;
+    grid-template-columns: 24px minmax(0, 1fr) 26px 30px 15px;
     align-items: center;
     gap: 8px;
     padding: 12px;
@@ -671,6 +681,12 @@ small,
     white-space: normal;
     font-size: 13px;
     min-width: 0;
+  }
+  .standing-disclosure summary:focus-visible {
+    outline-offset: -3px;
+  }
+  .standing-disclosure .table-team strong {
+    overflow-wrap: anywhere;
   }
   .standing-disclosure[open] summary {
     background: var(--green-light);
