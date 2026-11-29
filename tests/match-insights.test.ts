@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createDemoDataset } from '@/services/football/providers/mock';
+import { MatchOverview } from '@/features/matches/match-overview';
 import { PlayerPerformances } from '@/features/matches/player-performances';
 import {
   MatchStatistics,
@@ -40,6 +41,31 @@ describe('joueurs et statistiques du match', () => {
     expect(html).toContain('Voir toutes les statistiques individuelles');
     expect(html).not.toContain('undefined');
     expect(html).not.toContain('NaN');
+  });
+
+  it('shows only complete period scores in both the overview and statistics', () => {
+    const finished = {
+      ...match,
+      status: 'finished' as const,
+      scoreBreakdown: {
+        halftime: { home: 0, away: 0 },
+        extratime: { home: 2, away: null },
+        penalty: { home: 5, away: 4 },
+      },
+    };
+    const overview = renderToStaticMarkup(createElement(MatchOverview, { data, match: finished }));
+    const statistics = renderToStaticMarkup(
+      createElement(MatchStatistics, { match: finished, home, away }),
+    );
+    for (const html of [overview, statistics]) {
+      expect(html).toContain('Mi-temps</span><strong>0 – 0</strong>');
+      expect(html).toContain('Tirs au but</span><strong>5 – 4</strong>');
+      expect(html).not.toContain('Prolongations</span>');
+    }
+    const scheduled = { ...finished, status: 'scheduled' as const };
+    expect(
+      renderToStaticMarkup(createElement(MatchOverview, { data, match: scheduled })),
+    ).not.toContain('match-period-scores');
   });
 
   it('uses the actual percentage scale and leaves missing data uncharted', () => {
