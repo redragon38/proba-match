@@ -45,12 +45,6 @@ export function Catalog({
       <header className="catalog-heading">
         <h1>{kind === 'players' ? 'Joueurs' : kind === 'teams' ? 'Équipes' : 'Compétitions'}</h1>
       </header>
-      {kind === 'players'
-          ? 'Les acteurs du jeu.'
-          : kind === 'teams'
-            ? 'Les clubs qui font le football.'
-            : 'Toutes les compétitions.'}
-      </h1>
       {kind === 'players' && data.players.some((player) => player.source === 'espn') && (
         <p className="data-note">
           Catalogue ESPN : effectifs et statistiques de saison disponibles. Les données absentes
