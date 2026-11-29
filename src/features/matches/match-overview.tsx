@@ -4,7 +4,12 @@ import type { Dataset, Match, Standing } from '@/types/football';
 import { Form, SectionTitle } from '@/components/ui';
 import { matchDateLabel } from '@/lib/match-facts';
 import { teamSummary } from '@/services/statistics';
-import { matchStatsSummary, StatComparisonRow, validMatchStats } from './match-statistics';
+import {
+  MatchPeriodScores,
+  matchStatsSummary,
+  StatComparisonRow,
+  validMatchStats,
+} from './match-statistics';
 export function MatchOverview({
   data,
   match,
@@ -30,6 +35,7 @@ export function MatchOverview({
           action: 'Toutes les statistiques',
         })}
       />
+      <MatchPeriodScores match={match} />
       <div className="profile-shortcuts">
         <div className="card padded">
           <h3>Résultats des matchs précédents</h3>
