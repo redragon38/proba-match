@@ -2,7 +2,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { JsonLd } from '@/components/json-ld';
-import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/football-guides';
+import {
+  footballGuidePath,
+  footballGuides,
+  footballGuidesPath,
+  relatedFootballGuides,
+} from '@/lib/football-guides';
 import { absoluteUrl, seoMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,12 +28,17 @@ export async function generateMetadata(props: Props) {
 export default async function FootballGuidePage(props: Props) {
   const guide = await readGuide(props);
   const href = footballGuidePath(guide.slug);
-  const related = footballGuides.filter((entry) => guide.related.includes(entry.slug));
+  const related = relatedFootballGuides(guide.slug);
+  const publisher = {
+    '@type': 'Organization',
+    name: 'Proba Match',
+    url: absoluteUrl('/a-propos'),
+  };
   return (
     <article className="page prose reading-guide">
       <Breadcrumbs
         items={[
-          { name: 'Guides football', href: footballGuidesPath },
+          { name: 'Articles de football', href: footballGuidesPath },
           { name: guide.title, href },
         ]}
         real
@@ -42,9 +52,14 @@ export default async function FootballGuidePage(props: Props) {
           inLanguage: 'fr',
           mainEntityOfPage: absoluteUrl(href),
           citation: guide.source.url,
+          author: publisher,
+          publisher,
         }}
       />
       <h1>{guide.title}</h1>
+      <p>
+        Par <Link href="/a-propos">Proba Match</Link>
+      </p>
       <p className="intro-text">{guide.intro}</p>
       {guide.sections.map((section) => (
         <section className="reading-term" key={section.heading}>

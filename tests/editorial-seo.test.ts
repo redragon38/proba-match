@@ -8,6 +8,7 @@ import {
   probabilityFaqData,
 } from '@/lib/editorial';
 import {
+  absoluteUrl,
   editorialPaths,
   publicMetadata,
   searchVerification,
@@ -17,6 +18,9 @@ import {
 import { createDemoDataset } from '@/services/football/providers/mock';
 import { JsonLd } from '@/components/json-ld';
 import { footballGuidePath, footballGuides } from '@/lib/football-guides';
+import FootballGuidePage, {
+  generateMetadata as footballGuideMetadata,
+} from '@/app/guides-football/[slug]/page';
 import GuideIndex from '@/app/guides-football/page';
 import Glossary from '@/app/lexique-football/page';
 import Sources from '@/app/sources-donnees/page';
@@ -37,6 +41,32 @@ describe('Editorial SEO and machine-readable honesty', () => {
       expect(new URL(guide.source.url).protocol).toBe('https:');
       expect(guide.related).not.toContain(guide.slug);
       expect(guide.related.every((slug) => slugs.has(slug))).toBe(true);
+    }
+  });
+  it('publishes canonical metadata, sources and reciprocal links for all 100 articles', async () => {
+    expect(footballGuides).toHaveLength(100);
+    const pages = new Map<string, string>();
+
+    for (const guide of footballGuides) {
+      const props = { params: Promise.resolve({ slug: guide.slug }) };
+      const metadata = await footballGuideMetadata(props);
+      const html = renderToStaticMarkup(await FootballGuidePage(props));
+      const canonical = absoluteUrl(footballGuidePath(guide.slug));
+      expect(metadata.alternates?.canonical).toBe(canonical);
+      expect(metadata.description).toBe(guide.description);
+      expect(metadata.openGraph).toMatchObject({ type: 'article', url: canonical });
+      expect(html).toContain('"@type":"Article"');
+      expect(html).toContain('"author":{"@type":"Organization","name":"Proba Match"');
+      expect(html).toContain('"mainEntityOfPage":"' + canonical + '"');
+      expect(html).toContain('"citation":');
+      pages.set(guide.slug, html);
+    }
+
+    for (const guide of footballGuides) {
+      for (const related of guide.related) {
+        expect(pages.get(guide.slug)).toContain(`href="${footballGuidePath(related)}"`);
+        expect(pages.get(related)).toContain(`href="${footballGuidePath(guide.slug)}"`);
+      }
     }
   });
   it('keeps structured glossary descriptions present in the rendered server content', () => {
