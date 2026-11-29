@@ -25,8 +25,16 @@ describe('status-aware match metadata', () => {
 
   it('announces analysis only when a pre-match forecast exists', () => {
     const scheduled = { ...base, status: 'scheduled' as const, homeScore: null, awayScore: null };
-    expect(matchSeoCopy(scheduled, data, true).title).toContain('analyse et probabilités');
-    expect(matchSeoCopy(scheduled, data, false).title).not.toContain('probabilités');
+    expect(matchSeoCopy(scheduled, data, true, Date.parse(scheduled.kickoff) - 1000).title).toContain('analyse et probabilités');
+    expect(matchSeoCopy(scheduled, data, false, Date.parse(scheduled.kickoff) - 1000).title).not.toContain('probabilités');
+  });
+
+  it('describes an overdue fixture as awaiting its result even with an archived preview', () => {
+    const kickoff = '2026-09-11T12:00:00Z';
+    const overdue = { ...base, kickoff, kickoffKnown: true, status: 'scheduled' as const };
+    const copy = matchSeoCopy(overdue, data, true, Date.parse('2026-09-11T16:00:00Z'));
+    expect(copy.title).toContain('résultat à confirmer');
+    expect(copy.description).toContain('Résultat en attente de confirmation');
   });
 
   it('uses live wording only for a live provider status', () => {

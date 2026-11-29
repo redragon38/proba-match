@@ -19,7 +19,7 @@ export function matchDateLabel(
     year: 'numeric',
   });
 }
-export function matchFactSummary(match: Match, home: string, away: string, competition: string) {
+export function matchFactSummary(match: Match, home: string, away: string, competition: string, now = Date.now()) {
   const date = matchDateLabel(match);
   const time = matchTimeLabel(match);
   const subject = `${home} – ${away}, ${competition}${date ? `, le ${date}${time ? ` à ${time}` : ''}` : ', date à confirmer'}.`;
@@ -36,7 +36,7 @@ export function matchFactSummary(match: Match, home: string, away: string, compe
             ? 'Match abandonné ; résultat définitif non confirmé.'
             : match.status === 'live'
               ? 'Rencontre en cours ; les données peuvent être retardées.'
-              : isAwaitingResult(match)
+              : isAwaitingResult(match, now)
                 ? 'Résultat en attente de confirmation par la source.'
                 : match.kickoffKnown === false
                   ? 'Heure du coup d’envoi non confirmée.'
@@ -51,7 +51,7 @@ function matchTimeLabel(match: Match) {
   });
 }
 
-export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false) {
+export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false, now = Date.now()) {
   const home = data.teams.find((team) => team.id === match.homeId)?.name ?? 'Domicile';
   const away = data.teams.find((team) => team.id === match.awayId)?.name ?? 'Extérieur';
   const competition =
@@ -59,7 +59,7 @@ export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false)
   const fixture = `${home}–${away}`;
   const time = matchTimeLabel(match);
   const date = `${matchDateLabel(match) ?? 'date à confirmer'}${time ? ` à ${time}` : ''}`;
-  const summary = matchFactSummary(match, home, away, competition);
+  const summary = matchFactSummary(match, home, away, competition, now);
 
   if (validResult(match))
     return {
@@ -71,6 +71,8 @@ export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false)
       title: `${fixture} en direct — ${competition}, ${date}`,
       description: `${summary} Score et événements affichés selon les dernières données reçues.`,
     };
+  if (isAwaitingResult(match, now))
+    return { title: `${fixture} : résultat à confirmer — ${competition}, ${date}`, description: summary };
   if (match.status === 'scheduled')
     return {
       title: hasPrediction
