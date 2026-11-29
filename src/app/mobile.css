@@ -256,6 +256,18 @@
     gap: 16px;
   }
 
+  .profile-header .profile-calendar {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .profile-header .table-team {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .profile-avatar,
   .player-header .team-logo {
     width: 72px;
@@ -411,6 +423,7 @@
   .profile-header {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr) 44px;
+    gap: 12px;
     align-items: start;
   }
 

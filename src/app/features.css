@@ -376,6 +376,7 @@
   color: var(--muted);
 }
 .profile-header {
+  background: linear-gradient(130deg, var(--surface-raised), var(--surface) 65%);
   display: flex;
   align-items: center;
   gap: 25px;
@@ -383,6 +384,11 @@
 }
 .profile-header > div {
   flex: 1;
+  min-width: 0;
+}
+.profile-header h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .profile-header p {
   font-size: 12px;
