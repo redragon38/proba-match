@@ -15,12 +15,14 @@ export function LocalTime({
   compactDate = false,
   known = true,
   sourceDate,
+  showZone = false,
 }: {
   iso: string;
   date?: boolean;
   compactDate?: boolean;
   known?: boolean;
   sourceDate?: string;
+  showZone?: boolean;
 }) {
   const local = useSyncExternalStore(
     subscribe,
@@ -41,11 +43,9 @@ export function LocalTime({
       </time>
     );
   }
+  const zone = local ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'Europe/Paris';
   return (
-    <time
-      dateTime={iso}
-      title={local ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'Europe/Paris'}
-    >
+    <time dateTime={iso} title={zone}>
       {local
         ? new Date(iso).toLocaleString(
             'fr-FR',
@@ -65,6 +65,7 @@ export function LocalTime({
               }).format(new Date(iso))
             : dayLabel(iso)
           : time(iso)}
+      {showZone && !date && <> · {zone}</>}
     </time>
   );
 }

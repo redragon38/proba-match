@@ -101,6 +101,7 @@ export function MatchDetail({
     [home.id, away.id].includes(injury.teamId),
   );
   const date = matchDateLabel(match);
+  const confirmedKickoff = match.kickoffKnown !== false && Boolean(isoDateTime(match.kickoff));
   const liveClock =
     match.phase === 'halftime'
       ? 'Mi-temps'
@@ -131,7 +132,7 @@ export function MatchDetail({
             comp.country && countryLabel(comp.country),
             match.season != null && `Saison ${competitionSeason(comp, match.season)}`,
             match.round && roundLabel(match.round),
-            date,
+            date && (confirmedKickoff ? <LocalTime iso={match.kickoff} date /> : date),
           ]
             .filter(Boolean)
             .map((item, index) => (
@@ -166,7 +167,7 @@ export function MatchDetail({
               ) : isAwaitingResult(match) ? (
                 'Résultat en attente de confirmation'
               ) : (
-                <LocalTime iso={match.kickoff} known={match.kickoffKnown} />
+                <LocalTime iso={match.kickoff} known={confirmedKickoff} showZone />
               )}
             </span>
             <strong>
