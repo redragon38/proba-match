@@ -11,14 +11,23 @@ import {
   StatComparisonRow,
   validMatchStats,
 } from './match-statistics';
+export type UpcomingTeamMatch = {
+  teamId: string;
+  slug: string;
+  opponent: string;
+  date: string | null;
+};
+
 export function MatchOverview({
   data,
   match,
   standings = [],
+  upcoming = [],
 }: {
   data: Dataset;
   match: Match;
   standings?: Standing[];
+  upcoming?: UpcomingTeamMatch[];
 }) {
   const teams = [match.homeId, match.awayId].map((id) => data.teams.find((t) => t.id === id)!);
   const form = teams.map((team) => {
@@ -165,6 +174,23 @@ export function MatchOverview({
           )}
         </div>
       </div>
+      {upcoming.length > 0 && (
+        <section className="card padded">
+          <h3>Prochaines rencontres</h3>
+          <ul className="match-form-results">
+            {upcoming.map((row) => (
+              <li key={row.teamId}>
+                <Link href={`/match/${row.slug}`} prefetch={false}>
+                  <span>
+                    {teams.find((team) => team.id === row.teamId)?.name} – {row.opponent}
+                  </span>
+                  {row.date && <span>{row.date}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {standings.length === 2 && (
         <section className="card padded">
           <h3>Contexte du championnat avant le match</h3>

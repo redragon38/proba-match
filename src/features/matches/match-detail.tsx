@@ -17,7 +17,7 @@ import { LocalTime } from '@/components/local-time';
 import { ShareButton } from '@/components/share-button';
 import type { predictionInsights, informationQuality } from '@/prediction-engine/insights';
 import { Breadcrumbs } from '@/components/breadcrumbs';
-import { MatchOverview } from './match-overview';
+import { MatchOverview, type UpcomingTeamMatch } from './match-overview';
 import { ProbabilitySummary } from './probability-summary';
 import { MatchStatistics } from './match-statistics';
 import { competitionSeason } from '@/lib/competition-season';
@@ -41,6 +41,7 @@ export function MatchDetail({
   predictionArchived = false,
   tab,
   standings = [],
+  upcoming = [],
   history = [],
   analysis,
   quality,
@@ -51,6 +52,7 @@ export function MatchDetail({
   predictionArchived?: boolean;
   tab: string;
   standings?: Standing[];
+  upcoming?: UpcomingTeamMatch[];
   history?: Prediction[];
   analysis?: ReturnType<typeof predictionInsights>;
   quality?: ReturnType<typeof informationQuality>;
@@ -251,7 +253,7 @@ export function MatchDetail({
         </p>
       )}
       {tab === 'apercu' && (match.status !== 'scheduled' || !prediction) && (
-        <MatchOverview data={data} match={match} standings={standings} />
+        <MatchOverview data={data} match={match} standings={standings} upcoming={upcoming} />
       )}
       {(tab === 'prediction' || tab === 'apercu') && (
         <div
@@ -338,7 +340,7 @@ export function MatchDetail({
         </div>
       )}
       {tab === 'apercu' && match.status === 'scheduled' && prediction && (
-        <MatchOverview data={data} match={match} standings={standings} />
+        <MatchOverview data={data} match={match} standings={standings} upcoming={upcoming} />
       )}
       {tab === 'prediction' && (
         <details id="prediction-archive" className="card advanced-panel prediction-history">

@@ -12,7 +12,8 @@ import { MatchDetail } from '@/features/matches/match-detail';
 import { informationQuality, predictionInsights } from '@/prediction-engine/insights';
 import { JsonLd } from '@/components/json-ld';
 import { derivedStandings } from '@/services/derived-standings';
-import { matchSeoCopy } from '@/lib/match-facts';
+import { isUpcoming } from '@/services/football/match-selection';
+import { matchDateLabel, matchSeoCopy } from '@/lib/match-facts';
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const data = await getDataset();
@@ -77,6 +78,27 @@ export default async function Page({
           m.season,
         ).filter((row) => row.teamId === m.homeId || row.teamId === m.awayId)
       : [];
+  const now = Date.now();
+  const upcoming =
+    tab === 'apercu'
+      ? [m.homeId, m.awayId].flatMap((teamId) => {
+          const next = data.matches
+            .filter(
+              (row) =>
+                row.id !== m.id &&
+                (row.homeId === teamId || row.awayId === teamId) &&
+                Date.parse(row.kickoff) > cutoff &&
+                isUpcoming(row, now),
+            )
+            .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff))[0];
+          if (!next) return [];
+          const opponentId = next.homeId === teamId ? next.awayId : next.homeId;
+          const opponent = data.teams.find((team) => team.id === opponentId);
+          return opponent
+            ? [{ teamId, slug: next.slug, opponent: opponent.name, date: matchDateLabel(next) }]
+            : [];
+        })
+      : [];
   const structured = data.source !== 'demo' ? matchPageStructuredData(m, data) : null;
 
   // Most match tabs only need the latest forecast. Loading an entire prediction
@@ -106,6 +128,7 @@ export default async function Page({
         quality={prediction ? informationQuality(prediction, data.degraded) : undefined}
         tab={tab}
         standings={standings}
+        upcoming={upcoming}
       />
     </>
   );
