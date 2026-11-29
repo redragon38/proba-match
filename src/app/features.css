@@ -673,6 +673,13 @@
   padding: 20px;
   border-bottom: 1px solid var(--line);
 }
+.search-result:last-child {
+  border-bottom: 0;
+}
+.search-result:hover,
+.search-result:focus-within {
+  background: var(--surface-raised);
+}
 .search-result > a {
   display: flex;
   gap: 18px;
@@ -682,9 +689,12 @@
 }
 .search-result > a > div {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .search-result h2 {
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.35;
 }
 .search-result p {
   font-size: 12px;
