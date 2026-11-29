@@ -184,7 +184,7 @@ export function MatchDetail({
           {tabs.map(([id, label]) => (
             <Link
               key={id}
-              href={`/match/${match.slug}?onglet=${id}`}
+              href={id === 'apercu' ? `/match/${match.slug}` : `/match/${match.slug}?onglet=${id}`}
               className={tab === id ? 'active' : ''}
               aria-current={tab === id ? 'page' : undefined}
             >

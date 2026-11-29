@@ -36,11 +36,6 @@ export default async function Page({
   const [{ id }, q, data] = await Promise.all([params, searchParams, getDataset()]);
   const m = data.matches.find((m) => m.id === id || m.slug === id);
   if (!m) notFound();
-  if (id !== m.slug)
-    permanentRedirect(
-      `/match/${m.slug}${q.onglet ? `?onglet=${encodeURIComponent(q.onglet)}` : ''}`,
-    );
-  const structured = data.source !== 'demo' ? matchPageStructuredData(m, data) : null;
   const allowed = [
     'apercu',
     'prediction',
@@ -51,6 +46,12 @@ export default async function Page({
     'joueurs',
   ];
   const tab = q.onglet && allowed.includes(q.onglet) ? q.onglet : 'apercu';
+  const canonicalPath = `/match/${m.slug}`;
+  if (id !== m.slug || (q.onglet !== undefined && tab === 'apercu')) {
+    permanentRedirect(tab === 'apercu' ? canonicalPath : `${canonicalPath}?onglet=${tab}`);
+  }
+  const structured = data.source !== 'demo' ? matchPageStructuredData(m, data) : null;
+
   // Most match tabs only need the latest forecast. Loading an entire prediction
   // history (whose DB records contain immutable model inputs) made unrelated tabs
   // compete for CPU and memory during concurrent SSR requests.
