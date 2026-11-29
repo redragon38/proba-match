@@ -77,6 +77,18 @@ export function MatchDetail({
     row.homeId === home.id ? row.homeScore! > row.awayScore! : row.awayScore! > row.homeScore!,
   ).length;
   const draws = h2hResults.filter((row) => row.homeScore === row.awayScore).length;
+  const venues = [
+    {
+      label: `${home.name} reçoit`,
+      matches: h2hResults.filter((row) => !row.neutralVenue && row.homeId === home.id),
+    },
+    {
+      label: `${away.name} reçoit`,
+      matches: h2hResults.filter((row) => !row.neutralVenue && row.homeId === away.id),
+    },
+    { label: 'Terrain neutre', matches: h2hResults.filter((row) => row.neutralVenue) },
+  ];
+  const competitionIds = [...new Set(h2hResults.map((row) => row.competitionId))];
   const watched = data.players
     .filter((p) => [home.id, away.id].includes(p.teamId))
     .map((p) => ({ player: p, score: playerWatch(p) }))
@@ -560,6 +572,45 @@ export function MatchDetail({
                     />
                   </div>
                 </section>
+              )}
+              {h2hResults.length > 0 && (
+                <div className="card padded">
+                  <h3>Confrontations par lieu et compétition</h3>
+                  <p className="data-note">
+                    Lieu d’après l’équipe désignée à domicile, sauf terrain neutre signalé.
+                  </p>
+                  <dl className="match-form-windows">
+                    {venues
+                      .filter(({ matches }) => matches.length)
+                      .map(({ label, matches }) => (
+                        <div key={label}>
+                          <dt>{label}</dt>
+                          <dd>
+                            {matches.length} match(s) · {recordedGoals(matches).goals} buts
+                          </dd>
+                        </div>
+                      ))}
+                  </dl>
+                  <ul>
+                    {competitionIds.map((id) => {
+                      const competition = data.competitions.find((item) => item.id === id);
+                      const count = h2hResults.filter((row) => row.competitionId === id).length;
+                      return (
+                        <li key={id}>
+                          {competition ? (
+                            <Link href={`/competition/${competition.slug}`}>
+                              {competition.name}
+                            </Link>
+                          ) : (
+                            'Compétition non renseignée'
+                          )}
+                          {' · '}
+                          {count} match(s)
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               )}
               <MatchList
                 matches={h2h}
