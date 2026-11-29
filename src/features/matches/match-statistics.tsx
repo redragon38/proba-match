@@ -177,7 +177,7 @@ export function matchStatsSummary(stats: MatchStat[], home: Team, away: Team) {
 export function StatComparisonRow({ stat }: { stat: MatchStat }) {
   const home = statisticValue(stat.label, stat.home, stat.unit);
   const away = statisticValue(stat.label, stat.away, stat.unit);
-  const total = home != null && away != null ? home + away : null;
+  const scale = home != null && away != null ? (stat.unit === '%' ? 100 : Math.max(home, away)) : 0;
   return (
     <div className="match-stat-row">
       <strong>{home == null ? '—' : `${number(home, 2)}${stat.unit ?? ''}`}</strong>
@@ -191,14 +191,14 @@ export function StatComparisonRow({ stat }: { stat: MatchStat }) {
         )}
       </span>
       <strong>{away == null ? '—' : `${number(away, 2)}${stat.unit ?? ''}`}</strong>
-      {total != null && (
-        <div
-          className="match-stat-track"
-          role="img"
-          aria-label={`${stat.label} : domicile ${number(home, 2)}${stat.unit ?? ''}, extérieur ${number(away, 2)}${stat.unit ?? ''}`}
-        >
-          <span style={{ width: `${total === 0 ? 50 : (home! / total) * 100}%` }} />
-          <span style={{ width: `${total === 0 ? 50 : (away! / total) * 100}%` }} />
+      {scale > 0 && home != null && away != null && (
+        <div className="match-stat-track" aria-hidden="true">
+          <div>
+            <span style={{ width: `${(home / scale) * 100}%` }} />
+          </div>
+          <div>
+            <span style={{ width: `${(away / scale) * 100}%` }} />
+          </div>
         </div>
       )}
     </div>

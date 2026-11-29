@@ -7,6 +7,7 @@ import {
   MatchStatistics,
   matchStatsSummary,
   statReading,
+  StatComparisonRow,
 } from '@/features/matches/match-statistics';
 
 vi.mock('next/link', () => ({ default: 'a' }));
@@ -39,6 +40,19 @@ describe('joueurs et statistiques du match', () => {
     expect(html).toContain('Voir toutes les statistiques individuelles');
     expect(html).not.toContain('undefined');
     expect(html).not.toContain('NaN');
+  });
+
+  it('uses the actual percentage scale and leaves missing data uncharted', () => {
+    const render = (home: number | null, away: number) =>
+      renderToStaticMarkup(
+        createElement(StatComparisonRow, {
+          stat: { label: 'Précision des passes', home, away, unit: '%' },
+        }),
+      );
+    expect(render(80, 90)).toContain('width:80%');
+    expect(render(80, 90)).toContain('width:90%');
+    expect(render(null, 90)).not.toContain('match-stat-track');
+    expect(render(0, 90)).toContain('width:0%');
   });
 
   it('affiche les métriques transmises, masque les absentes et garde domicile/extérieur', () => {

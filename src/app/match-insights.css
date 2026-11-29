@@ -244,17 +244,25 @@
   color: var(--muted);
 }
 .match-stat-track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-column: 1 / -1;
+  gap: 4px;
   height: 6px;
+}
+.match-stat-track > div {
+  display: flex;
   overflow: hidden;
   border-radius: 8px;
   background: var(--line);
 }
-.match-stat-track span:first-child {
+.match-stat-track > div:first-child {
+  justify-content: flex-end;
+}
+.match-stat-track > div:first-child > span {
   background: #209478;
 }
-.match-stat-track span:last-child {
+.match-stat-track > div:last-child > span {
   background: #61798d;
 }
 .match-stat-help {
