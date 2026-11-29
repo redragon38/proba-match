@@ -40,7 +40,20 @@ const assert = require('node:assert/strict');
     return response.text();
   };
   await check('/healthz.txt');
-  await check('/');
+  const home = await check('/');
+  assert.ok(home.includes('Installer Proba Match'), 'installation entry');
+  const manifest = JSON.parse(await check('/manifest.webmanifest'));
+  assert.equal(manifest.id, '/');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.display, 'standalone');
+  for (const size of ['192x192', '512x512']) {
+    const icon = manifest.icons.find((entry) => entry.sizes === size);
+    assert.ok(icon, size);
+    const response = await fetch(new URL(icon.src, origin), { signal: AbortSignal.timeout(12000) });
+    assert.equal(response.status, 200, icon.src);
+    assert.match(response.headers.get('content-type') ?? '', /^image\/png/);
+    await response.body?.cancel();
+  }
   const index = await check('/guides-football');
   const sitemap = await check('/sitemap.xml');
   const slugs = process.argv[2].split('\n');
@@ -57,7 +70,7 @@ docker tag "$candidate" "$image"
 if replace_app; then
   for attempt in {1..15}; do
     if check_origin; then
-      printf 'Version %s déployée, accueil, guides et sitemap vérifiés sur le conteneur.\n' "$revision"
+      printf 'Version %s déployée, accueil, installation mobile, guides et sitemap vérifiés sur le conteneur.\n' "$revision"
       exit 0
     fi
     sleep 4
