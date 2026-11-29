@@ -9,8 +9,8 @@ export default function FootballGuidesPage() {
   return (
     <section className="page prose reading-guide">
       <Breadcrumbs items={[{ name: 'Guides football', href: footballGuidesPath }]} real />
-      <h1>Guides du football</h1>
-      <p className="intro-text">Comprendre les règles et lire les statistiques d’un match.</p>
+      <h1>Articles de football</h1>
+      <p className="intro-text">Actualité des clubs et des compétitions, décisions d’arbitrage et analyse des matchs.</p>
       {[
         { topic: 'competitions', heading: 'Actualité des compétitions' },
         { topic: 'regles', heading: 'Règles et arbitrage' },

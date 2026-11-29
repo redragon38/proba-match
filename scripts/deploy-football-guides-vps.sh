@@ -41,10 +41,11 @@ const assert = require('node:assert/strict');
   };
   await check('/healthz.txt');
   await check('/');
-  await check('/guides-football');
+  const index = await check('/guides-football');
   const sitemap = await check('/sitemap.xml');
   const slugs = process.argv[2].split('\n');
   for (const slug of slugs) {
+    assert.ok(index.includes('href="/guides-football/' + slug + '"'), 'catalogue : ' + slug);
     assert.ok(sitemap.includes('<loc>https://proba-match.com/guides-football/' + slug + '</loc>'), slug);
   }
   await check('/guides-football/' + slugs.at(-1));

@@ -143,8 +143,8 @@ export const publicPages: Record<string, [string, string]> = {
     'Définitions simples de 28 termes football : 1N2, xG, xGOT, xA, PPDA, field tilt, xT et Elo. Méthodes de calcul et limites expliquées.',
   ],
   [footballGuidesPath]: [
-    'Guides du football, règles et statistiques | Proba Match',
-    'Comprenez les règles du football et les statistiques de match avec des situations commentées et des sources de référence.',
+    'Articles de football, actualité et arbitrage | Proba Match',
+    'Retrouvez les articles de Proba Match sur la Ligue 1, les coupes d’Europe, les sélections, les décisions d’arbitrage et l’analyse des matchs.',
   ],
   '/sources-donnees': [
     'Sources des données football et limites de couverture',
