@@ -20,7 +20,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { MatchOverview, type UpcomingTeamMatch } from './match-overview';
 import { ProbabilitySummary } from './probability-summary';
 import { MatchStatistics } from './match-statistics';
-import { competitionSeason } from '@/lib/competition-season';
+import { competitionSeason, competitionSeasonPath } from '@/lib/competition-season';
 import { isoDateTime } from '@/lib/factual-dates';
 import { matchDateLabel, matchFactSummary } from '@/lib/match-facts';
 import { isAwaitingResult } from '@/services/football/match-selection';
@@ -127,7 +127,7 @@ export function MatchDetail({
       </Link>
       <section className="card match-hero">
         <div className="match-meta">
-          <Link href={`/competition/${comp.slug}`}>
+          <Link href={competitionSeasonPath(comp, match.season)}>
             <CompetitionBadge competition={comp} size={20} /> {comp.name}
           </Link>{' '}
           {[
