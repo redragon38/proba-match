@@ -125,3 +125,30 @@
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
+
+.match-dashboard-heading {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(120deg, var(--green-light), var(--surface) 70%);
+}
+.match-dashboard-heading h1 {
+  margin: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.article-catalogue-section {
+  scroll-margin-top: 90px;
+}
+.article-catalogue-section .sport-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+.article-topics a {
+  background: var(--surface);
+  color: inherit;
+  white-space: nowrap;
+}
+.article-topics a:hover,
+.article-topics a:focus-visible {
+  border-color: var(--green);
+}

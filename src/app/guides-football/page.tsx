@@ -5,6 +5,12 @@ import { publicMetadata } from '@/lib/seo';
 
 export const metadata = publicMetadata(footballGuidesPath);
 
+const topics = [
+  { topic: 'competitions', heading: 'Actualité des compétitions' },
+  { topic: 'regles', heading: 'Règles et arbitrage' },
+  { topic: 'statistiques', heading: 'Statistiques et analyse du jeu' },
+].filter(({ topic }) => footballGuides.some((guide) => guide.topic === topic));
+
 export default function FootballGuidesPage() {
   return (
     <section className="page article-catalogue">
@@ -13,32 +19,33 @@ export default function FootballGuidesPage() {
       <p className="intro-text">
         Actualité des clubs et des compétitions, décisions d’arbitrage et analyse des matchs.
       </p>
-      {[
-        { topic: 'competitions', heading: 'Actualité des compétitions' },
-        { topic: 'regles', heading: 'Règles et arbitrage' },
-        { topic: 'statistiques', heading: 'Statistiques et analyse du jeu' },
-      ]
-        .filter(({ topic }) => footballGuides.some((guide) => guide.topic === topic))
-        .map(({ topic, heading }) => (
-          <section className="article-catalogue-section" key={topic}>
-            <h2>{heading}</h2>
-            <div className="sport-card-grid">
-              {footballGuides
-                .filter((guide) => guide.topic === topic)
-                .map((guide) => (
-                  <Link
-                    className="sport-match-card article-card"
-                    href={footballGuidePath(guide.slug)}
-                    key={guide.slug}
-                    prefetch={false}
-                  >
-                    <h3>{guide.title}</h3>
-                    <p>{guide.description}</p>
-                  </Link>
-                ))}
-            </div>
-          </section>
+      <nav className="reading-toc article-topics" aria-label="Rubriques des articles">
+        {topics.map(({ topic, heading }) => (
+          <a key={topic} href={`#${topic}`}>
+            {heading}
+          </a>
         ))}
+      </nav>
+      {topics.map(({ topic, heading }) => (
+        <section className="article-catalogue-section" key={topic} id={topic}>
+          <h2>{heading}</h2>
+          <div className="sport-card-grid">
+            {footballGuides
+              .filter((guide) => guide.topic === topic)
+              .map((guide) => (
+                <Link
+                  className="sport-match-card article-card"
+                  href={footballGuidePath(guide.slug)}
+                  key={guide.slug}
+                  prefetch={false}
+                >
+                  <h3>{guide.title}</h3>
+                  <p>{guide.description}</p>
+                </Link>
+              ))}
+          </div>
+        </section>
+      ))}
       <p>
         <Link href="/lexique-football">Lexique des statistiques du football</Link>
       </p>
