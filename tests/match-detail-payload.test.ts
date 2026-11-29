@@ -16,6 +16,24 @@ vi.mock('@/services/predictions', () => ({
 import MatchPage from '@/app/match/[id]/page';
 
 describe('Match route history payload', () => {
+  it.each([
+    ['official', 'apercu', '/match/official'],
+    ['official', 'inconnu', '/match/official'],
+    ['legacy', 'statistiques', '/match/official?onglet=statistiques'],
+    ['legacy', undefined, '/match/official'],
+  ])('normalizes %s with tab %s to %s', async (id, onglet, destination) => {
+    const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
+    const target = { ...data.matches[0], id: 'legacy', slug: 'official' };
+    mocks.dataset.mockResolvedValue({ ...data, matches: [target] });
+
+    await expect(
+      MatchPage({
+        params: Promise.resolve({ id }),
+        searchParams: Promise.resolve({ onglet }),
+      }),
+    ).rejects.toMatchObject({ digest: `NEXT_REDIRECT;replace;${destination};308;` });
+  });
+
   it('retains every result and all seven rendered tabs without serializing other matches’ detailed rosters', async () => {
     const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
     data.source = 'openfootball';
