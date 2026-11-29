@@ -378,7 +378,7 @@ export function MatchDetail({
       )}
       {tab === 'compositions' && (
         <>
-          <SectionTitle title="Les forces en présence" />
+          <SectionTitle title="Compositions des équipes" />
           {match.lineups.length ? (
             <div className="lineup-grid">
               {match.lineups.map((l) => (
@@ -386,43 +386,54 @@ export function MatchDetail({
                   <div className="section-title">
                     <h2>{data.teams.find((t) => t.id === l.teamId)?.name}</h2>
                     <span className="tag">
-                      {l.formation} · {l.confirmed ? 'Officielle' : 'Données incomplètes'}
+                      {[
+                        l.formation,
+                        data.source === 'demo'
+                          ? 'Démonstration'
+                          : l.confirmed
+                            ? 'Officielle'
+                            : 'Non confirmée',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </span>
                   </div>
-                  <p className="data-note">
-                    {data.source === 'demo' ? 'Composition fictive · ' : ''}Coach :{' '}
-                    {l.coach ?? 'Non disponible'}
-                  </p>
-                  <div className="pitch">
-                    <div className="pitch-circle" />
-                    {[...new Set(l.starters.map((p) => p.row))]
-                      .sort((a, b) => b - a)
-                      .map((row) => (
-                        <div className="pitch-row" key={row}>
-                          {l.starters
-                            .filter((p) => p.row === row)
-                            .sort((a, b) => a.column - b.column)
-                            .map((p) => (
-                              <div key={p.id}>
-                                {data.players.find((player) => player.id === p.id) ? (
-                                  <Link
-                                    href={`/joueur/${data.players.find((player) => player.id === p.id)!.slug}`}
-                                  >
-                                    <span>{p.number ?? '–'}</span>
-                                    <small>{p.name}</small>
-                                  </Link>
-                                ) : (
-                                  <>
-                                    <span>{p.number ?? '–'}</span>
-                                    <small>{p.name}</small>
-                                  </>
-                                )}
-                              </div>
-                            ))}
-                        </div>
-                      ))}
-                  </div>
-                  <h3>Remplaçants</h3>
+                  {l.coach && <p className="data-note">Entraîneur · {l.coach}</p>}
+                  {l.starters.length > 0 && (
+                    <>
+                      <h3>Titulaires</h3>
+                      <div className="pitch">
+                        <div className="pitch-circle" />
+                        {[...new Set(l.starters.map((p) => p.row))]
+                          .sort((a, b) => b - a)
+                          .map((row) => (
+                            <div className="pitch-row" key={row}>
+                              {l.starters
+                                .filter((p) => p.row === row)
+                                .sort((a, b) => a.column - b.column)
+                                .map((p) => (
+                                  <div key={p.id}>
+                                    {data.players.find((player) => player.id === p.id) ? (
+                                      <Link
+                                        href={`/joueur/${data.players.find((player) => player.id === p.id)!.slug}`}
+                                      >
+                                        <span>{p.number ?? '–'}</span>
+                                        <small>{p.name}</small>
+                                      </Link>
+                                    ) : (
+                                      <>
+                                        <span>{p.number ?? '–'}</span>
+                                        <small>{p.name}</small>
+                                      </>
+                                    )}
+                                  </div>
+                                ))}
+                            </div>
+                          ))}
+                      </div>
+                    </>
+                  )}
+                  {l.substitutes.length > 0 && <h3>Remplaçants</h3>}
                   {l.substitutes.map((p) => (
                     <div className="bench-player" key={p.id}>
                       <span>{p.number ?? '–'}</span>
