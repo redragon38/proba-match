@@ -80,6 +80,8 @@ export default async function Page({
         ).filter((row) => row.teamId === m.homeId || row.teamId === m.awayId)
       : [];
   const now = Date.now();
+  const calendarOrder = (row: typeof m) =>
+    matchDateKey(row) + (row.kickoffKnown === false ? '' : new Date(row.kickoff).toISOString());
   const upcoming =
     tab === 'apercu'
       ? [m.homeId, m.awayId].flatMap((teamId) => {
@@ -89,12 +91,13 @@ export default async function Page({
                 row.id !== m.id &&
                 (row.homeId === teamId || row.awayId === teamId) &&
                 isUpcoming(row, now) &&
+                Boolean(matchDateLabel(row)) &&
+                (row.kickoffKnown === false || Number.isFinite(Date.parse(row.kickoff))) &&
                 (row.kickoffKnown === false || m.kickoffKnown === false
-                  ? Boolean(matchDateLabel(row) && matchDateLabel(m)) &&
-                    matchDateKey(row) > matchDateKey(m)
+                  ? Boolean(matchDateLabel(m)) && matchDateKey(row) > matchDateKey(m)
                   : Date.parse(row.kickoff) > cutoff),
             )
-            .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff))[0];
+            .sort((a, b) => calendarOrder(a).localeCompare(calendarOrder(b)))[0];
           if (!next) return [];
           const home = data.teams.find((team) => team.id === next.homeId);
           const away = data.teams.find((team) => team.id === next.awayId);
@@ -102,6 +105,7 @@ export default async function Page({
             ? [
                 {
                   slug: next.slug,
+                  order: calendarOrder(next),
                   label: `${home.name} – ${away.name}`,
                   date: matchDateLabel(next),
                 },
@@ -138,7 +142,9 @@ export default async function Page({
         quality={prediction ? informationQuality(prediction, data.degraded) : undefined}
         tab={tab}
         standings={standings}
-        upcoming={[...new Map(upcoming.map((row) => [row.slug, row])).values()]}
+        upcoming={[...new Map(upcoming.map((row) => [row.slug, row])).values()]
+          .sort((a, b) => a.order.localeCompare(b.order))
+          .map(({ slug, label, date }) => ({ slug, label, date }))}
       />
     </>
   );
