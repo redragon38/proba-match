@@ -13,9 +13,27 @@ vi.mock('@/services/predictions', () => ({
   getPredictionHistory: async () => [],
   computeDisplayPrediction: vi.fn(),
 }));
-import MatchPage from '@/app/match/[id]/page';
+import MatchPage, { generateMetadata } from '@/app/match/[id]/page';
+import MatchImage from '@/app/match/[id]/opengraph-image';
 
 describe('Match route history payload', () => {
+  it('renders the match sharing image as a 1200 by 630 PNG', async () => {
+    const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
+    const target = data.matches.find((match) => match.status === 'finished')!;
+    mocks.dataset.mockResolvedValue(data);
+
+    const props = { params: Promise.resolve({ id: target.slug }) };
+    const metadata = await generateMetadata(props);
+    const image = await MatchImage(props);
+    const png = Buffer.from(await image.arrayBuffer());
+
+    expect(metadata.openGraph.images[0].url).toContain(`/match/${target.slug}/opengraph-image`);
+    expect(metadata.twitter.images[0].url).toBe(metadata.openGraph.images[0].url);
+    expect(image.headers.get('content-type')).toBe('image/png');
+    expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+
   it.each([
     ['official', 'apercu', '/match/official'],
     ['official', 'inconnu', '/match/official'],
