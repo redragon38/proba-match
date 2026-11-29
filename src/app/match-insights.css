@@ -337,3 +337,30 @@
   margin-inline-start: 0;
   color: var(--muted);
 }
+
+.match-form-results {
+  list-style: none;
+  padding: 0;
+}
+.match-form-results li {
+  border-top: 1px solid var(--line);
+}
+.match-form-results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  min-height: 44px;
+  padding-block: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.match-form-results strong {
+  font-variant-numeric: tabular-nums;
+}
+.match-form-results small {
+  color: var(--muted);
+}
+.match-form-results a:hover span,
+.match-form-results a:focus-visible span {
+  text-decoration: underline;
+}

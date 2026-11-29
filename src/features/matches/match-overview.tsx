@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { eventMinute, compareEventTime } from '@/lib/event-time';
 import type { Dataset, Match, Standing } from '@/types/football';
 import { Form, SectionTitle } from '@/components/ui';
+import { matchDateLabel } from '@/lib/match-facts';
 import { teamSummary } from '@/services/statistics';
 import { matchStatsSummary, StatComparisonRow } from './match-statistics';
 export function MatchOverview({
@@ -71,6 +72,31 @@ export function MatchOverview({
                       );
                     })}
                 </dl>
+              )}
+              {matches.length > 0 && (
+                <ul
+                  className="match-form-results"
+                  aria-label={`Derniers scores de ${team.name}, buts de cette équipe en premier`}
+                >
+                  {matches.slice(0, 5).map((result) => {
+                    const atHome = result.homeId === team.id;
+                    const opponentId = atHome ? result.awayId : result.homeId;
+                    const opponent = data.teams.find((entry) => entry.id === opponentId);
+                    const date = matchDateLabel(result, false);
+                    return (
+                      <li key={result.id}>
+                        <Link href={`/match/${result.slug}`} prefetch={false}>
+                          <span>{opponent?.name ?? 'Adversaire non renseigné'}</span>
+                          <strong>
+                            {atHome ? result.homeScore : result.awayScore}–
+                            {atHome ? result.awayScore : result.homeScore}
+                          </strong>
+                          {date && <small>{date}</small>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
               <Link className="text-link" href={`/equipe/${team.slug}`}>
                 Voir la fiche de l’équipe
