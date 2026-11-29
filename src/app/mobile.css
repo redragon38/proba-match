@@ -1,3 +1,7 @@
+.mobile-install {
+  display: none;
+}
+
 /* Mobile interaction and reading layer. Loaded last to resolve legacy responsive overrides. */
 @media (max-width: 850px) {
   /* A bare 1fr track expands to the match list's minimum content width at 320px. */
@@ -13,17 +17,19 @@
   }
 
   html {
-    scroll-padding-top: 76px;
+    --mobile-nav-height: calc(58px + max(5px, env(safe-area-inset-bottom)));
+    scroll-padding-top: calc(76px + env(safe-area-inset-top));
     text-size-adjust: 100%;
   }
 
   body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: var(--mobile-nav-height);
     -webkit-tap-highlight-color: color-mix(in srgb, var(--green) 20%, transparent);
   }
 
   .topbar {
-    height: 64px;
+    height: calc(64px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
     gap: 6px;
     padding-right: max(10px, env(safe-area-inset-right));
     padding-left: max(10px, env(safe-area-inset-left));
@@ -106,18 +112,37 @@
 
   .menu-backdrop {
     position: fixed;
-    inset: 64px 0 0;
+    inset: calc(64px + env(safe-area-inset-top)) 0 var(--mobile-nav-height);
     background: rgb(0 0 0 / 52%);
     backdrop-filter: blur(2px);
   }
 
   .sidebar.is-open {
-    top: 64px;
+    top: calc(64px + env(safe-area-inset-top));
     width: min(88vw, 360px);
-    height: calc(100dvh - 64px);
+    height: calc(100dvh - 64px - env(safe-area-inset-top) - var(--mobile-nav-height));
     padding-bottom: calc(20px + env(safe-area-inset-bottom));
     overscroll-behavior: contain;
     box-shadow: 18px 0 45px rgb(0 0 0 / 30%);
+  }
+
+  .mobile-install {
+    display: block;
+    margin-block: 8px;
+  }
+
+  .mobile-install button {
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+  }
+
+  .mobile-install p {
+    margin: 8px 6px;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .sidebar .side-link,
