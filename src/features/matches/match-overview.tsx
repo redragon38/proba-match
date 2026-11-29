@@ -1,10 +1,18 @@
 import Link from 'next/link';
 import { eventMinute, compareEventTime } from '@/lib/event-time';
-import type { Dataset, Match } from '@/types/football';
+import type { Dataset, Match, Standing } from '@/types/football';
 import { Form, SectionTitle } from '@/components/ui';
 import { teamSummary } from '@/services/statistics';
 import { matchStatsSummary, StatComparisonRow } from './match-statistics';
-export function MatchOverview({ data, match }: { data: Dataset; match: Match }) {
+export function MatchOverview({
+  data,
+  match,
+  standings = [],
+}: {
+  data: Dataset;
+  match: Match;
+  standings?: Standing[];
+}) {
   const teams = [match.homeId, match.awayId].map((id) => data.teams.find((t) => t.id === id)!);
   const form = teams.map((team) => ({ team, ...teamSummary(data, team.id, match.kickoff) }));
   const stats = match.statistics.filter((s) =>
@@ -101,6 +109,29 @@ export function MatchOverview({ data, match }: { data: Dataset; match: Match }) 
           </Link>
         </div>
       </div>
+      {standings.length === 2 && (
+        <section className="card padded">
+          <h3>Contexte du championnat avant le match</h3>
+          <p className="data-note">
+            Calcul sur les résultats de championnat disponibles avant le coup d’envoi. La
+            couverture, les sanctions et les règles de départage peuvent modifier le classement
+            officiel.
+          </p>
+          <dl className="match-form-windows">
+            {standings.map((row) => (
+              <div key={row.teamId}>
+                <dt>{teams.find((team) => team.id === row.teamId)?.name}</dt>
+                <dd>
+                  {row.position}. · {row.points} pts · {row.played} matchs
+                </dd>
+                <dd>
+                  {row.won} V · {row.drawn} N · {row.lost} D · Diff. {row.scored - row.conceded}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       {stats.some((s) => s.home != null || s.away != null) && (
         <div>
           {summary && <p className="card padded match-stats-summary">{summary}</p>}

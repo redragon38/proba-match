@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { CompetitionBadge } from '@/components/ui';
 import { ArrowLeft, MapPin, UserRound } from 'lucide-react';
-import type { Dataset, Match, Prediction } from '@/types/football';
+import type { Dataset, Match, Prediction, Standing } from '@/types/football';
 import { Empty, Form, Metric, ProbabilityBar, SectionTitle, TeamBadge } from '@/components/ui';
 import { SourceBanner } from '@/components/source-banner';
 import { FavoriteButton } from '@/features/favorites';
@@ -40,6 +40,7 @@ export function MatchDetail({
   prediction,
   predictionArchived = false,
   tab,
+  standings = [],
   history = [],
   analysis,
   quality,
@@ -49,6 +50,7 @@ export function MatchDetail({
   prediction?: Prediction;
   predictionArchived?: boolean;
   tab: string;
+  standings?: Standing[];
   history?: Prediction[];
   analysis?: ReturnType<typeof predictionInsights>;
   quality?: ReturnType<typeof informationQuality>;
@@ -248,7 +250,7 @@ export function MatchDetail({
         </p>
       )}
       {tab === 'apercu' && (match.status !== 'scheduled' || !prediction) && (
-        <MatchOverview data={data} match={match} />
+        <MatchOverview data={data} match={match} standings={standings} />
       )}
       {(tab === 'prediction' || tab === 'apercu') && (
         <div
@@ -335,7 +337,7 @@ export function MatchDetail({
         </div>
       )}
       {tab === 'apercu' && match.status === 'scheduled' && prediction && (
-        <MatchOverview data={data} match={match} />
+        <MatchOverview data={data} match={match} standings={standings} />
       )}
       {tab === 'prediction' && (
         <details id="prediction-archive" className="card advanced-panel prediction-history">

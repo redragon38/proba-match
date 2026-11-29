@@ -11,6 +11,7 @@ import {
 import { MatchDetail } from '@/features/matches/match-detail';
 import { informationQuality, predictionInsights } from '@/prediction-engine/insights';
 import { JsonLd } from '@/components/json-ld';
+import { derivedStandings } from '@/services/derived-standings';
 import { matchSeoCopy } from '@/lib/match-facts';
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -50,6 +51,22 @@ export default async function Page({
   if (id !== m.slug || (q.onglet !== undefined && tab === 'apercu')) {
     permanentRedirect(tab === 'apercu' ? canonicalPath : `${canonicalPath}?onglet=${tab}`);
   }
+  const cutoff = Date.parse(m.kickoff);
+  const standings =
+    tab === 'apercu' && m.countsForStandings === true && m.season != null
+      ? derivedStandings(
+          data.matches.filter(
+            (row) =>
+              row.countsForStandings === true &&
+              row.competitionId === m.competitionId &&
+              row.season === m.season &&
+              Date.parse(row.kickoff) < cutoff,
+          ),
+          m.competitionId,
+          'general',
+          m.season,
+        ).filter((row) => row.teamId === m.homeId || row.teamId === m.awayId)
+      : [];
   const structured = data.source !== 'demo' ? matchPageStructuredData(m, data) : null;
 
   // Most match tabs only need the latest forecast. Loading an entire prediction
@@ -78,6 +95,7 @@ export default async function Page({
         analysis={prediction ? predictionInsights(prediction) : undefined}
         quality={prediction ? informationQuality(prediction, data.degraded) : undefined}
         tab={tab}
+        standings={standings}
       />
     </>
   );
