@@ -49,7 +49,7 @@ export function seoMetadata(
   index?: boolean,
 ): Metadata {
   return {
-    title,
+    title: title.endsWith(' | Proba Match') ? { absolute: title } : title,
     description,
     alternates: { canonical: absoluteUrl(path) },
     ...(isPreviewDeployment()

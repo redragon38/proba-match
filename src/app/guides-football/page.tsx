@@ -7,7 +7,7 @@ export const metadata = publicMetadata(footballGuidesPath);
 
 export default function FootballGuidesPage() {
   return (
-    <section className="page prose reading-guide">
+    <section className="page article-catalogue">
       <Breadcrumbs items={[{ name: 'Articles de football', href: footballGuidesPath }]} real />
       <h1>Articles de football</h1>
       <p className="intro-text">
@@ -20,18 +20,23 @@ export default function FootballGuidesPage() {
       ]
         .filter(({ topic }) => footballGuides.some((guide) => guide.topic === topic))
         .map(({ topic, heading }) => (
-          <section className="reading-term" key={topic}>
+          <section className="article-catalogue-section" key={topic}>
             <h2>{heading}</h2>
-            {footballGuides
-              .filter((guide) => guide.topic === topic)
-              .map((guide) => (
-                <div key={guide.slug}>
-                  <h3>
-                    <Link href={footballGuidePath(guide.slug)}>{guide.title}</Link>
-                  </h3>
-                  <p>{guide.description}</p>
-                </div>
-              ))}
+            <div className="sport-card-grid">
+              {footballGuides
+                .filter((guide) => guide.topic === topic)
+                .map((guide) => (
+                  <Link
+                    className="sport-match-card article-card"
+                    href={footballGuidePath(guide.slug)}
+                    key={guide.slug}
+                    prefetch={false}
+                  >
+                    <h3>{guide.title}</h3>
+                    <p>{guide.description}</p>
+                  </Link>
+                ))}
+            </div>
           </section>
         ))}
       <p>

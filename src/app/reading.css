@@ -94,3 +94,34 @@
 .editorial-context {
   line-height: 1.7;
 }
+
+.article-catalogue-section {
+  margin-block: 1.75rem;
+}
+.article-catalogue-section h2 {
+  margin: 0 0 0.75rem;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.article-card h3,
+.article-card p {
+  margin: 0;
+}
+.article-card h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.article-card p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.article-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
