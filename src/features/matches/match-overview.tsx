@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { eventMinute, compareEventTime } from '@/lib/event-time';
 import type { Dataset, Match, Standing } from '@/types/football';
 import { Form, SectionTitle } from '@/components/ui';
+import { isoDateTime } from '@/lib/factual-dates';
 import { matchDateLabel } from '@/lib/match-facts';
 import { teamSummary } from '@/services/statistics';
 import {
@@ -20,7 +21,19 @@ export function MatchOverview({
   standings?: Standing[];
 }) {
   const teams = [match.homeId, match.awayId].map((id) => data.teams.find((t) => t.id === id)!);
-  const form = teams.map((team) => ({ team, ...teamSummary(data, team.id, match.kickoff) }));
+  const form = teams.map((team) => {
+    const summary = teamSummary(data, team.id, match.kickoff);
+    const previous = summary.matches[0];
+    const elapsedHours =
+      match.kickoffKnown !== false &&
+      previous &&
+      previous.kickoffKnown !== false &&
+      isoDateTime(match.kickoff) &&
+      isoDateTime(previous.kickoff)
+        ? Math.floor((Date.parse(match.kickoff) - Date.parse(previous.kickoff)) / 3_600_000)
+        : null;
+    return { team, ...summary, elapsedHours };
+  });
   const observed = match.status === 'scheduled' ? [] : validMatchStats(match.statistics);
   const stats = observed.filter((s) =>
     ['Possession', 'Tirs', 'Tirs cadrés', 'Corners'].includes(s.label),
@@ -43,11 +56,17 @@ export function MatchOverview({
             Forme recalculée sur les résultats actuellement connus des matchs antérieurs à cette
             rencontre.
           </p>
-          {form.map(({ team, form, matches }) => (
+          {form.map(({ team, form, matches, elapsedHours }) => (
             <details className="match-form-team" key={team.id}>
               <summary>
                 {team.name} · {Math.min(matches.length, 20)} résultats disponibles
               </summary>
+              {elapsedHours !== null && elapsedHours > 0 && (
+                <p className="data-note">
+                  {elapsedHours} h entre les coups d’envoi, depuis le dernier match terminé
+                  disponible.
+                </p>
+              )}
               {form.length > 0 && <Form values={form} />}
               {matches.length > 0 && (
                 <dl className="match-form-windows">
