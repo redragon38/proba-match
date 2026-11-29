@@ -311,3 +311,29 @@
     max-width: 38%;
   }
 }
+
+.match-form-team {
+  border-top: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+.match-form-team summary {
+  min-height: 32px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.match-form-windows {
+  display: grid;
+  gap: 0.5rem;
+}
+.match-form-windows > div {
+  border-radius: 8px;
+  background: var(--surface-raised);
+  padding: 0.65rem;
+}
+.match-form-windows dt {
+  font-weight: 700;
+}
+.match-form-windows dd {
+  margin-inline-start: 0;
+  color: var(--muted);
+}

@@ -6,6 +6,7 @@ import { teamSummary } from '@/services/statistics';
 import { matchStatsSummary, StatComparisonRow } from './match-statistics';
 export function MatchOverview({ data, match }: { data: Dataset; match: Match }) {
   const teams = [match.homeId, match.awayId].map((id) => data.teams.find((t) => t.id === id)!);
+  const form = teams.map((team) => ({ team, ...teamSummary(data, team.id, match.kickoff) }));
   const stats = match.statistics.filter((s) =>
     ['Possession', 'Tirs', 'Tirs cadrés', 'Corners'].includes(s.label),
   );
@@ -24,11 +25,49 @@ export function MatchOverview({ data, match }: { data: Dataset; match: Match }) 
             Forme recalculée sur les résultats actuellement connus des matchs antérieurs à cette
             rencontre.
           </p>
-          {teams.map((team) => (
-            <div className="settings-row" key={team.id}>
-              <Link href={`/equipe/${team.slug}`}>{team.name}</Link>
-              <Form values={teamSummary(data, team.id, match.kickoff).form} />
-            </div>
+          {form.map(({ team, form, matches }) => (
+            <details className="match-form-team" key={team.id}>
+              <summary>
+                {team.name} · {Math.min(matches.length, 20)} résultats disponibles
+              </summary>
+              {form.length > 0 && <Form values={form} />}
+              {matches.length > 0 && (
+                <dl className="match-form-windows">
+                  {[5, 10, 20]
+                    .filter((size) => size === 5 || matches.length >= size)
+                    .map((size) => {
+                      const sample = matches.slice(0, size);
+                      let scored = 0;
+                      let conceded = 0;
+                      let wins = 0;
+                      let draws = 0;
+                      for (const result of sample) {
+                        const atHome = result.homeId === team.id;
+                        const goals = (atHome ? result.homeScore : result.awayScore)!;
+                        const allowed = (atHome ? result.awayScore : result.homeScore)!;
+                        scored += goals;
+                        conceded += allowed;
+                        wins += Number(goals > allowed);
+                        draws += Number(goals === allowed);
+                      }
+                      return (
+                        <div key={size}>
+                          <dt>{sample.length} derniers matchs</dt>
+                          <dd>
+                            {wins} V · {draws} N · {sample.length - wins - draws} D
+                          </dd>
+                          <dd>
+                            Buts marqués {scored} · Encaissés {conceded}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                </dl>
+              )}
+              <Link className="text-link" href={`/equipe/${team.slug}`}>
+                Voir la fiche de l’équipe
+              </Link>
+            </details>
           ))}
         </div>
         <div className="card padded">
