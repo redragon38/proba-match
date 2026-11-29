@@ -6,7 +6,7 @@ import type { Dataset, Match, Prediction } from '@/types/football';
 import { Empty, Form, Metric, ProbabilityBar, SectionTitle, TeamBadge } from '@/components/ui';
 import { SourceBanner } from '@/components/source-banner';
 import { FavoriteButton } from '@/features/favorites';
-import { dayLabel, number, roundLabel, time } from '@/lib/format';
+import { countryLabel, dayLabel, number, roundLabel, time } from '@/lib/format';
 import { playerWatch } from '@/prediction-engine/player';
 import { MatchList } from './match-list';
 import { PlayerPerformances } from './player-performances';
@@ -20,7 +20,9 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { MatchOverview } from './match-overview';
 import { ProbabilitySummary } from './probability-summary';
 import { MatchStatistics } from './match-statistics';
-import { matchFactSummary } from '@/lib/match-facts';
+import { competitionSeason } from '@/lib/competition-season';
+import { isoDateTime } from '@/lib/factual-dates';
+import { matchDateLabel, matchFactSummary } from '@/lib/match-facts';
 import { isAwaitingResult } from '@/services/football/match-selection';
 import { compareEventTime } from '@/lib/event-time';
 const tabs = [
@@ -84,6 +86,8 @@ export function MatchDetail({
   const reportedInjuries = data.injuries.filter((injury) =>
     [home.id, away.id].includes(injury.teamId),
   );
+  const date = matchDateLabel(match);
+  const detailsObservedAt = isoDateTime(match.detailsUpdatedAt);
   const hasObservedMatchStats = match.statistics.some((s) => s.home != null || s.away != null);
   return (
     <div className="page">
@@ -103,7 +107,16 @@ export function MatchDetail({
           <Link href={`/competition/${comp.slug}`}>
             <CompetitionBadge competition={comp} size={20} /> {comp.name}
           </Link>{' '}
-          · {roundLabel(match.round)} · {dayLabel(match.kickoff)}
+          {[
+            comp.country && countryLabel(comp.country),
+            match.season != null && `Saison ${competitionSeason(comp, match.season)}`,
+            match.round && roundLabel(match.round),
+            date,
+          ]
+            .filter(Boolean)
+            .map((item, index) => (
+              <span key={index}> · {item}</span>
+            ))}
         </div>
         <h1 className="sr-only">
           {home.name} – {away.name}
@@ -145,16 +158,20 @@ export function MatchDetail({
             <Form values={awaySummary.form} />
           </Link>
         </div>
-        <div className="venue-meta">
-          <span>
-            <MapPin size={13} />
-            {match.venue ?? 'Stade non disponible'}
-          </span>
-          <span>
-            <UserRound size={13} />
-            {match.referee ?? 'Arbitre non disponible'}
-          </span>
-        </div>
+        {(match.venue || match.referee) && (
+          <div className="venue-meta">
+            {match.venue && (
+              <span>
+                <MapPin size={13} aria-hidden="true" /> Stade · {match.venue}
+              </span>
+            )}
+            {match.referee && (
+              <span>
+                <UserRound size={13} aria-hidden="true" /> Arbitre · {match.referee}
+              </span>
+            )}
+          </div>
+        )}
         <nav className="detail-tabs" aria-label="Rubriques du match">
           {tabs.map(([id, label]) => (
             <Link
@@ -197,6 +214,12 @@ export function MatchDetail({
           {match.detailSource?.statistics || match.provenance?.details
             ? `Statistiques : ${(match.detailSource?.statistics ?? match.provenance?.details) === 'espn' ? 'ESPN' : (match.detailSource?.statistics ?? match.provenance?.details) === 'fotmob' ? 'FotMob' : (match.detailSource?.statistics ?? match.provenance?.details) === 'statsbomb' ? 'StatsBomb Open Data' : 'API-Football'}.`
             : 'Statistiques avancées indisponibles sans enrichissement.'}
+        </p>
+      )}
+      {detailsObservedAt && data.source !== 'demo' && (
+        <p className="data-note">
+          Détails actualisés le{' '}
+          <time dateTime={detailsObservedAt}>{dayLabel(detailsObservedAt)}</time>
         </p>
       )}
       {live.error && (
@@ -505,14 +528,17 @@ export function MatchDetail({
               {h2hResults.length > 0 && (
                 <section aria-label="Bilan des scores enregistrés">
                   <p className="data-note">
-                    Bilan sur {h2hResults.length} confrontations avec score enregistré. Un score
-                    à égalité reste compté comme tel, même si une séance de tirs au but a départagé
+                    Bilan sur {h2hResults.length} confrontations avec score enregistré. Un score à
+                    égalité reste compté comme tel, même si une séance de tirs au but a départagé
                     les équipes.
                   </p>
                   <div className="metrics three">
                     <Metric label={`Victoires · ${home.name}`} value={homeWins} />
                     <Metric label="Scores à égalité" value={draws} />
-                    <Metric label={`Victoires · ${away.name}`} value={h2hResults.length - homeWins - draws} />
+                    <Metric
+                      label={`Victoires · ${away.name}`}
+                      value={h2hResults.length - homeWins - draws}
+                    />
                   </div>
                 </section>
               )}
