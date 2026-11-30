@@ -1,5 +1,156 @@
 [
   {
+    "slug": "monaco-lyon-3-1-troisieme-victoire-groupama-2026",
+    "topic": "competitions",
+    "title": "Lyon 1–3 Monaco : trois victoires de suite sur le terrain de l’OL",
+    "description": "L’AS Monaco a renversé Lyon le 29 novembre. Son bilan publié le 30 novembre revient sur une première dans ses déplacements à Lyon en Ligue 1.",
+    "intro": "Mené au Groupama Stadium, Monaco a battu l’OL 3–1 le dimanche 29 novembre 2026. Le club a publié le lendemain les chiffres de cette victoire en clôture de la 12e journée.",
+    "sections": [
+      {
+        "heading": "Comment Monaco est revenu dans le match",
+        "paragraphs": [
+          "Matthis Abline a égalisé après l’ouverture du score lyonnaise. Monaco a ensuite pris l’avantage. Le résultat met fin à une période sans victoire en Ligue 1 qui remontait à septembre pour les Monégasques."
+        ]
+      },
+      {
+        "heading": "La série concerne les déplacements à Lyon",
+        "paragraphs": [
+          "D’après les chiffres publiés par l’ASM, c’est la première fois que le club remporte trois déplacements consécutifs à Lyon en Ligue 1. La série concerne les matchs joués chez l’OL, quel que soit le résultat des rencontres à Monaco entre ces déplacements."
+        ]
+      },
+      {
+        "heading": "Deux succès à l’extérieur en quatre jours",
+        "paragraphs": [
+          "Monaco avait gagné 3–2 chez les Hearts le jeudi 26 novembre en Ligue Conférence. Le succès à Lyon, trois jours plus tard, lui rapporte trois points dans un autre classement, celui du championnat."
+        ]
+      }
+    ],
+    "source": {
+      "label": "AS Monaco, chiffres du match publiés le 30 novembre",
+      "url": "https://www.asmonaco.com/fr/news/hospitalite-renversement-balogun-les-stats-a-retenir-de-la-victoire-face-a-l-ol"
+    },
+    "related": [
+      "lyon-monaco-ligue-1-novembre-2026",
+      "hearts-monaco-balogun-double-ligue-conference-novembre-2026"
+    ]
+  },
+  {
+    "slug": "endoume-marseille-frejus-2-1-coupe-france-2026",
+    "topic": "competitions",
+    "title": "Endoume élimine Fréjus 2–1 et atteint les 32es de Coupe de France",
+    "description": "Endoume Marseille, club de Régional 1, a sorti Fréjus Saint-Raphaël après avoir déjà éliminé Toulon. Le bilan du 8e tour a été publié le 30 novembre.",
+    "intro": "Endoume Marseille s’est qualifié pour les 32es de finale de la Coupe de France en battant Fréjus Saint-Raphaël 2–1. La Ligue Méditerranée a confirmé le résultat dans son bilan du 30 novembre 2026.",
+    "sections": [
+      {
+        "heading": "Deux adversaires de National 1 éliminés",
+        "paragraphs": [
+          "Endoume évolue en Régional 1. Le club marseillais avait déjà éliminé Toulon, autre équipe de National 1, au tour précédent. Fréjus est donc le deuxième adversaire consécutif issu de cette division à sortir contre Endoume."
+        ]
+      },
+      {
+        "heading": "Pourquoi les 32es changent le tableau",
+        "paragraphs": [
+          "Les 32es marquent l’entrée des clubs de Ligue 1. Le tirage du 30 novembre à Lens détermine l’adversaire suivant d’Endoume. La qualification du club marseillais est acquise dès le 8e tour."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Méditerranée de football, bilan du 30 novembre",
+      "url": "https://mediterranee.fff.fr/simple/des-sensations-en-coupes-et-championnats/"
+    },
+    "related": [
+      "coupe-france-entree-ligue-1-decembre-2026",
+      "cannes-le-puy-tirs-au-but-coupe-france-2026"
+    ]
+  },
+  {
+    "slug": "cannes-le-puy-tirs-au-but-coupe-france-2026",
+    "topic": "competitions",
+    "title": "Cannes–Le Puy : l’AS Cannes passe aux tirs au but en Coupe de France",
+    "description": "Après un score de 1–1 contre Le Puy, Cannes a remporté la séance 4–3 et s’est qualifié pour les 32es de finale de la Coupe de France.",
+    "intro": "L’AS Cannes a éliminé Le Puy-en-Velay au 8e tour de la Coupe de France. La Ligue Méditerranée a publié le 30 novembre 2026 le score de 1–1 et le résultat de la séance, gagnée 4–3 par Cannes.",
+    "sections": [
+      {
+        "heading": "Deux chiffres pour lire la feuille de match",
+        "paragraphs": [
+          "Le 1–1 est le score de la rencontre. Le 4–3 correspond uniquement aux tirs au but et désigne Cannes comme qualifié. On peut donc retrouver le match sous la forme 1–1, 4–3 aux tirs au but."
+        ]
+      },
+      {
+        "heading": "Un duel entre deux clubs de la même division",
+        "paragraphs": [
+          "Cannes et Le Puy évoluent tous deux en Ligue 3. Cannes rejoint Endoume et Riviera parmi les qualifiés recensés dans le bilan méditerranéen du 30 novembre. Les 32es voient entrer les clubs de Ligue 1."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Méditerranée de football, résultats du 8e tour",
+      "url": "https://mediterranee.fff.fr/simple/des-sensations-en-coupes-et-championnats/"
+    },
+    "related": [
+      "coupe-france-entree-ligue-1-decembre-2026",
+      "endoume-marseille-frejus-2-1-coupe-france-2026"
+    ]
+  },
+  {
+    "slug": "sc-massay-orleans-0-4-coupe-france-vierzon-2026",
+    "topic": "competitions",
+    "title": "SC Massay 0–4 Orléans : le 8e tour a réuni plus de 1 900 spectateurs",
+    "description": "L’US Orléans a éliminé le SC Massay à Vierzon. La Ligue Centre-Val de Loire a publié le score et l’affluence le 30 novembre.",
+    "intro": "L’US Orléans s’est imposée 4–0 contre le SC Massay le samedi 28 novembre 2026, au stade de Brouhot à Vierzon. Le bilan régional du 30 novembre recense plus de 1 900 spectateurs.",
+    "sections": [
+      {
+        "heading": "Pourquoi le match s’est joué à Vierzon",
+        "paragraphs": [
+          "Le SC Massay recevait Orléans au stade de Brouhot. Le club amateur, pensionnaire de Régional 3, affrontait une formation de Ligue 3. Son parcours en Coupe de France s’arrête au 8e tour."
+        ]
+      },
+      {
+        "heading": "Ce que le résultat change pour Orléans",
+        "paragraphs": [
+          "Le 4–0 qualifie Orléans pour les 32es. Le tirage du 30 novembre détermine la prochaine affiche des Loirétains, qui poursuivent la compétition au tour où entrent les clubs de Ligue 1."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Centre-Val de Loire de football, bilan du 8e tour",
+      "url": "https://foot-centre.fff.fr/simple/2-clubs-qualifies-pour-les-32emes-de-cdf-ca/"
+    },
+    "related": [
+      "coupe-france-entree-ligue-1-decembre-2026",
+      "endoume-marseille-frejus-2-1-coupe-france-2026"
+    ]
+  },
+  {
+    "slug": "auxerre-om-0-2-podium-12e-journee-2026",
+    "topic": "competitions",
+    "title": "Auxerre 0–2 OM : Marseille retrouve le podium après la 12e journée",
+    "description": "La victoire 2–0 à Auxerre place l’OM troisième après douze journées. Marseille a remporté six de ses sept derniers matchs de Ligue 1 à cette date.",
+    "intro": "Marseille s’est imposé 2–0 à Auxerre le 29 novembre 2026. Le bilan régional publié le 30 novembre confirme que l’OM termine la 12e journée à la troisième place.",
+    "sections": [
+      {
+        "heading": "Trois points après la défaite contre Le Mans",
+        "paragraphs": [
+          "Ce succès en championnat suit un revers contre Le Mans lors de la journée précédente. Selon le bilan de la Ligue 1, l’OM a remporté six de ses sept derniers matchs dans cette compétition à l’issue de son déplacement à Auxerre."
+        ]
+      },
+      {
+        "heading": "Deux victoires dans deux compétitions",
+        "paragraphs": [
+          "Trois jours avant Auxerre, Marseille avait battu le Levski Sofia 1–0 en Ligue Europa. Le résultat acquis à Auxerre confirme le rebond en championnat. Les deux victoires alimentent des classements différents."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Méditerranée de football, bilan du 30 novembre",
+      "url": "https://mediterranee.fff.fr/simple/des-sensations-en-coupes-et-championnats/"
+    },
+    "related": [
+      "marseille-levski-sofia-1-0-deux-victoires-ligue-europa",
+      "om-nice-6-decembre-2026"
+    ]
+  },
+  {
     "slug": "psg-roma-2-2-bilan-j5-2026",
     "title": "PSG–Roma 2–2 : ce que le nul change après la J5",
     "description": "Le PSG a concédé un nul 2–2 contre la Roma le 25 novembre. Voici son bilan sur cinq matchs et son calendrier pour la fin de la phase de ligue.",

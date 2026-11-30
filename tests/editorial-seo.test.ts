@@ -43,8 +43,8 @@ describe('Editorial SEO and machine-readable honesty', () => {
       expect(guide.related.every((slug) => slugs.has(slug))).toBe(true);
     }
   });
-  it('publishes canonical metadata, sources and reciprocal links for all 100 articles', async () => {
-    expect(footballGuides).toHaveLength(100);
+  it('publishes canonical metadata, sources and reciprocal links for all articles', async () => {
+    expect(footballGuides).toHaveLength(105);
     const pages = new Map<string, string>();
 
     for (const guide of footballGuides) {
