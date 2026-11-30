@@ -29,6 +29,7 @@ export default async function FootballGuidePage(props: Props) {
   const guide = await readGuide(props);
   const href = footballGuidePath(guide.slug);
   const related = relatedFootballGuides(guide.slug);
+  const sources = [guide.source, ...(guide.additionalSources ?? [])];
   const publisher = {
     '@type': 'Organization',
     name: 'Proba Match',
@@ -51,7 +52,7 @@ export default async function FootballGuidePage(props: Props) {
           description: guide.description,
           inLanguage: 'fr',
           mainEntityOfPage: absoluteUrl(href),
-          citation: guide.source.url,
+          citation: sources.map((source) => source.url),
           author: publisher,
           publisher,
         }}
@@ -82,10 +83,16 @@ export default async function FootballGuidePage(props: Props) {
           ))}
         </section>
       ))}
-      <p className="article-source">
-        <strong>Source · </strong>
-        <a href={guide.source.url}>{guide.source.label}</a>
-      </p>
+      <div className="article-source">
+        <strong>{sources.length === 1 ? 'Source' : 'Sources'}</strong>
+        <ul>
+          {sources.map((source) => (
+            <li key={source.url}>
+              <a href={source.url}>{source.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
       {related.length > 0 && (
         <section className="reading-term">
           <h2>À lire aussi</h2>
