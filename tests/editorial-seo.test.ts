@@ -44,7 +44,7 @@ describe('Editorial SEO and machine-readable honesty', () => {
     }
   });
   it('publishes canonical metadata, sources and reciprocal links for all articles', async () => {
-    expect(footballGuides).toHaveLength(105);
+    expect(footballGuides).toHaveLength(110);
     const pages = new Map<string, string>();
 
     for (const guide of footballGuides) {
