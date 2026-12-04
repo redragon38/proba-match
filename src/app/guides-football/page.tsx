@@ -4,6 +4,7 @@ import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/foo
 import { publicMetadata } from '@/lib/seo';
 
 export const metadata = publicMetadata(footballGuidesPath);
+const latestFirstGuides = [...footballGuides].reverse();
 
 const topics = [
   { topic: 'competitions', heading: 'Actualité des compétitions' },
@@ -30,7 +31,7 @@ export default function FootballGuidesPage() {
         <section className="article-catalogue-section" key={topic} id={topic}>
           <h2>{heading}</h2>
           <div className="sport-card-grid">
-            {footballGuides
+            {latestFirstGuides
               .filter((guide) => guide.topic === topic)
               .map((guide) => (
                 <Link
