@@ -16,8 +16,14 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TrendChart } from '@/components/charts';
 import { seoMetadata, playerIndexable } from '@/lib/seo';
 import { playerStatGroups } from '@/features/matches/player-performances';
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ match?: string }>;
+}) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const d = await getDataset();
   const p = d.players.find((p) => p.slug === slug);
   if (!p) notFound();
@@ -36,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     p.source === 'thesportsdb'
       ? `Profil communautaire de ${identity} : club et poste indiqués par TheSportsDB. Effectif partiel, sans statistiques individuelles vérifiées.`
       : `Profil de ${identity} : poste, équipe, temps de jeu et performances disponibles. Explorez son historique et ses statistiques sur Proba Match.`,
-    d.source !== 'demo' && playerIndexable(p.stats.appearances),
+    d.source !== 'demo' && playerIndexable(p.stats.appearances) && !query.match,
   );
 }
 export default async function Page({

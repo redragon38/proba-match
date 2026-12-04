@@ -10,9 +10,18 @@ import { validResult } from '@/prediction-engine/availability';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata() {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
   const data = await getDataset();
-  return publicMetadata('/analyses', Boolean(process.env.DATABASE_URL) && data.source !== 'demo');
+  const query = await searchParams;
+  const filtered = Boolean(query.date || query.competition || query.equipe);
+  return publicMetadata(
+    '/analyses',
+    Boolean(process.env.DATABASE_URL) && data.source !== 'demo' && !filtered,
+  );
 }
 
 type Query = { date?: string; competition?: string; equipe?: string };
