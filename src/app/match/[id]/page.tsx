@@ -20,9 +20,12 @@ export async function generateMetadata({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ onglet?: string }>;
+  searchParams?: Promise<{ onglet?: string }>;
 }) {
-  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const [{ id }, query] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve({} as { onglet?: string }),
+  ]);
   const data = await getDataset();
   const m = data.matches.find((m) => m.slug === id || m.id === id);
   if (
