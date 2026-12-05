@@ -4148,5 +4148,168 @@
       "psg-as-roma-plainte-gestes-racistes-decembre-2026",
       "endrick-depart-real-madrid-janvier-milan-rumeur-decembre-2026"
     ]
+  },
+  {
+    "slug": "toulouse-psg-0-2-ferran-torres-decembre-2026",
+    "topic": "competitions",
+    "title": "Toulouse 0–2 PSG : Paris enchaîne une dixième victoire",
+    "description": "Le PSG s’impose 2–0 à Toulouse en Ligue 1 grâce à un but contre son camp puis à Ferran Torres, et signe un dixième succès consécutif.",
+    "intro": "Le Paris Saint-Germain a battu Toulouse 2–0 au Stadium le vendredi 4 décembre 2026, lors de la 13e journée de Ligue 1. Paris a fait la différence en première période et enchaîne une dixième victoire dans l’élite.",
+    "sections": [
+      {
+        "heading": "Paris prend rapidement le contrôle",
+        "paragraphs": [
+          "Le PSG a ouvert le score à la 15e minute sur un but contre son camp de Mark McKenzie. Ferran Torres a ensuite doublé la mise à la 30e minute, donnant aux Parisiens une avance de deux buts avant la pause."
+        ]
+      },
+      {
+        "heading": "Une série de dix victoires en Ligue 1",
+        "paragraphs": [
+          "Le succès à Toulouse prolonge la série parisienne à dix victoires consécutives en championnat. Le PSG a ensuite géré son avantage pour repartir du Stadium avec les trois points."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Paris Saint-Germain, compte rendu officiel",
+      "url": "https://www.psg.fr/content/dix-a-la-suite-pour-paris-victorieux-a-toulouse-compte-rendu-toulouse-fc-paris-saint-germain-ligue-1-2026-2027"
+    },
+    "additionalSources": [
+      {
+        "label": "Paris Saint-Germain, fiche du match",
+        "url": "https://www.psg.fr/matchs/football-masculin/20262027/toulouse-vs-paris-2026-12-05"
+      }
+    ],
+    "related": [
+      "toulouse-psg-4-decembre-2026-heure-compositions",
+      "psg-as-roma-plainte-gestes-racistes-decembre-2026"
+    ]
+  },
+  {
+    "slug": "bayern-paderborn-1-0-ulreich-olise-decembre-2026",
+    "topic": "competitions",
+    "title": "Bayern 1–0 Paderborn : Olise marque, Ulreich sauve le Bayern",
+    "description": "Le Bayern Munich bat Paderborn 1–0 en Bundesliga. Michael Olise a marqué et Sven Ulreich a multiplié les arrêts pour préserver le succès bavarois.",
+    "intro": "Le Bayern Munich s’est imposé 1–0 contre le promu Paderborn le vendredi 4 décembre 2026. Michael Olise a inscrit l’unique but, tandis que Sven Ulreich a été décisif pour conserver l’avantage jusqu’au bout.",
+    "sections": [
+      {
+        "heading": "Olise donne l’avantage au Bayern",
+        "paragraphs": [
+          "Le Bayern a trouvé l’ouverture tôt dans la rencontre grâce à Michael Olise. Malgré plusieurs occasions de faire le break, le club bavarois n’a pas réussi à inscrire un deuxième but."
+        ]
+      },
+      {
+        "heading": "Ulreich décisif dans les buts",
+        "paragraphs": [
+          "Paderborn a obtenu plusieurs situations dangereuses, notamment en seconde période. Sven Ulreich a répondu présent pour préserver le 1–0 et permettre au Bayern de reprendre provisoirement la tête de la Bundesliga."
+        ]
+      }
+    ],
+    "source": {
+      "label": "FC Bayern Munich, compte rendu officiel",
+      "url": "https://fcbayern.com/en/news/2026/12/one-goal-enough-for-bayern-against-paderborn-with-sven-ulreich"
+    },
+    "additionalSources": [
+      {
+        "label": "FC Bayern Munich, calendrier et résultat",
+        "url": "https://fcbayern.com/en/match-center/matchplan/profis"
+      }
+    ],
+    "related": [
+      "toulouse-psg-0-2-ferran-torres-decembre-2026",
+      "real-sociedad-real-madrid-0-4-analyse-decembre-2026"
+    ]
+  },
+  {
+    "slug": "bologne-roma-1-0-pobega-serie-a-decembre-2026",
+    "topic": "competitions",
+    "title": "Bologne 1–0 Roma : Pobega met fin à la série romaine",
+    "description": "Bologne bat l’AS Roma 1–0 en Serie A grâce à Tommaso Pobega et met fin à la série de cinq victoires consécutives du club romain.",
+    "intro": "Bologne a remporté 1–0 son duel contre l’AS Roma au stade Renato Dall’Ara le vendredi 4 décembre 2026. Tommaso Pobega a inscrit le seul but de la rencontre avant la pause.",
+    "sections": [
+      {
+        "heading": "Pobega frappe avant la mi-temps",
+        "paragraphs": [
+          "Bologne a imposé un rythme élevé et s’est procuré les meilleures situations en première période. Tommaso Pobega a concrétisé cette domination à la 44e minute d’une frappe qui a donné l’avantage aux locaux."
+        ]
+      },
+      {
+        "heading": "La Roma voit sa série s’arrêter",
+        "paragraphs": [
+          "L’AS Roma restait sur cinq succès consécutifs avant son déplacement en Émilie-Romagne. Bologne a résisté jusqu’au coup de sifflet final et remporte une victoire importante dans la course au classement."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Lega Serie A, compte rendu officiel",
+      "url": "https://www.legaseriea.it/serie-a/news/bologna-roma-2026-2027-1-0-cronaca-risultato-gol"
+    },
+    "additionalSources": [
+      {
+        "label": "Lega Serie A, vidéo et résumé",
+        "url": "https://www.legaseriea.it/videos/serie-a-enilive-2026-2027-bologna-roma"
+      }
+    ],
+    "related": [
+      "bayern-paderborn-1-0-ulreich-olise-decembre-2026",
+      "toulouse-psg-0-2-ferran-torres-decembre-2026"
+    ]
+  },
+  {
+    "slug": "alaves-espanyol-2-2-penalty-var-decembre-2026",
+    "topic": "competitions",
+    "title": "Alavés 2–2 Espanyol : un nul fou avec VAR et penalty",
+    "description": "Alavés et l’Espanyol se quittent sur un 2–2 en Liga après deux penalties, un but annulé par la VAR et une égalisation à la 94e minute.",
+    "intro": "Alavés a arraché le nul 2–2 contre l’Espanyol le vendredi 4 décembre 2026 à Mendizorroza. Le match a connu plusieurs rebondissements, dont un penalty dans le temps additionnel et une intervention de la VAR.",
+    "sections": [
+      {
+        "heading": "Les deux équipes se répondent",
+        "paragraphs": [
+          "Lucas Boyé a donné l’avantage à Alavés sur penalty à la 11e minute. L’Espanyol a égalisé avant la pause par Riedel, puis Roberto a placé les visiteurs devant à la 76e minute."
+        ]
+      },
+      {
+        "heading": "Un final mouvementé à Mendizorroza",
+        "paragraphs": [
+          "Toni Martínez a égalisé sur penalty à la 94e minute. Un but d’Alavés a également été annulé après vérification vidéo, tandis que l’Espanyol a terminé la rencontre à dix après un carton rouge dans le temps additionnel."
+        ]
+      }
+    ],
+    "source": {
+      "label": "LaLiga, feuille de match officielle",
+      "url": "https://www.laliga.com/en-BR/match/temporada-2026-2027-laliga-ea-sports-deportivo-alaves-rcd-espanyol-de-barcelona-15"
+    },
+    "related": [
+      "bologne-roma-1-0-pobega-serie-a-decembre-2026",
+      "toulouse-psg-0-2-ferran-torres-decembre-2026"
+    ]
+  },
+  {
+    "slug": "al-nassr-al-qadsiah-1-0-resultat-4-decembre-2026",
+    "topic": "competitions",
+    "title": "Al-Nassr 1–0 Al-Qadsiah : victoire courte à Riyad",
+    "description": "Al-Nassr s’impose 1–0 contre Al-Qadsiah en Saudi Pro League le 4 décembre 2026 et prend trois points dans la course au haut du classement.",
+    "intro": "Al-Nassr a battu Al-Qadsiah 1–0 le vendredi 4 décembre 2026 en Saudi Pro League. Cette victoire à domicile fait partie des principaux résultats du football international de la journée.",
+    "sections": [
+      {
+        "heading": "Un succès décidé sur un seul but",
+        "paragraphs": [
+          "Al-Nassr a conservé un avantage minimal jusqu’à la fin du match. Le score de 1–0 reflète une rencontre plus serrée que les affiches très prolifiques disputées le même soir en Arabie saoudite."
+        ]
+      },
+      {
+        "heading": "Trois points importants pour Al-Nassr",
+        "paragraphs": [
+          "Le club de Riyad ajoute trois points à son total lors de cette 14e journée. Al-Qadsiah repart sans point malgré une opposition suffisamment équilibrée pour maintenir le suspense jusqu’au coup de sifflet final."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Résultats du 4 décembre 2026",
+      "url": "https://kicklyapp.com/fr/matchs/2026-12-04"
+    },
+    "related": [
+      "bayern-paderborn-1-0-ulreich-olise-decembre-2026",
+      "alaves-espanyol-2-2-penalty-var-decembre-2026"
+    ]
   }
 ]
