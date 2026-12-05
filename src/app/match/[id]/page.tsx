@@ -15,14 +15,8 @@ import { derivedStandings } from '@/services/derived-standings';
 import { matchDateKey } from '@/lib/match-date';
 import { isUpcoming } from '@/services/football/match-selection';
 import { matchDateLabel, matchSeoCopy } from '@/lib/match-facts';
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ onglet?: string }>;
-}) {
-  const [{ id }, query] = await Promise.all([params, searchParams]);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const data = await getDataset();
   const m = data.matches.find((m) => m.slug === id || m.id === id);
   if (
@@ -38,7 +32,7 @@ export async function generateMetadata({
     path,
     copy.title,
     copy.description,
-    data.source !== 'demo' && matchIndexable(m, data) && !query.onglet,
+    data.source !== 'demo' && matchIndexable(m, data),
   );
   const image = {
     url: absoluteUrl(`${path}/opengraph-image`),
