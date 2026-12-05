@@ -1,3 +1,4 @@
+import { competitionSeasonPath } from '@/lib/competition-season';
 import { competitionSeason } from '@/lib/competition-season';
 import { competitionQuery, competitionAliasTarget, type QueryValue } from '@/lib/catalogue-query';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -34,7 +35,7 @@ export async function generateMetadata({
       : c.season;
   const label = competitionSeason(c, season);
   return seoMetadata(
-    `/competition/${c.slug}${season !== c.season ? `?saison=${season}` : ''}`,
+    competitionSeasonPath(c, season),
     `${c.name} — saison ${label}, classement et calendrier`,
     `Saison ${label} de ${c.name} : classement, résultats et calendrier selon les données disponibles. La couverture du catalogue Proba Match peut être partielle.`,
     d.source !== 'demo' &&

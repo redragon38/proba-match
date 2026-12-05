@@ -182,18 +182,31 @@ export function teamDataset(data: Dataset, ids: string[]): Dataset {
  * The current fixture remains complete in MatchDetail's separate match prop. */
 export function matchDetailDataset(data: Dataset, match: Match): Dataset {
   const scoped = teamDataset(data, [match.homeId, match.awayId]);
+  const cutoff = Date.parse(match.kickoff);
+  const matches = scoped.matches
+    .filter((row) => row.id !== match.id && Date.parse(row.kickoff) < cutoff)
+    .map((row) => ({
+      ...row,
+      events: row.events.filter((event) => event.type === 'red'),
+      lineups: [],
+      statistics: [],
+      performances: undefined,
+      resultRevisions: undefined,
+    }));
+  const teamIds = new Set([
+    match.homeId,
+    match.awayId,
+    ...match.lineups.map((lineup) => lineup.teamId),
+    ...match.events.map((event) => event.teamId),
+    ...matches.flatMap((row) => [row.homeId, row.awayId]),
+  ]);
+  const competitionIds = new Set([match.competitionId, ...matches.map((row) => row.competitionId)]);
   return {
     ...scoped,
+    teams: scoped.teams.filter((team) => teamIds.has(team.id)),
+    competitions: scoped.competitions.filter((competition) => competitionIds.has(competition.id)),
     standings: {},
-    matches: scoped.matches
-      .filter((row) => row.id !== match.id)
-      .map((row) => ({
-        ...row,
-        events: row.events.filter((event) => event.type === 'red'),
-        lineups: [],
-        statistics: [],
-        performances: undefined,
-      })),
+    matches,
   };
 }
 /** Profiles render historical scores/statistics, but open full details on the match's own page. */

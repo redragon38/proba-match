@@ -42,14 +42,9 @@ export function Catalog({
   return (
     <div className="page">
       <SourceBanner data={data} />
-      <span className="eyebrow">EXPLORER LE FOOTBALL</span>
-      <h1>
-        {kind === 'players'
-          ? 'Les acteurs du jeu.'
-          : kind === 'teams'
-            ? 'Les clubs qui font le football.'
-            : 'Toutes les compétitions.'}
-      </h1>
+      <header className="catalog-heading">
+        <h1>{kind === 'players' ? 'Joueurs' : kind === 'teams' ? 'Équipes' : 'Compétitions'}</h1>
+      </header>
       {kind === 'players' && data.players.some((player) => player.source === 'espn') && (
         <p className="data-note">
           Catalogue ESPN : effectifs et statistiques de saison disponibles. Les données absentes
@@ -84,6 +79,11 @@ export function Catalog({
           />
         </div>
       )}
+      {count > 0 && (
+        <p className="catalog-count" role="status">
+          {count.toLocaleString('fr-FR')} {count === 1 ? 'résultat' : 'résultats'}
+        </p>
+      )}
       <div className="catalog-grid">
         {rows
           .slice(total === undefined ? (page - 1) * 24 : 0, total === undefined ? page * 24 : 24)
@@ -108,13 +108,11 @@ export function Catalog({
                   )}
                   <div>
                     <h2>{r.name}</h2>
-                    <p>
-                      {player
-                        ? `${team?.short} · ${player.position}`
-                        : 'country' in r
-                          ? r.country
-                          : ''}
-                    </p>
+                    {player ? (
+                      <p>{[team?.short, player.position].filter(Boolean).join(' · ')}</p>
+                    ) : 'country' in r && r.country ? (
+                      <p>{r.country}</p>
+                    ) : null}
                   </div>
                 </Link>
                 <FavoriteButton

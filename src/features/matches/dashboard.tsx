@@ -158,13 +158,11 @@ export function Dashboard({
   return (
     <div className="page">
       <SourceBanner data={data} />
-      <div className="page-heading">
+      <div className="page-heading match-dashboard-heading">
         <div>
-          <span className="eyebrow">LE FOOTBALL, ÉCLAIRÉ PAR LES DONNÉES</span>
           <h1>
-            {full ? 'Tous les matchs' : 'Matchs de football : scores, calendrier et analyses'}
+            {full ? 'Tous les matchs' : 'Scores et calendrier du football'}
           </h1>
-          <p>Les matchs, les scores et les analyses. Tout simplement.</p>
         </div>
         <span className="date-heading">
           <CalendarDays size={15} />
@@ -474,7 +472,6 @@ export function Dashboard({
                 <TrendingUp size={16} />
               </span>
               <h2>Le regard du modèle</h2>
-              <span className="beta">V1</span>
             </div>
             <p>
               La lecture statistique {activeDate === today ? 'du jour' : 'de cette journée'},

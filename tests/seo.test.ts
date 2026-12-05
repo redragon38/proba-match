@@ -107,6 +107,24 @@ describe('SEO contract', () => {
       'Page 2 sur 5',
     );
   });
+  it('lists only competition seasons with fixtures and treats an unspecified season as current', () => {
+    const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));
+    data.source = 'openfootball';
+    const [competition, emptyCompetition] = data.competitions;
+    const match = data.matches.find((item) => item.competitionId === competition.id)!;
+    data.matches = [
+      { ...match, season: undefined },
+      { ...match, season: competition.season - 2 },
+      { ...match, season: competition.season - 1 },
+    ];
+    const path = `/competition/${competition.slug}`;
+    expect(indexablePaths(data).filter((url) => url.startsWith('/competition/'))).toEqual([
+      path,
+      `${path}?saison=${competition.season - 1}`,
+      `${path}?saison=${competition.season - 2}`,
+    ]);
+    expect(indexablePaths(data)).not.toContain(`/competition/${emptyCompetition.slug}`);
+  });
 });
 describe('Scoped client payloads', () => {
   const data = createDemoDataset(new Date('2026-09-12T12:00:00Z'));

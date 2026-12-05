@@ -1,0 +1,120 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { JsonLd } from '@/components/json-ld';
+import {
+  footballGuidePath,
+  footballGuides,
+  footballGuidesPath,
+  relatedFootballGuides,
+} from '@/lib/football-guides';
+import { absoluteUrl, seoMetadata } from '@/lib/seo';
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function readGuide({ params }: Props) {
+  const { slug } = await params;
+  const guide = footballGuides.find((entry) => entry.slug === slug);
+  if (!guide) notFound();
+  return guide;
+}
+
+export async function generateMetadata(props: Props) {
+  const guide = await readGuide(props);
+  const metadata = seoMetadata(footballGuidePath(guide.slug), guide.title, guide.description, true);
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const } };
+}
+
+export default async function FootballGuidePage(props: Props) {
+  const guide = await readGuide(props);
+  const href = footballGuidePath(guide.slug);
+  const related = relatedFootballGuides(guide.slug);
+  const sources = [guide.source, ...(guide.additionalSources ?? [])];
+  const publisher = {
+    '@type': 'Organization',
+    name: 'Proba Match',
+    url: absoluteUrl('/a-propos'),
+  };
+  return (
+    <article className="page prose reading-guide football-article">
+      <Breadcrumbs
+        items={[
+          { name: 'Articles de football', href: footballGuidesPath },
+          { name: guide.title, href },
+        ]}
+        real
+      />
+      <JsonLd
+        value={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.description,
+          inLanguage: 'fr',
+          mainEntityOfPage: absoluteUrl(href),
+          citation: sources.map((source) => source.url),
+          author: publisher,
+          publisher,
+        }}
+      />
+      <header>
+        <h1>{guide.title}</h1>
+        <p>
+          Par <Link href="/a-propos">Proba Match</Link>
+        </p>
+        <p className="intro-text">{guide.intro}</p>
+      </header>
+      {guide.sections.length >= 3 && (
+        <nav className="article-contents" aria-label="Sommaire de l’article">
+          <ul>
+            {guide.sections.map((section, index) => (
+              <li key={section.heading}>
+                <a href={`#section-${index + 1}`}>{section.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {guide.sections.map((section, index) => (
+        <section className="reading-term" id={`section-${index + 1}`} key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </section>
+      ))}
+      <div className="article-source">
+        <strong>{sources.length === 1 ? 'Source' : 'Sources'}</strong>
+        <ul>
+          {sources.map((source) => (
+            <li key={source.url}>
+              <a href={source.url}>{source.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {related.length > 0 && (
+        <section className="reading-term">
+          <h2>À lire aussi</h2>
+          <ul>
+            {related.map((entry) => (
+              <li key={entry.slug}>
+                <Link href={footballGuidePath(entry.slug)}>{entry.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <p>
+        {guide.topic === 'statistiques' ? (
+          <Link href="/joueurs">Voir les fiches et statistiques des joueurs</Link>
+        ) : (
+          <Link href="/matchs">Voir le calendrier des matchs</Link>
+        )}
+      </p>
+      <Link className="button secondary" href={footballGuidesPath}>
+        Tous les articles
+      </Link>
+    </article>
+  );
+}

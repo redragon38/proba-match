@@ -8,3 +8,10 @@ export function competitionSeason(
     ? String(year)
     : `${year}/${year + 1}`;
 }
+
+export function competitionSeasonPath(
+  competition: Pick<Competition, 'slug' | 'season'>,
+  season = competition.season,
+) {
+  return `/competition/${competition.slug}${season === competition.season ? '' : `?saison=${season}`}`;
+}

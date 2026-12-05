@@ -177,7 +177,7 @@ export function matchStatsSummary(stats: MatchStat[], home: Team, away: Team) {
 export function StatComparisonRow({ stat }: { stat: MatchStat }) {
   const home = statisticValue(stat.label, stat.home, stat.unit);
   const away = statisticValue(stat.label, stat.away, stat.unit);
-  const total = home != null && away != null ? home + away : null;
+  const scale = home != null && away != null ? (stat.unit === '%' ? 100 : Math.max(home, away)) : 0;
   return (
     <div className="match-stat-row">
       <strong>{home == null ? '—' : `${number(home, 2)}${stat.unit ?? ''}`}</strong>
@@ -191,55 +191,58 @@ export function StatComparisonRow({ stat }: { stat: MatchStat }) {
         )}
       </span>
       <strong>{away == null ? '—' : `${number(away, 2)}${stat.unit ?? ''}`}</strong>
-      {total != null && (
-        <div
-          className="match-stat-track"
-          role="img"
-          aria-label={`${stat.label} : domicile ${number(home, 2)}${stat.unit ?? ''}, extérieur ${number(away, 2)}${stat.unit ?? ''}`}
-        >
-          <span style={{ width: `${total === 0 ? 50 : (home! / total) * 100}%` }} />
-          <span style={{ width: `${total === 0 ? 50 : (away! / total) * 100}%` }} />
+      {scale > 0 && home != null && away != null && (
+        <div className="match-stat-track" aria-hidden="true">
+          <div>
+            <span style={{ width: `${(home / scale) * 100}%` }} />
+          </div>
+          <div>
+            <span style={{ width: `${(away / scale) * 100}%` }} />
+          </div>
         </div>
       )}
     </div>
   );
 }
 
+export function MatchPeriodScores({ match }: { match: Match }) {
+  if (match.status === 'scheduled') return null;
+  const periods = [
+    ['halftime', 'Mi-temps'],
+    ['fulltime', 'Temps réglementaire'],
+    ['extratime', 'Prolongations'],
+    ['penalty', 'Tirs au but'],
+  ] as const;
+  const rows = periods.flatMap(([key, label]) => {
+    const value = match.scoreBreakdown?.[key];
+    if (
+      value?.home == null ||
+      value.away == null ||
+      !Number.isSafeInteger(value.home) ||
+      !Number.isSafeInteger(value.away) ||
+      value.home < 0 ||
+      value.away < 0
+    )
+      return [];
+    return [
+      <p key={key}>
+        <span>{label}</span>
+        <strong>
+          {value.home} – {value.away}
+        </strong>
+      </p>,
+    ];
+  });
+  return rows.length ? <div className="match-period-scores">{rows}</div> : null;
+}
+
 export function MatchStatistics({ match, home, away }: { match: Match; home: Team; away: Team }) {
   const observed = match.status === 'scheduled' ? [] : validMatchStats(match.statistics);
   const stats = [...observed, ...descriptiveRatios(observed)];
-  const periodScores = match.scoreBreakdown && (
-    <div className="match-period-scores">
-      {(
-        [
-          ['halftime', 'Mi-temps'],
-          ['fulltime', 'Temps réglementaire'],
-          ['extratime', 'Prolongations'],
-          ['penalty', 'Tirs au but'],
-        ] as const
-      ).map(([key, label]) => {
-        const value = match.scoreBreakdown?.[key];
-        return match.status !== 'scheduled' &&
-          value?.home != null &&
-          value.away != null &&
-          Number.isSafeInteger(value.home) &&
-          value.home >= 0 &&
-          Number.isSafeInteger(value.away) &&
-          value.away >= 0 ? (
-          <p key={key}>
-            <span>{label}</span>
-            <strong>
-              {value.home} – {value.away}
-            </strong>
-          </p>
-        ) : null;
-      })}
-    </div>
-  );
   if (!stats.length)
     return (
       <>
-        {periodScores}
+        <MatchPeriodScores match={match} />
         <p className="data-note">
           {match.status === 'scheduled'
             ? 'Les statistiques de cette rencontre seront affichées après le coup d’envoi si une source les transmet.'
@@ -283,7 +286,7 @@ export function MatchStatistics({ match, home, away }: { match: Match; home: Tea
         sources. Les ratios indiqués « calculé » sont descriptifs et ne modifient pas la prédiction
         avant-match.
       </p>
-      {periodScores}
+      <MatchPeriodScores match={match} />
       {summary && <p className="card padded match-stats-summary">{summary}</p>}
       {quick.length > 0 && (
         <section className="match-quick-read" aria-label="Lecture rapide">

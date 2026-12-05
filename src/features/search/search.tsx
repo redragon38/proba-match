@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Search as SearchIcon, ArrowUpRight } from 'lucide-react';
+import { Search as SearchIcon, ChevronRight } from 'lucide-react';
 import type { SearchResults, SearchSource } from '@/services/search-index';
 import { SourceBanner } from '@/components/source-banner';
 import { Empty, SectionTitle, TeamBadge } from '@/components/ui';
@@ -88,10 +88,7 @@ export function SearchPage({
   return (
     <div className="page">
       <SourceBanner data={data} />
-      <span className="eyebrow">
-        {favorites ? 'VOTRE FOOTBALL, AU MÊME ENDROIT' : 'UNE ÉQUIPE, UN JOUEUR, UNE RENCONTRE'}
-      </span>
-      <h1>{favorites ? 'Mes favoris' : 'Rechercher une équipe, un joueur ou un match'}</h1>
+      <h1>{favorites ? 'Mes favoris' : 'Recherche football'}</h1>
       <div className="global-search card">
         <SearchIcon size={21} />
         <label className="sr-only" htmlFor="global-search">
@@ -117,7 +114,7 @@ export function SearchPage({
       <p className="data-note" role="status" aria-live="polite">
         {pending
           ? 'Recherche en cours…'
-          : `${page.total} résultat(s)${favorites ? ' enregistré(s) sur cet appareil' : ''}`}
+          : `${page.total.toLocaleString('fr-FR')} ${page.total === 1 ? 'résultat' : 'résultats'}`}
       </p>
       {page.key === queryKey && page.error && (
         <div className="warning" role="alert">
@@ -132,12 +129,11 @@ export function SearchPage({
           <div className="search-result" key={r.id}>
             <Link href={r.href}>
               {r.team && <TeamBadge team={r.team} size={28} />}
-              <span className="tag">{r.kind}</span>
               <div>
                 <h2>{r.name}</h2>
-                <p>{r.detail}</p>
+                <p>{[r.kind, r.detail].filter(Boolean).join(' · ')}</p>
               </div>
-              <ArrowUpRight size={16} />
+              <ChevronRight size={16} aria-hidden="true" />
             </Link>
             <FavoriteButton id={r.id} label={r.name} />
           </div>

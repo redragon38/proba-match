@@ -64,7 +64,6 @@ export function CompetitionProfile({
             {countryLabel(c.country)} · SAISON {competitionSeason(c, c.season)}
           </span>
           <h1>{c.name}</h1>
-          <p>Le classement, les rencontres et ceux qui font la différence.</p>
         </div>
         <FavoriteButton id={`competition:${c.id}`} label={c.name} />
       </div>

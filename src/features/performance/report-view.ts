@@ -91,15 +91,9 @@ export function prepareReport(
     Number.isSafeInteger(requestedPage) ? Math.max(1, requestedPage) : 1,
   );
   const evaluated = new Set(rows.map((r) => r.prediction.matchId));
-  const pageRows = filtered.slice((page - 1) * 20, page * 20).map((row) => {
-    const prediction = { ...row.prediction };
-    delete prediction.inputArchive;
-    prediction.factors = [];
-    return { ...row, prediction };
-  });
-  const view = performanceView(data, pageRows);
+  const view = performanceView(data, filtered.slice((page - 1) * 20, page * 20));
   return {
-    rows: pageRows,
+    rows: view.rows,
     data: view.data,
     summary: {
       filters,
