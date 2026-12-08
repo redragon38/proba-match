@@ -4,10 +4,7 @@ import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/foo
 import { publicMetadata } from '@/lib/seo';
 
 export const metadata = publicMetadata(footballGuidesPath);
-const featuredGuideSlug = 'treve-hivernale-football-2026-2027-dates-reprise-ligue-1-europe';
-const latestFirstGuides = [...footballGuides]
-  .reverse()
-  .sort((a, b) => Number(b.slug === featuredGuideSlug) - Number(a.slug === featuredGuideSlug));
+const latestFirstGuides = [...footballGuides].reverse();
 
 const topics = [
   { topic: 'competitions', heading: 'Actualité des compétitions' },
