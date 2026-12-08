@@ -4855,6 +4855,15 @@
     ],
     "publishedAt": "2026-12-08",
     "updatedAt": "2026-12-08",
+    "table": {
+      "caption": "Dates clés de la trêve hivernale 2026–2027",
+      "columns": ["Compétition", "Derniers matchs avant la pause", "Reprise / fonctionnement"],
+      "rows": [
+        ["Ligue 1", "Week-end du 12 décembre 2026", "Reprise le week-end du 2 janvier 2027"],
+        ["Bundesliga", "18–20 décembre 2026", "Pause après la 14e journée"],
+        ["Premier League", "Calendrier festif", "Matchs maintenus autour de Noël et du Nouvel An"]
+      ]
+    },
     "faq": [
       {
         "question": "Quand commence la trêve hivernale de Ligue 1 en 2026–2027 ?",

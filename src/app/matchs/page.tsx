@@ -1,4 +1,5 @@
 import { redirect, notFound } from 'next/navigation';
+import Link from 'next/link';
 import { catalogueMetadata, seoMetadata, publicPages } from '@/lib/seo';
 import { Dashboard } from '@/features/matches/dashboard';
 import { getDataset } from '@/services/football';
@@ -44,7 +45,8 @@ export default async function Matches({ searchParams }: { searchParams: Promise<
     matches: selection.matches,
   };
   return (
-    <Dashboard
+    <>
+      <Dashboard
       key={JSON.stringify(q)}
       full
       data={view}
@@ -54,6 +56,12 @@ export default async function Matches({ searchParams }: { searchParams: Promise<
       initialStatus={selection.status}
       pagination={{ total: selection.total, page: selection.page, pages: selection.pages }}
       upcomingMatches={upcomingSelection(data)}
-    />
+      />
+      <p className="page data-note">
+        <Link className="text-link" href="/guides-football/treve-hivernale-football-2026-2027-dates-reprise-ligue-1-europe">
+          Dates de la trêve hivernale et reprise des championnats →
+        </Link>
+      </p>
+    </>
   );
 }

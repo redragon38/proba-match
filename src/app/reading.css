@@ -91,6 +91,26 @@
   padding: 0.2rem 0 1rem;
   border-bottom: 1px solid var(--line);
 }
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+.reading-term table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.reading-term th,
+.reading-term td {
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.reading-term th {
+  background: var(--surface-muted, var(--surface));
+  font-weight: 700;
+}
 .editorial-context {
   line-height: 1.7;
 }

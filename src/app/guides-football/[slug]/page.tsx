@@ -31,6 +31,7 @@ export default async function FootballGuidePage(props: Props) {
   const related = relatedFootballGuides(guide.slug);
   const sources = [guide.source, ...(guide.additionalSources ?? [])];
   const faq = 'faq' in guide && Array.isArray(guide.faq) ? guide.faq : [];
+  const table = 'table' in guide ? guide.table : undefined;
   const publishedAt = 'publishedAt' in guide ? guide.publishedAt : undefined;
   const updatedAt = 'updatedAt' in guide ? guide.updatedAt : publishedAt;
   const publisher = {
@@ -81,7 +82,23 @@ export default async function FootballGuidePage(props: Props) {
           Par <Link href="/a-propos">Proba Match</Link>
         </p>
         <p className="intro-text">{guide.intro}</p>
+        {updatedAt && <p className="data-note">Mis à jour le 8 décembre 2026 · Vérifié avec les calendriers officiels.</p>}
       </header>
+      {table && (
+        <section className="reading-term" id="dates-cles">
+          <h2>{table.caption}</h2>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>{table.columns.map((column) => <th key={column}>{column}</th>)}</tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {guide.sections.length >= 3 && (
         <nav className="article-contents" aria-label="Sommaire de l’article">
           <ul>
@@ -94,7 +111,7 @@ export default async function FootballGuidePage(props: Props) {
         </nav>
       )}
       {guide.sections.map((section, index) => (
-        <section className="reading-term" id={`section-${index + 1}`} key={section.heading}>
+        <section className="reading-term" id={'id' in section && section.id ? section.id : `section-${index + 1}`} key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
