@@ -11,6 +11,11 @@ import {
 import { absoluteUrl, seoMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
+type GuideTable = {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+};
 
 async function readGuide({ params }: Props) {
   const { slug } = await params;
@@ -31,7 +36,7 @@ export default async function FootballGuidePage(props: Props) {
   const related = relatedFootballGuides(guide.slug);
   const sources = [guide.source, ...(guide.additionalSources ?? [])];
   const faq = 'faq' in guide && Array.isArray(guide.faq) ? guide.faq : [];
-  const table = 'table' in guide ? guide.table : undefined;
+  const table: GuideTable | undefined = 'table' in guide ? (guide.table as GuideTable) : undefined;
   const publishedAt = 'publishedAt' in guide ? guide.publishedAt : undefined;
   const updatedAt = 'updatedAt' in guide ? guide.updatedAt : publishedAt;
   const publisher = {
