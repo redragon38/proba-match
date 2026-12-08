@@ -30,6 +30,9 @@ export default async function FootballGuidePage(props: Props) {
   const href = footballGuidePath(guide.slug);
   const related = relatedFootballGuides(guide.slug);
   const sources = [guide.source, ...(guide.additionalSources ?? [])];
+  const faq = 'faq' in guide && Array.isArray(guide.faq) ? guide.faq : [];
+  const publishedAt = 'publishedAt' in guide ? guide.publishedAt : undefined;
+  const updatedAt = 'updatedAt' in guide ? guide.updatedAt : publishedAt;
   const publisher = {
     '@type': 'Organization',
     name: 'Proba Match',
@@ -55,8 +58,23 @@ export default async function FootballGuidePage(props: Props) {
           citation: sources.map((source) => source.url),
           author: publisher,
           publisher,
+          ...(publishedAt ? { datePublished: publishedAt } : {}),
+          ...(updatedAt ? { dateModified: updatedAt } : {}),
         }}
       />
+      {faq.length > 0 && (
+        <JsonLd
+          value={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          }}
+        />
+      )}
       <header>
         <h1>{guide.title}</h1>
         <p>
@@ -83,6 +101,17 @@ export default async function FootballGuidePage(props: Props) {
           ))}
         </section>
       ))}
+      {faq.length > 0 && (
+        <section className="reading-term" id="faq">
+          <h2>FAQ sur la trêve hivernale de football</h2>
+          {faq.map((item) => (
+            <div key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </div>
+          ))}
+        </section>
+      )}
       <div className="article-source">
         <strong>{sources.length === 1 ? 'Source' : 'Sources'}</strong>
         <ul>
