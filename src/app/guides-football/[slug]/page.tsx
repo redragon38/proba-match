@@ -116,7 +116,7 @@ export default async function FootballGuidePage(props: Props) {
         </nav>
       )}
       {guide.sections.map((section, index) => (
-        <section className="reading-term" id={'id' in section && section.id ? section.id : `section-${index + 1}`} key={section.heading}>
+        <section className="reading-term" id={'id' in section && typeof section.id === 'string' ? section.id : `section-${index + 1}`} key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
