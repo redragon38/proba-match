@@ -135,7 +135,7 @@ export default async function FootballGuidePage(props: Props) {
         </section>
       ))}
       {faq.length > 0 && (
-        <section className="reading-term" id="faq">
+        <section className="reading-term" id="questions">
           <h2>Questions fréquentes sur cet article</h2>
           {faq.map((item) => (
             <div key={item.question}>

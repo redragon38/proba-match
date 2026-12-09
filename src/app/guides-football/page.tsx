@@ -6,6 +6,21 @@ import { publicMetadata } from '@/lib/seo';
 export const metadata = publicMetadata(footballGuidesPath);
 const latestFirstGuides = [...footballGuides].reverse();
 
+function guideDateValue(guide: (typeof footballGuides)[number]) {
+  return 'updatedAt' in guide && typeof guide.updatedAt === 'string'
+    ? guide.updatedAt
+    : 'publishedAt' in guide && typeof guide.publishedAt === 'string'
+      ? guide.publishedAt
+      : undefined;
+}
+
+function guideDateLabel(guide: (typeof footballGuides)[number]) {
+  const value = guideDateValue(guide);
+  return value
+    ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`))
+    : undefined;
+}
+
 const topics = [
   { topic: 'competitions', heading: 'Actualité des compétitions' },
   { topic: 'regles', heading: 'Règles et arbitrage' },
@@ -42,6 +57,7 @@ export default function FootballGuidesPage() {
                 >
                   <h3>{guide.title}</h3>
                   <p>{guide.description}</p>
+                  {guideDateLabel(guide) && <time dateTime={guideDateValue(guide)} className="data-note">Mis à jour le {guideDateLabel(guide)}</time>}
                 </Link>
               ))}
           </div>
