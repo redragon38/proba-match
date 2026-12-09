@@ -35,7 +35,17 @@ async function readGuide({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const guide = await readGuide(props);
   const metadata = seoMetadata(footballGuidePath(guide.slug), guide.title, guide.description, true);
-  return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const } };
+  const publishedAt = 'publishedAt' in guide && typeof guide.publishedAt === 'string' ? guide.publishedAt : undefined;
+  const updatedAt = 'updatedAt' in guide && typeof guide.updatedAt === 'string' ? guide.updatedAt : publishedAt;
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: 'article' as const,
+      ...(publishedAt ? { publishedTime: publishedAt } : {}),
+      ...(updatedAt ? { modifiedTime: updatedAt } : {}),
+    },
+  };
 }
 
 export default async function FootballGuidePage(props: Props) {

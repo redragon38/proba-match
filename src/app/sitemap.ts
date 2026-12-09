@@ -10,6 +10,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (isPreviewDeployment()) return [];
   const data = process.env.DATABASE_URL ? await getDataset() : undefined;
   const modifications = data && contentModificationIndex(data);
+  const latestGuideDate = footballGuides.reduce<string | undefined>((latest, entry) => {
+    const value = 'updatedAt' in entry && typeof entry.updatedAt === 'string'
+      ? entry.updatedAt
+      : 'publishedAt' in entry && typeof entry.publishedAt === 'string'
+        ? entry.publishedAt
+        : undefined;
+    return value && (!latest || value > latest) ? value : latest;
+  }, undefined);
   // Match updatedAt can be refreshed by a sync without any significant content change.
   // Omit that date until a dedicated content-change timestamp exists.
   return (data ? indexablePaths(data) : editorialPaths).map((path) => {
@@ -23,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? guide.publishedAt
         : undefined;
     const modified = isGuide
-      ? guideDate
+      ? guideDate ?? (path === footballGuidesPath ? latestGuideDate : undefined)
       : editorialPaths.includes(path)
         ? editorialReviewDate(path)
         : modifications?.get(path);
