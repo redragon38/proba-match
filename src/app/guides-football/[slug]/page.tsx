@@ -17,6 +17,14 @@ type GuideTable = {
   rows: string[][];
 };
 
+function formatGuideDate(value: string | undefined) {
+  if (!value) return undefined;
+  const date = new Date(`${value}T12:00:00Z`);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+}
+
 async function readGuide({ params }: Props) {
   const { slug } = await params;
   const guide = footballGuides.find((entry) => entry.slug === slug);
@@ -39,6 +47,7 @@ export default async function FootballGuidePage(props: Props) {
   const table: GuideTable | undefined = 'table' in guide ? (guide.table as GuideTable) : undefined;
   const publishedAt = 'publishedAt' in guide ? guide.publishedAt : undefined;
   const updatedAt = 'updatedAt' in guide ? guide.updatedAt : publishedAt;
+  const displayUpdatedAt = formatGuideDate(typeof updatedAt === 'string' ? updatedAt : undefined);
   const publisher = {
     '@type': 'Organization',
     name: 'Proba Match',
@@ -56,11 +65,13 @@ export default async function FootballGuidePage(props: Props) {
       <JsonLd
         value={{
           '@context': 'https://schema.org',
-          '@type': 'Article',
+          '@type': publishedAt ? 'NewsArticle' : 'Article',
           headline: guide.title,
           description: guide.description,
           inLanguage: 'fr',
           mainEntityOfPage: absoluteUrl(href),
+          image: [absoluteUrl('/opengraph-image')],
+          articleSection: guide.topic,
           citation: sources.map((source) => source.url),
           author: publisher,
           publisher,
@@ -87,7 +98,7 @@ export default async function FootballGuidePage(props: Props) {
           Par <Link href="/a-propos">Proba Match</Link>
         </p>
         <p className="intro-text">{guide.intro}</p>
-        {updatedAt && <p className="data-note">Mis à jour le 8 décembre 2026 · Vérifié avec les calendriers officiels.</p>}
+        {displayUpdatedAt && <p className="data-note">Mis à jour le {displayUpdatedAt} · Sources indiquées sur cette page.</p>}
       </header>
       {table && (
         <section className="reading-term" id="dates-cles">
@@ -125,7 +136,7 @@ export default async function FootballGuidePage(props: Props) {
       ))}
       {faq.length > 0 && (
         <section className="reading-term" id="faq">
-          <h2>FAQ sur la trêve hivernale de football</h2>
+          <h2>Questions fréquentes sur cet article</h2>
           {faq.map((item) => (
             <div key={item.question}>
               <h3>{item.question}</h3>
