@@ -4887,5 +4887,90 @@
       "toulouse-psg-0-2-ferran-torres-decembre-2026",
       "bayern-paderborn-1-0-ulreich-olise-decembre-2026"
     ]
+  },
+  {
+    "slug": "barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026",
+    "topic": "competitions",
+    "title": "Barcelone 2–1 Manchester City : le Barça s’impose au terme d’un choc européen",
+    "description": "Le FC Barcelone a battu Manchester City 2–1 le 8 décembre 2026 en Ligue des champions, avec des buts de Fermín López et Raphinha contre une réalisation d’Erling Haaland.",
+    "intro": "Le FC Barcelone a remporté son duel face à Manchester City (2–1), mardi 8 décembre 2026, lors de la sixième journée de la phase de ligue de la Ligue des champions. Le succès catalan s’est construit grâce à Fermín López et Raphinha, malgré l’égalisation d’Erling Haaland.",
+    "sections": [
+      { "heading": "Fermín López lance le Barça", "paragraphs": ["Fermín López a ouvert le score à la 34e minute, permettant au FC Barcelone de mener 1–0 à la pause."] },
+      { "heading": "Haaland égalise, Raphinha répond", "paragraphs": ["Erling Haaland a égalisé à la 73e minute, mais Raphinha a redonné l’avantage au Barça cinq minutes plus tard. Barcelone conserve ainsi les trois points dans ce choc de la Ligue des champions."] },
+      { "heading": "Les chiffres du match", "paragraphs": ["Le FC Barcelone a terminé avec 54 % de possession, 16 tirs et 6 tentatives cadrées. Manchester City a enregistré 8 tirs, dont 3 cadrés, selon le rapport officiel de l’UEFA."] }
+    ],
+    "source": { "label": "UEFA, rapport officiel FC Barcelone–Manchester City", "url": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf" },
+    "additionalSources": [{ "label": "UEFA, résultats de la sixième journée", "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/" }],
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "related": ["bayern-slavia-5-3-ligue-champions-8-decembre-2026", "aston-villa-psg-1-1-ligue-champions-8-decembre-2026"]
+  },
+  {
+    "slug": "bayern-slavia-5-3-ligue-champions-8-decembre-2026",
+    "topic": "competitions",
+    "title": "Bayern Munich 3–5 Slavia Prague : le Slavia crée la surprise en Ligue des champions",
+    "description": "Le Slavia Prague a signé une victoire spectaculaire 5–3 sur la pelouse du Bayern Munich le 8 décembre 2026 en Ligue des champions.",
+    "intro": "Le Slavia Prague a réalisé l’une des performances marquantes de la sixième journée de Ligue des champions en s’imposant 5–3 chez le Bayern Munich, mardi 8 décembre 2026. Le club tchèque décroche également sa première victoire à l’extérieur dans la phase principale de la compétition.",
+    "sections": [
+      { "heading": "Un succès à huit buts", "paragraphs": ["Le Bayern Munich et le Slavia Prague ont livré une rencontre très offensive conclue sur le score de 5–3. Le Slavia a pris le dessus dans un match où les deux équipes ont trouvé plusieurs fois le chemin des filets."] },
+      { "heading": "David Jurásek désigné meilleur joueur", "paragraphs": ["L’observateur technique de l’UEFA a désigné David Jurásek comme joueur du match. Cette distinction accompagne la victoire historique du Slavia Prague en déplacement."] },
+      { "heading": "Une soirée importante pour le Slavia", "paragraphs": ["Avec ce résultat, le Slavia Prague ajoute une victoire de référence à sa campagne européenne. Le Bayern devra analyser une défaite inhabituelle à domicile après huit buts encaissés dans cette affiche."] }
+    ],
+    "source": { "label": "UEFA, résumé officiel de la sixième journée", "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-highlights-and-round-up-slavia-praha-stun-/" },
+    "additionalSources": [{ "label": "UEFA, résultats de la phase de ligue", "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/" }],
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "related": ["barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026", "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026"]
+  },
+  {
+    "slug": "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026",
+    "topic": "competitions",
+    "title": "AEK Athènes 3–3 Galatasaray : un nul fou avec une égalisation à la 92e minute",
+    "description": "L’AEK Athènes et Galatasaray se sont quittés sur un spectaculaire 3–3 le 8 décembre 2026, avec une égalisation de Zini dans le temps additionnel.",
+    "intro": "L’AEK Athènes a arraché un nul 3–3 contre Galatasaray, mardi 8 décembre 2026, en Ligue des champions. Menacé par une quatrième victoire consécutive du club turc, le club grec a égalisé à la 92e minute grâce à Zini.",
+    "sections": [
+      { "heading": "Zini sauve l’AEK dans le temps additionnel", "paragraphs": ["Zini a inscrit le but de l’égalisation à la 92e minute après une action initiée par Luka Jović. Cette réalisation tardive a permis à l’AEK Athènes de partager les points."] },
+      { "heading": "Une fin de match très tendue", "paragraphs": ["La fin de rencontre a été marquée par plusieurs expulsions dans le temps additionnel. L’UEFA a également désigné Zini comme joueur du match pour son doublé et son impact dans le résultat final."] },
+      { "heading": "Deux équipes toujours dans la course", "paragraphs": ["Ce match nul permet aux deux équipes de prendre un point avant les deux dernières journées de la phase de ligue. La lutte pour la qualification reste donc ouverte."] }
+    ],
+    "source": { "label": "UEFA, compte rendu AEK Athènes–Galatasaray", "url": "https://www.uefa.com/uefachampionsleague/match/2049650--aek-athens-vs-galatasaray/" },
+    "additionalSources": [{ "label": "UEFA, calendrier et résultats de la phase de ligue", "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/" }],
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "related": ["aston-villa-psg-1-1-ligue-champions-8-decembre-2026", "barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026"]
+  },
+  {
+    "slug": "aston-villa-psg-1-1-ligue-champions-8-decembre-2026",
+    "topic": "competitions",
+    "title": "Aston Villa 1–1 PSG : Paris ramène un point de Villa Park",
+    "description": "Le Paris Saint-Germain a fait match nul 1–1 contre Aston Villa le 8 décembre 2026 en Ligue des champions, avec John McGinn élu joueur du match.",
+    "intro": "Le Paris Saint-Germain a obtenu un nul 1–1 sur le terrain d’Aston Villa, mardi 8 décembre 2026, lors de la sixième journée de la phase de ligue de la Ligue des champions. Cette rencontre a opposé le tenant français à une équipe anglaise solide à domicile.",
+    "sections": [
+      { "heading": "Un partage des points à Birmingham", "paragraphs": ["Aston Villa et le Paris Saint-Germain se sont séparés sur un score de 1–1. Les deux équipes prennent un point dans une phase de ligue où chaque résultat pèse dans la course au classement."] },
+      { "heading": "John McGinn récompensé", "paragraphs": ["John McGinn a été désigné joueur du match par le groupe d’observateurs techniques de l’UEFA. Sa performance a été l’un des faits marquants de la soirée à Villa Park."] },
+      { "heading": "Un résultat à replacer dans le calendrier européen", "paragraphs": ["Ce nul intervient lors de la sixième journée, alors que le PSG doit encore gérer les dernières rencontres de la phase de ligue. Aston Villa conserve également des objectifs importants pour la suite de son parcours européen."] }
+    ],
+    "source": { "label": "UEFA, joueur du match de la sixième journée", "url": "https://www.uefa.com/uefachampionsleague/news/02a9-218b8766a6ce-03f12a507d5c-1000--every-2026-27-champions-league-player-of-the-match/" },
+    "additionalSources": [{ "label": "UEFA, présentation et résultats du match", "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2239d309b6b-a7b1354393e4-1000--champions-league-matchday-6-aston-villa-vs-paris-saint-ger/" }],
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "related": ["barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026", "bayern-slavia-5-3-ligue-champions-8-decembre-2026"]
+  },
+  {
+    "slug": "resultats-ligue-champions-8-decembre-2026-journee-6",
+    "topic": "competitions",
+    "title": "Ligue des champions : les résultats marquants du mardi 8 décembre 2026",
+    "description": "Barcelone, Slavia Prague, AEK Athènes et le PSG ont animé la sixième journée de la Ligue des champions le mardi 8 décembre 2026.",
+    "intro": "La sixième journée de la phase de ligue de la Ligue des champions a offert une soirée riche en buts, mardi 8 décembre 2026. Neuf rencontres étaient au programme, avec notamment la victoire du FC Barcelone contre Manchester City et le festival du Slavia Prague à Munich.",
+    "sections": [
+      { "heading": "Les principaux résultats de la soirée", "paragraphs": ["Barcelone a battu Manchester City 2–1, le Slavia Prague a surpris le Bayern Munich 5–3, Aston Villa et le PSG ont fait 1–1, tandis que l’AEK Athènes et Galatasaray ont livré un spectaculaire 3–3. Naples a également dominé le Club Bruges 2–1."] },
+      { "heading": "Le Barça prend le dessus sur City", "paragraphs": ["Le FC Barcelone s’est imposé grâce à Fermín López et Raphinha, malgré le but d’Erling Haaland. Ce résultat fait partie des affiches les plus importantes de la journée et place le club catalan dans une position favorable."] },
+      { "heading": "Une journée très prolifique", "paragraphs": ["La soirée a été marquée par plusieurs rencontres à buts, dont Bayern–Slavia et AEK–Galatasaray. Les résultats complets et le classement doivent être consultés sur les pages officielles de la compétition, car la phase de ligue se poursuit jusqu’en janvier."] }
+    ],
+    "source": { "label": "UEFA, résultats officiels de la sixième journée", "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/" },
+    "additionalSources": [{ "label": "UEFA, résumé de la soirée", "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-highlights-and-round-up-slavia-praha-stun-/" }],
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "related": ["barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026", "bayern-slavia-5-3-ligue-champions-8-decembre-2026", "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026"]
   }
 ]
