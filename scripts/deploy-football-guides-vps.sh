@@ -29,6 +29,12 @@ replace_app() {
   "${compose[@]}" up -d --no-deps --no-build --force-recreate app
 }
 
+invalidate_page_cache() {
+  # HTML responses can outlive an app replacement. Purge only the page cache;
+  # immutable static assets remain warm and are safe to keep.
+  "${compose[@]}" exec -T cache sh -c 'find /var/cache/nginx/pages -type f -delete'
+}
+
 check_origin() {
   "${compose[@]}" exec -T app node - "$guide_slugs" <<'NODE'
 const assert = require('node:assert/strict');
@@ -93,6 +99,7 @@ NODE
 
 docker tag "$candidate" "$image"
 if replace_app; then
+  invalidate_page_cache
   for attempt in {1..15}; do
     if check_origin; then
       printf 'Version %s déployée, accueil, installation mobile, guides et sitemap vérifiés sur le conteneur.\n' "$revision"
