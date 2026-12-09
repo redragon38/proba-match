@@ -22,7 +22,10 @@ import './mobile.css';
 
 export const dynamic = 'force-dynamic';
 
-export const viewport: Viewport = { viewportFit: 'cover' };
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: '#0d1712',
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getShellData();
@@ -31,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteOrigin()),
     verification: searchVerification(),
     appleWebApp: { capable: true, title: 'Proba Match' },
+    formatDetection: { telephone: false },
     title: {
       default: 'Proba Match — Le football, éclairé par les données',
       template: '%s | Proba Match',
