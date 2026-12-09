@@ -85,11 +85,12 @@ it('computes the next UTC slot at day and year boundaries', async () => {
 });
 it('keeps monitoring budgets aligned with the unchanged deployed cron schedules', () => {
   const cron = readFileSync('ops/vps-crontab', 'utf8').split('\n');
-  expect(cron.find((line) => line.endsWith('/api/cron/realtime'))).toMatch(/^\*\/5 \* \* \* \* /);
-  expect(cron.find((line) => line.endsWith('/api/cron/openfootball'))).toMatch(
+  const cronLine = (path: string) => cron.find((line) => line.trimEnd().endsWith(path));
+  expect(cronLine('/api/cron/realtime')).toMatch(/^\*\/5 \* \* \* \* /);
+  expect(cronLine('/api/cron/openfootball')).toMatch(
     /^15 \*\/6 \* \* \* /,
   );
-  expect(cron.find((line) => line.endsWith('/api/cron/live'))).toMatch(/^15 7 \* \* \* /);
+  expect(cronLine('/api/cron/live')).toMatch(/^15 7 \* \* \* /);
   expect(footballSchedulerPolicy()).toMatchObject({
     sourceMaxAgeMs: 7 * 3600000,
     adminSourceMaxAgeMs: 7 * 3600000,

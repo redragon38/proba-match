@@ -89,7 +89,6 @@ export default async function Page({
           m.season,
         ).filter((row) => row.teamId === m.homeId || row.teamId === m.awayId)
       : [];
-  const now = Date.now();
   const calendarOrder = (row: typeof m) =>
     matchDateKey(row) + (row.kickoffKnown === false ? '' : new Date(row.kickoff).toISOString());
   const upcoming =
@@ -100,7 +99,7 @@ export default async function Page({
               (row) =>
                 row.id !== m.id &&
                 (row.homeId === teamId || row.awayId === teamId) &&
-                isUpcoming(row, now) &&
+                isUpcoming(row) &&
                 Boolean(matchDateLabel(row)) &&
                 (row.kickoffKnown === false || Number.isFinite(Date.parse(row.kickoff))) &&
                 (row.kickoffKnown === false || m.kickoffKnown === false

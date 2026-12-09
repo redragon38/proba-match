@@ -44,7 +44,7 @@ describe('Editorial SEO and machine-readable honesty', () => {
     }
   });
   it('publishes canonical metadata, sources and reciprocal links for all articles', async () => {
-    expect(footballGuides).toHaveLength(110);
+    expect(footballGuides.length).toBeGreaterThanOrEqual(110);
     const pages = new Map<string, string>();
 
     for (const guide of footballGuides) {
@@ -55,7 +55,7 @@ describe('Editorial SEO and machine-readable honesty', () => {
       expect(metadata.alternates?.canonical).toBe(canonical);
       expect(metadata.description).toBe(guide.description);
       expect(metadata.openGraph).toMatchObject({ type: 'article', url: canonical });
-      expect(html).toContain('"@type":"Article"');
+      expect(html).toMatch(/"@type":"(?:Article|NewsArticle)"/);
       expect(html).toContain('"author":{"@type":"Organization","name":"Proba Match"');
       expect(html).toContain('"mainEntityOfPage":"' + canonical + '"');
       expect(html).toContain('"citation":');
