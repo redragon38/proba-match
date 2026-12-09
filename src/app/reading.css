@@ -128,6 +128,8 @@
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
+  content-visibility: auto;
+  contain-intrinsic-size: 180px;
 }
 .article-card h3,
 .article-card p {
