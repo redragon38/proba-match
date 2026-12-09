@@ -7,10 +7,11 @@ export const metadata = publicMetadata(footballGuidesPath);
 const latestFirstGuides = [...footballGuides].reverse();
 
 function guideDateValue(guide: (typeof footballGuides)[number]) {
-  return 'updatedAt' in guide && typeof guide.updatedAt === 'string'
-    ? guide.updatedAt
-    : 'publishedAt' in guide && typeof guide.publishedAt === 'string'
-      ? guide.publishedAt
+  const datedGuide = guide as { updatedAt?: unknown; publishedAt?: unknown };
+  return typeof datedGuide.updatedAt === 'string'
+    ? datedGuide.updatedAt
+    : typeof datedGuide.publishedAt === 'string'
+      ? datedGuide.publishedAt
       : undefined;
 }
 

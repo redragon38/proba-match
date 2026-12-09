@@ -11,10 +11,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = process.env.DATABASE_URL ? await getDataset() : undefined;
   const modifications = data && contentModificationIndex(data);
   const latestGuideDate = footballGuides.reduce<string | undefined>((latest, entry) => {
-    const value = 'updatedAt' in entry && typeof entry.updatedAt === 'string'
-      ? entry.updatedAt
-      : 'publishedAt' in entry && typeof entry.publishedAt === 'string'
-        ? entry.publishedAt
+    const datedEntry = entry as { updatedAt?: unknown; publishedAt?: unknown };
+    const value = typeof datedEntry.updatedAt === 'string'
+      ? datedEntry.updatedAt
+      : typeof datedEntry.publishedAt === 'string'
+        ? datedEntry.publishedAt
         : undefined;
     return value && (!latest || value > latest) ? value : latest;
   }, undefined);
@@ -25,10 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const guide = isGuide && path !== footballGuidesPath
       ? footballGuides.find((entry) => footballGuidePath(entry.slug) === path)
       : undefined;
-    const guideDate = guide && 'updatedAt' in guide && typeof guide.updatedAt === 'string'
-      ? guide.updatedAt
-      : guide && 'publishedAt' in guide && typeof guide.publishedAt === 'string'
-        ? guide.publishedAt
+    const datedGuide = guide as { updatedAt?: unknown; publishedAt?: unknown } | undefined;
+    const guideDate = typeof datedGuide?.updatedAt === 'string'
+      ? datedGuide.updatedAt
+      : typeof datedGuide?.publishedAt === 'string'
+        ? datedGuide.publishedAt
         : undefined;
     const modified = isGuide
       ? guideDate ?? (path === footballGuidesPath ? latestGuideDate : undefined)
