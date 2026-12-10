@@ -343,6 +343,7 @@ export function Shell({
               <Link href="/comprendre-probabilites">Comprendre les probabilités</Link>
               <Link href="/lexique-football">Lexique football</Link>
               <Link href="/guides-football">Guides du football</Link>
+              <a href="/rss.xml">Flux RSS des articles</a>
               <Link href="/sources-donnees">Sources des données</Link>
               <Link href="/confidentialite">Confidentialité</Link>
               <Link href="/cookies">Cookies</Link>

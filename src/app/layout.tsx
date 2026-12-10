@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(siteOrigin()),
+    alternates: { types: { 'application/rss+xml': absoluteUrl('/rss.xml') } },
     verification: searchVerification(),
     appleWebApp: { capable: true, title: 'Proba Match' },
     formatDetection: { telephone: false },
