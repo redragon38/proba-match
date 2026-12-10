@@ -17,6 +17,9 @@ fi
 container=$("${compose[@]}" ps -q app)
 previous=$(docker inspect --format '{{.Image}}' "$container")
 image=$(docker inspect --format '{{.Config.Image}}' "$container")
+worker_container=$("${compose[@]}" ps -q worker)
+previous_worker=$(docker inspect --format '{{.Image}}' "$worker_container")
+worker_image=$(docker inspect --format '{{.Config.Image}}' "$worker_container")
 candidate="proba-match-guides:${revision:0:12}"
 build_dir=$(mktemp -d)
 trap 'rm -rf -- "$build_dir"' EXIT
@@ -26,7 +29,7 @@ guide_slugs=$(sed -n 's/^    "slug": "\([a-z0-9-]*\)",$/\1/p' "$build_dir/conten
 docker build --target runner --tag "$candidate" "$build_dir"
 
 replace_app() {
-  "${compose[@]}" up -d --no-deps --no-build --force-recreate app
+  "${compose[@]}" up -d --no-deps --no-build --force-recreate app worker
 }
 
 invalidate_page_cache() {
@@ -111,6 +114,7 @@ NODE
 }
 
 docker tag "$candidate" "$image"
+docker tag "$candidate" "$worker_image"
 if replace_app; then
   invalidate_page_cache
   for attempt in {1..15}; do
@@ -123,5 +127,6 @@ if replace_app; then
 fi
 printf 'Contrôle de la nouvelle version en échec. Rétablissement de l’image précédente.\n' >&2
 docker tag "$previous" "$image"
+docker tag "$previous_worker" "$worker_image"
 replace_app
 exit 1
