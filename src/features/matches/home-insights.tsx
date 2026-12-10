@@ -70,6 +70,15 @@ export async function HomeInsights({
           Lire le guide →
         </Link>
       </section>
+      <section className="card reading-entry" aria-labelledby="winter-break-title">
+        <div>
+          <h2 id="winter-break-title">Trêve hivernale : dates de reprise</h2>
+          <p>Les dates de pause et de reprise de la Ligue 1, de la Bundesliga et de la Premier League.</p>
+        </div>
+        <Link href="/guides-football/treve-hivernale-football-2026-2027-dates-reprise-ligue-1-europe" className="button">
+          Voir les dates →
+        </Link>
+      </section>
     </div>
   );
 }

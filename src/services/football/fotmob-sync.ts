@@ -23,6 +23,8 @@ function mergeStatistics(current: MatchStat[], advanced: MatchStat[]) {
 /** Enrich a small rotating batch. A match is accepted only when date, score and both teams agree. */
 export async function syncFotmobAdvancedDetails(limit = 3) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 5) throw new Error('INVALID_BATCH_LIMIT');
+  if (process.env.NODE_ENV === 'production' && process.env.FOTMOB_ENABLED !== 'true')
+    return { status: 'disabled', matches: 0, selected: 0, requests: 0, unmatched: 0, failures: 0 };
   return footballJob('fotmob-details', async () => {
     const data = await readLocalDataset();
     const provider = new FotmobProvider();

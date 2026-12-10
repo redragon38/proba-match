@@ -1,3 +1,4 @@
+import { footballGuidePath, footballGuides, footballGuidesPath } from './football-guides';
 import type { Metadata } from 'next';
 import type { Dataset, Match } from '@/types/football';
 import { isPreviewDeployment } from './deployment';
@@ -48,7 +49,7 @@ export function seoMetadata(
   index?: boolean,
 ): Metadata {
   return {
-    title,
+    title: title.endsWith(' | Proba Match') ? { absolute: title } : title,
     description,
     alternates: { canonical: absoluteUrl(path) },
     ...(isPreviewDeployment()
@@ -141,6 +142,10 @@ export const publicPages: Record<string, [string, string]> = {
     'Lexique football — probabilités, xG, Elo et statistiques',
     'Définitions simples de 28 termes football : 1N2, xG, xGOT, xA, PPDA, field tilt, xT et Elo. Méthodes de calcul et limites expliquées.',
   ],
+  [footballGuidesPath]: [
+    'Articles de football, actualité et arbitrage | Proba Match',
+    'Retrouvez les articles de Proba Match sur la Ligue 1, les coupes d’Europe, les sélections, les décisions d’arbitrage et l’analyse des matchs.',
+  ],
   '/sources-donnees': [
     'Sources des données football et limites de couverture',
     'Origine des résultats et statistiques Proba Match : OpenFootball, ESPN et enrichissement API-Football. Synchronisation, données manquantes et limites.',
@@ -149,13 +154,50 @@ export const publicPages: Record<string, [string, string]> = {
     'Comprendre les probabilités et statistiques football',
     'Probabilité 1N2, buts attendus, score le plus probable et confiance : des exemples simples pour lire les statistiques football sans fausse certitude.',
   ],
+  '/resultats-football': [
+    'Résultats de football — scores et fiches de matchs',
+    'Retrouvez les résultats de football disponibles, le contexte des compétitions et les informations publiées pour chaque rencontre sur Proba Match.',
+  ],
+  '/calendrier-football': [
+    'Calendrier football — matchs à venir et rencontres suivies',
+    'Consultez le calendrier football disponible par équipe et compétition, avec les statuts et la fraîcheur des données indiqués.',
+  ],
+  '/ligue-1': [
+    'Ligue 1 — résultats, calendrier et classement',
+    'Suivez la Ligue 1 avec les résultats, le calendrier, les classements et les fiches de matchs disponibles sur Proba Match.',
+  ],
+  '/ligue-des-champions': [
+    'Ligue des Champions — résultats, calendrier et analyses',
+    'Retrouvez les rencontres de Ligue des Champions disponibles, leur calendrier, leurs résultats et les analyses football de Proba Match.',
+  ],
+  '/statistiques-football': [
+    'Statistiques football — xG, possession, tirs et performances',
+    'Comprenez et comparez les statistiques football disponibles : buts, tirs, possession, xG, passes, duels et performances individuelles.',
+  ],
+  '/compositions-probables': [
+    'Compositions probables football — compositions officielles et équipes',
+    'Consultez les compositions disponibles avant et pendant les matchs en distinguant les informations probables des compositions officielles.',
+  ],
+  '/mercato-football': [
+    'Mercato football — transferts, rumeurs et informations vérifiées',
+    'Retrouvez les articles mercato avec une distinction claire entre transfert confirmé, intérêt rapporté et rumeur.',
+  ],
 };
 export const editorialPaths = [
+  footballGuidesPath,
+  ...footballGuides.map((guide) => footballGuidePath(guide.slug)),
   '/a-propos',
   '/methodologie',
   '/comprendre-probabilites',
   '/lexique-football',
   '/sources-donnees',
+  '/resultats-football',
+  '/calendrier-football',
+  '/ligue-1',
+  '/ligue-des-champions',
+  '/statistiques-football',
+  '/compositions-probables',
+  '/mercato-football',
 ];
 export function publicMetadata(path: string, index?: boolean) {
   const [title, description] = publicPages[path];
@@ -247,8 +289,14 @@ export function indexablePaths(data: Dataset): string[] {
   const counts = new Map<string, number>();
   const documented = documentedResultIds(data);
   const teamIds = new Set(data.teams.map((t) => t.id));
-  for (const match of data.matches)
+  const competitionIds = new Set(data.competitions.map((c) => c.id));
+  const competitionSeasons = new Map(data.competitions.map((c) => [c.id, new Set<number>()]));
+  const defaultSeasons = new Map(data.competitions.map((c) => [c.id, c.season]));
+  for (const match of data.matches) {
     for (const id of [match.homeId, match.awayId]) counts.set(id, (counts.get(id) ?? 0) + 1);
+    const season = match.season ?? defaultSeasons.get(match.competitionId);
+    if (season !== undefined) competitionSeasons.get(match.competitionId)?.add(season);
+  }
   const paths = Object.keys(publicPages).filter(
     (path) => path !== '/joueurs' || data.players.length > 0,
   );
@@ -266,15 +314,14 @@ export function indexablePaths(data: Dataset): string[] {
       paths.push(`${path}?page=${page}`);
   }
   paths.push(
+    ...footballGuides.map((guide) => footballGuidePath(guide.slug)),
     ...data.teams.filter((t) => (counts.get(t.id) ?? 0) >= 5).map((t) => `/equipe/${t.slug}`),
     ...data.players
       .filter((p) => playerIndexable(p.stats.appearances) && teamIds.has(p.teamId))
       .map((p) => `/joueur/${p.slug}`),
     ...data.competitions.flatMap((c) => {
-      const seasons = new Set(
-        data.matches.filter((m) => m.competitionId === c.id).map((m) => m.season ?? c.season),
-      );
-      if (!seasons.size) return [];
+      const seasons = competitionSeasons.get(c.id);
+      if (!seasons?.size) return [];
       return [
         ...(seasons.has(c.season) ? [`/competition/${c.slug}`] : []),
         ...[...seasons]
@@ -283,7 +330,12 @@ export function indexablePaths(data: Dataset): string[] {
           .map((year) => `/competition/${c.slug}?saison=${year}`),
       ];
     }),
-    ...data.matches.filter((m) => matchIndexable(m, documented)).map((m) => `/match/${m.slug}`),
+    ...data.matches
+      .filter((m) =>
+        teamIds.has(m.homeId) && teamIds.has(m.awayId) &&
+        competitionIds.has(m.competitionId) && matchIndexable(m, documented),
+      )
+      .map((m) => `/match/${m.slug}`),
   );
   return [...new Set(paths)];
 }

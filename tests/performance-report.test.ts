@@ -13,6 +13,9 @@ it('paginates on the server without changing global metrics, calibration or filt
     rows.slice(20, 40).map((r) => r.prediction.id),
   );
   expect(report.rows.every((r) => !r.prediction.inputArchive)).toBe(true);
+  expect(report.rows.map((r) => r.prediction.scores)).toEqual(
+    rows.slice(20, 40).map((r) => r.prediction.scores?.slice(0, 1)),
+  );
   expect(report.summary.stats).toEqual(metrics(rows));
   expect(report.summary.filteredCount).toBe(rows.length);
   expect(report.data.matches.length).toBeLessThanOrEqual(20);

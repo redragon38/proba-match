@@ -244,17 +244,25 @@
   color: var(--muted);
 }
 .match-stat-track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-column: 1 / -1;
+  gap: 4px;
   height: 6px;
+}
+.match-stat-track > div {
+  display: flex;
   overflow: hidden;
   border-radius: 8px;
   background: var(--line);
 }
-.match-stat-track span:first-child {
+.match-stat-track > div:first-child {
+  justify-content: flex-end;
+}
+.match-stat-track > div:first-child > span {
   background: #209478;
 }
-.match-stat-track span:last-child {
+.match-stat-track > div:last-child > span {
   background: #61798d;
 }
 .match-stat-help {
@@ -302,4 +310,57 @@
   .match-player-facts {
     max-width: 38%;
   }
+}
+
+.match-form-team {
+  border-top: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+.match-form-team summary {
+  min-height: 32px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.match-form-windows {
+  display: grid;
+  gap: 0.5rem;
+}
+.match-form-windows > div {
+  border-radius: 8px;
+  background: var(--surface-raised);
+  padding: 0.65rem;
+}
+.match-form-windows dt {
+  font-weight: 700;
+}
+.match-form-windows dd {
+  margin-inline-start: 0;
+  color: var(--muted);
+}
+
+.match-form-results {
+  list-style: none;
+  padding: 0;
+}
+.match-form-results li {
+  border-top: 1px solid var(--line);
+}
+.match-form-results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  min-height: 44px;
+  padding-block: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.match-form-results strong {
+  font-variant-numeric: tabular-nums;
+}
+.match-form-results small {
+  color: var(--muted);
+}
+.match-form-results a:hover span,
+.match-form-results a:focus-visible span {
+  text-decoration: underline;
 }

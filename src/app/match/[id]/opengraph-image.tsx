@@ -1,10 +1,12 @@
 import { ImageResponse } from 'next/og';
 import { getDataset } from '@/services/football';
 import { getPredictions } from '@/services/predictions';
-import { absoluteUrl } from '@/lib/seo';
+import { matchDateLabel } from '@/lib/match-facts';
+import { validResult } from '@/prediction-engine/availability';
+import { isUpcoming } from '@/services/football/match-selection';
 import { probabilityPercentages } from '@/lib/probability-format';
 
-export const alt = 'Analyse statistique avant-match — Proba Match';
+export const alt = 'Fiche de match — Proba Match';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const revalidate = 300;
@@ -18,12 +20,31 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const home = data.teams.find((team) => team.id === match.homeId)!;
   const away = data.teams.find((team) => team.id === match.awayId)!;
   const competition = data.competitions.find((item) => item.id === match.competitionId);
-  const prediction = (await getPredictions(data, new Set([match.id]), false))[match.id];
+  if (!home || !away)
+    return new ImageResponse(<div style={{ display: 'flex', padding: 80 }}>Proba Match</div>, size);
+  const prediction =
+    data.source !== 'demo' && isUpcoming(match)
+      ? (await getPredictions(data, new Set([match.id]), false))[match.id]
+      : undefined;
+  const score = validResult(match) ? `${match.homeScore} – ${match.awayScore}` : null;
+  const date = matchDateLabel(match) ?? 'Date à confirmer';
+  const status =
+    match.status === 'finished'
+      ? score
+        ? 'Résultat final'
+        : 'Score final indisponible'
+      : match.status === 'live'
+        ? 'Match en cours'
+        : match.status === 'postponed'
+          ? 'Match reporté'
+          : match.status === 'cancelled'
+            ? 'Match annulé'
+            : match.status === 'abandoned'
+              ? 'Match abandonné'
+              : 'Fiche de la rencontre';
   const percentages = prediction
     ? probabilityPercentages(prediction.home, prediction.draw, prediction.away)
     : null;
-  const logo = (team: typeof home) =>
-    team.logo ? (team.logo.startsWith('/') ? absoluteUrl(team.logo) : team.logo) : null;
   const badge = (team: typeof home) => (
     <div
       style={{
@@ -39,11 +60,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         overflow: 'hidden',
       }}
     >
-      {logo(team) ? (
-        <img src={logo(team)!} width="120" height="120" alt="" style={{ objectFit: 'contain' }} />
-      ) : (
-        team.short.slice(0, 3)
-      )}
+      {team.short.slice(0, 3)}
     </div>
   );
   return new ImageResponse(
@@ -95,7 +112,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             {home.name}
           </span>
         </div>
-        <span style={{ fontSize: 44, color: '#93a5a3' }}>–</span>
+        <span style={{ fontSize: 44, color: '#f5faf8', flexShrink: 0 }}>{score ?? '–'}</span>
         <div
           style={{
             display: 'flex',
@@ -123,9 +140,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           </span>
         </div>
       ) : (
-        <div style={{ display: 'flex', justifyContent: 'center', fontSize: 26 }}>
-          Fiche de la rencontre
-        </div>
+        <div style={{ display: 'flex', justifyContent: 'center', fontSize: 26 }}>{status}</div>
       )}
       <div
         style={{
@@ -136,11 +151,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           fontSize: 22,
         }}
       >
-        Estimation statistique ·{' '}
-        {new Date(match.kickoff).toLocaleDateString('fr-FR', {
-          dateStyle: 'long',
-          timeZone: 'Europe/Paris',
-        })}
+        {percentages ? `Estimations avant-match · ${date}` : date}
       </div>
     </div>,
     size,

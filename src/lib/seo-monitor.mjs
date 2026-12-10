@@ -12,6 +12,13 @@ export const monitorSeeds = [
   '/lexique-football',
   '/sources-donnees',
   '/comparateur/equipes',
+  '/resultats-football',
+  '/calendrier-football',
+  '/ligue-1',
+  '/ligue-des-champions',
+  '/statistiques-football',
+  '/compositions-probables',
+  '/mercato-football',
 ];
 
 const decode = (text = '') =>
@@ -135,6 +142,7 @@ export async function crawlSeo({
         durationMs: Math.round(performance.now() - started),
         redirected,
         robots: response.headers.get('x-robots-tag') ?? '',
+        contentType: response.headers.get('content-type') ?? '',
       };
     }
     throw new Error('REDIRECT_LOOP');
@@ -149,6 +157,15 @@ export async function crawlSeo({
       add('error', 'ROBOTS_SITEMAP', '/robots.txt', 'Canonical sitemap declaration missing');
   } catch {
     add('error', 'ROBOTS_UNREACHABLE', '/robots.txt');
+  }
+  try {
+    const response = await request('/rss.xml');
+    if (response.status !== 200 || !/application\/rss\+xml/i.test(response.contentType))
+      add('error', 'RSS_INVALID', '/rss.xml', { status: response.status, contentType: response.contentType });
+    if (!/<rss\b/i.test(response.html) || !/<item>/i.test(response.html))
+      add('error', 'RSS_EMPTY', '/rss.xml');
+  } catch {
+    add('error', 'RSS_UNREACHABLE', '/rss.xml');
   }
   const pendingMaps = ['/sitemap.xml'],
     visitedMaps = new Set();

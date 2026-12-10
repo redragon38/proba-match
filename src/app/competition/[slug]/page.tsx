@@ -1,3 +1,4 @@
+import { competitionSeasonPath } from '@/lib/competition-season';
 import { competitionSeason } from '@/lib/competition-season';
 import { competitionQuery, competitionAliasTarget, type QueryValue } from '@/lib/catalogue-query';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -6,6 +7,8 @@ import { competitionView } from '@/services/competition-view';
 import { getDataset } from '@/services/football';
 import { CompetitionProfile } from '@/features/profiles/competition-profile';
 import { getPredictions } from '@/services/predictions';
+import { JsonLd } from '@/components/json-ld';
+import { competitionStructuredData } from '@/lib/sports-structured-data';
 const aliases: Record<string, string> = {
   'ligue-1': '61',
   'premier-league': '39',
@@ -34,7 +37,7 @@ export async function generateMetadata({
       : c.season;
   const label = competitionSeason(c, season);
   return seoMetadata(
-    `/competition/${c.slug}${season !== c.season ? `?saison=${season}` : ''}`,
+    competitionSeasonPath(c, season),
     `${c.name} — saison ${label}, classement et calendrier`,
     `Saison ${label} de ${c.name} : classement, résultats et calendrier selon les données disponibles. La couverture du catalogue Proba Match peut être partielle.`,
     d.source !== 'demo' &&
@@ -58,13 +61,16 @@ export default async function Page({
   if (slug !== c.slug) permanentRedirect(competitionAliasTarget(c.slug, query));
   const view = competitionView(data, c, query);
   return (
-    <CompetitionProfile
-      view={view}
-      predictions={await getPredictions(
-        data,
-        new Set(view.matches.map((match) => match.id)),
-        false,
-      )}
-    />
+    <>
+      {data.source !== 'demo' && <JsonLd value={competitionStructuredData(c, view.currentSeason)} />}
+      <CompetitionProfile
+        view={view}
+        predictions={await getPredictions(
+          data,
+          new Set(view.matches.map((match) => match.id)),
+          false,
+        )}
+      />
+    </>
   );
 }

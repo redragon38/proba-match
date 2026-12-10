@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
 import type { Standing, Team } from '@/types/football';
 import { Empty, Form, TeamBadge } from '@/components/ui';
 export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[] }) {
@@ -15,17 +16,19 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
         <table>
           <thead>
             <tr>
-              <th>#</th>
-              <th>Équipe</th>
-              <th>MJ</th>
-              <th>G</th>
-              <th>N</th>
-              <th>P</th>
-              <th>BP</th>
-              <th>BC</th>
-              <th>Diff.</th>
-              <th>Pts</th>
-              <th>Forme</th>
+              <th scope="col">#</th>
+              <th scope="col">Équipe</th>
+              <th scope="col">MJ</th>
+              <th scope="col">G</th>
+              <th scope="col">N</th>
+              <th scope="col">P</th>
+              <th scope="col">BP</th>
+              <th scope="col">BC</th>
+              <th scope="col">Diff.</th>
+              <th scope="col" className="standing-points">
+                Pts
+              </th>
+              <th scope="col">Forme</th>
             </tr>
           </thead>
           <tbody>
@@ -38,7 +41,7 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
                       {r.position}
                     </span>
                   </td>
-                  <th>
+                  <th scope="row">
                     {team ? (
                       <Link href={`/equipe/${team.slug}`} className="table-team">
                         <TeamBadge team={team} size={25} />
@@ -58,7 +61,7 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
                     {r.scored - r.conceded > 0 ? '+' : ''}
                     {r.scored - r.conceded}
                   </td>
-                  <td>
+                  <td className="standing-points">
                     <b>{r.points}</b>
                   </td>
                   <td>
@@ -76,19 +79,23 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
           <span>Équipe</span>
           <span>MJ</span>
           <span>Pts</span>
+          <span aria-hidden="true" />
         </div>
         {rows.map((r) => {
           const team = teams.find((t) => t.id === r.teamId);
           return (
             <details className="standing-disclosure" key={r.teamId}>
-              <summary aria-label={'Détails du classement de ' + (team?.name ?? r.teamId)}>
-                <span className="table-rank">{r.position}</span>
+              <summary>
+                <span className={r.position <= 3 ? 'table-rank top' : 'table-rank'}>
+                  {r.position}
+                </span>
                 <span className="table-team">
                   {team && <TeamBadge team={team} size={24} />}
                   <strong>{team?.name ?? 'Équipe non disponible'}</strong>
                 </span>
                 <span>{r.played}</span>
-                <b>{r.points}</b>
+                <b className="standing-points">{r.points}</b>
+                <ChevronDown size={15} className="standing-chevron" aria-hidden="true" />
               </summary>
               <div className="standing-details">
                 <dl>

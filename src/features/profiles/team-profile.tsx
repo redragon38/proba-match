@@ -82,8 +82,12 @@ export function TeamProfile({
           <Form values={stats.form} />
         </div>
         <FavoriteButton id={`team:${team.id}`} label={team.name} />
-        <Link className="button secondary" href={`/equipe/${team.slug}/calendrier`} download>
-          Calendrier futur (.ics)
+        <Link
+          className="button secondary profile-calendar"
+          href={`/equipe/${team.slug}/calendrier`}
+          download
+        >
+          Ajouter le calendrier
         </Link>
       </div>
       {summary && <p className="match-fact-summary">{summary}</p>}

@@ -11,6 +11,8 @@ import { FotmobProvider, identifyFotmobFixture, type FotmobListedMatch } from '.
 
 /** Refresh only fixtures around the current match window: one listing request per UTC date. */
 export async function syncFotmobLive(now = new Date(), options: { catchUp?: boolean } = {}) {
+  if (process.env.NODE_ENV === 'production' && process.env.FOTMOB_ENABLED !== 'true')
+    return { status: 'disabled', matches: 0, selected: 0, requests: 0, unmatched: 0 };
   return footballJob('fotmob-live', async () => {
     const data = await readLocalDataset();
     const selected = fotmobLiveSelection(data, now, options.catchUp);

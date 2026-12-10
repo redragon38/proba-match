@@ -10,10 +10,12 @@ import {
   ChevronRight,
   CircleHelp,
   CircleDot,
+  Download,
   Globe2,
   Menu,
   Mail,
   Moon,
+  Newspaper,
   Search,
   Star,
   Sun,
@@ -31,6 +33,7 @@ const navigation = [
   { href: '/', label: 'Accueil', icon: Globe2 },
   { href: '/matchs', label: 'Tous les matchs', icon: CircleDot },
   { href: '/analyses', label: 'Analyses & prédictions', icon: Zap },
+  { href: '/guides-football', label: 'Articles', icon: Newspaper },
   { href: '/live', label: 'En direct', icon: Activity },
   { href: '/competitions', label: 'Compétitions', icon: Trophy },
   { href: '/classements', label: 'Classements', icon: Trophy },
@@ -38,8 +41,13 @@ const navigation = [
   { href: '/joueurs', label: 'Joueurs', icon: Users },
   { href: '/comparateur/equipes', label: 'Comparateur', icon: ArrowLeftRight },
   { href: '/favoris', label: 'Mes favoris', icon: Star },
+  { href: '/recherche', label: 'Recherche', icon: Search },
   { href: '/contact', label: 'Contact', icon: Mail },
 ];
+type InstallPrompt = Event & {
+  prompt: () => Promise<{ outcome: 'accepted' | 'dismissed' }>;
+};
+
 export function Shell({
   children,
   year,
@@ -53,7 +61,13 @@ export function Shell({
 }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(null);
+  const [installed, setInstalled] = useState(false);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const articlesActive =
+    pathname === '/guides-football' || pathname.startsWith('/guides-football/');
   const menuButton = useRef<HTMLButtonElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const sidebar = useRef<HTMLElement>(null);
   const [theme, setTheme] = usePreference('matchscore-theme', 'dark');
   const [density] = usePreference('matchscore-density', 'comfortable');
@@ -84,7 +98,7 @@ export function Shell({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenu(false);
-        menuButton.current?.focus();
+        (menuTrigger.current ?? menuButton.current)?.focus();
         return;
       }
       if (event.key === 'Tab') {
@@ -109,6 +123,48 @@ export function Shell({
       window.removeEventListener('keydown', onKey);
     };
   }, [menu]);
+  useEffect(() => {
+    const mode = window.matchMedia('(display-mode: standalone)');
+    const syncMode = () =>
+      setInstalled(
+        mode.matches || (navigator as Navigator & { standalone?: boolean }).standalone === true,
+      );
+    const capture = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPrompt);
+    };
+    const finish = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+      setShowInstallHelp(false);
+    };
+
+    syncMode();
+    mode.addEventListener('change', syncMode);
+    window.addEventListener('beforeinstallprompt', capture);
+    window.addEventListener('appinstalled', finish);
+    return () => {
+      mode.removeEventListener('change', syncMode);
+      window.removeEventListener('beforeinstallprompt', capture);
+      window.removeEventListener('appinstalled', finish);
+    };
+  }, []);
+
+  async function installApp() {
+    if (installPrompt) {
+      setInstallPrompt(null);
+      try {
+        const choice = await installPrompt.prompt();
+        if (choice.outcome === 'accepted') setShowInstallHelp(false);
+        return;
+      } catch {
+        setShowInstallHelp(true);
+      }
+    } else {
+      setShowInstallHelp((visible) => !visible);
+    }
+  }
+
   function toggleTheme() {
     const value = document.documentElement.dataset.theme !== 'dark';
     document.documentElement.dataset.theme = value ? 'dark' : 'light';
@@ -166,7 +222,10 @@ export function Shell({
           <button
             ref={menuButton}
             className="icon-button mobile-menu"
-            onClick={() => setMenu(!menu)}
+            onClick={(event) => {
+              menuTrigger.current = event.currentTarget;
+              setMenu(!menu);
+            }}
             aria-label={menu ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-controls="site-sidebar"
             aria-expanded={menu}
@@ -190,7 +249,7 @@ export function Shell({
               <Link
                 key={item.href}
                 onClick={() => setMenu(false)}
-                className={`side-link ${pathname === item.href ? 'active' : ''}`}
+                className={`side-link ${pathname === item.href || (item.href === '/guides-football' && pathname.startsWith('/guides-football/')) ? 'active' : ''}`}
                 aria-current={pathname === item.href ? 'page' : undefined}
                 href={item.href}
               >
@@ -202,6 +261,29 @@ export function Shell({
               </Link>
             ))}
           </nav>
+          {!installed && (
+            <div className="mobile-install">
+              <button
+                type="button"
+                className="side-link"
+                aria-expanded={showInstallHelp}
+                aria-controls="mobile-install-help"
+                onClick={() => void installApp()}
+              >
+                <Download size={18} />
+                Installer Proba Match
+              </button>
+              <div id="mobile-install-help" hidden={!showInstallHelp}>
+                <p>
+                  <strong>iPhone</strong> · Dans Safari, ouvre Partager, puis Sur l’écran d’accueil.
+                </p>
+                <p>
+                  <strong>Android</strong> · Dans Chrome, ouvre le menu ⋮, puis Ajouter à l’écran
+                  d’accueil ou Installer l’application.
+                </p>
+              </div>
+            </div>
+          )}
           <div className="sidebar-label leagues-label">
             À EXPLORER{' '}
             <Link href="/competitions" aria-label="Voir toutes les compétitions">
@@ -260,6 +342,8 @@ export function Shell({
               <Link href="/bilan-predictions">Bilan des prédictions</Link>
               <Link href="/comprendre-probabilites">Comprendre les probabilités</Link>
               <Link href="/lexique-football">Lexique football</Link>
+              <Link href="/guides-football">Guides du football</Link>
+              <a href="/rss.xml">Flux RSS des articles</a>
               <Link href="/sources-donnees">Sources des données</Link>
               <Link href="/confidentialite">Confidentialité</Link>
               <Link href="/cookies">Cookies</Link>
@@ -299,15 +383,18 @@ export function Shell({
           Direct {liveCount > 0 && <span className="mobile-live-count">{liveCount}</span>}
         </Link>
         <Link
-          href="/recherche"
+          href="/guides-football"
           onClick={() => setMenu(false)}
-          aria-current={pathname === '/recherche' ? 'page' : undefined}
+          aria-current={articlesActive ? 'page' : undefined}
         >
-          <Search size={20} />
-          Recherche
+          <Newspaper size={20} />
+          Articles
         </Link>
         <button
-          onClick={() => setMenu(!menu)}
+          onClick={(event) => {
+            menuTrigger.current = event.currentTarget;
+            setMenu(!menu);
+          }}
           aria-expanded={menu}
           aria-controls="site-sidebar"
           aria-label={menu ? 'Fermer le menu Plus' : 'Ouvrir le menu Plus'}

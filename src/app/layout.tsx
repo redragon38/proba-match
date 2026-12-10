@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Shell } from '@/components/shell';
 import { getShellData } from '@/services/football/shell';
 import { DataUpdates } from '@/components/data-updates';
@@ -22,12 +22,20 @@ import './mobile.css';
 
 export const dynamic = 'force-dynamic';
 
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: '#0d1712',
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getShellData();
 
   return {
     metadataBase: new URL(siteOrigin()),
+    alternates: { types: { 'application/rss+xml': absoluteUrl('/rss.xml') } },
     verification: searchVerification(),
+    appleWebApp: { capable: true, title: 'Proba Match' },
+    formatDetection: { telephone: false },
     title: {
       default: 'Proba Match — Le football, éclairé par les données',
       template: '%s | Proba Match',

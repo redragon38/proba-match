@@ -7,15 +7,68 @@ import {
   probabilityQuestions,
   probabilityFaqData,
 } from '@/lib/editorial';
-import { publicMetadata, searchVerification, matchIndexable, playerIndexable } from '@/lib/seo';
+import {
+  absoluteUrl,
+  editorialPaths,
+  publicMetadata,
+  searchVerification,
+  matchIndexable,
+  playerIndexable,
+} from '@/lib/seo';
 import { createDemoDataset } from '@/services/football/providers/mock';
 import { JsonLd } from '@/components/json-ld';
+import { footballGuidePath, footballGuides } from '@/lib/football-guides';
+import FootballGuidePage, {
+  generateMetadata as footballGuideMetadata,
+} from '@/app/guides-football/[slug]/page';
+import GuideIndex from '@/app/guides-football/page';
 import Glossary from '@/app/lexique-football/page';
 import Sources from '@/app/sources-donnees/page';
 import Guide from '@/app/comprendre-probabilites/page';
 
 describe('Editorial SEO and machine-readable honesty', () => {
   afterEach(() => vi.unstubAllEnvs());
+  it('lists every football guide with a distinct URL, source and valid related links', () => {
+    const html = renderToStaticMarkup(createElement(GuideIndex));
+    for (const field of ['slug', 'title', 'description'] as const) {
+      expect(new Set(footballGuides.map((guide) => guide[field])).size).toBe(footballGuides.length);
+    }
+    const slugs = new Set(footballGuides.map((guide) => guide.slug));
+    for (const guide of footballGuides) {
+      const path = footballGuidePath(guide.slug);
+      expect(html).toContain(`href="${path}"`);
+      expect(editorialPaths).toContain(path);
+      expect(new URL(guide.source.url).protocol).toBe('https:');
+      expect(guide.related).not.toContain(guide.slug);
+      expect(guide.related.every((slug) => slugs.has(slug))).toBe(true);
+    }
+  });
+  it('publishes canonical metadata, sources and reciprocal links for all articles', async () => {
+    expect(footballGuides.length).toBeGreaterThanOrEqual(110);
+    const pages = new Map<string, string>();
+
+    for (const guide of footballGuides) {
+      const props = { params: Promise.resolve({ slug: guide.slug }) };
+      const metadata = await footballGuideMetadata(props);
+      const html = renderToStaticMarkup(await FootballGuidePage(props));
+      const canonical = absoluteUrl(footballGuidePath(guide.slug));
+      expect(metadata.alternates?.canonical).toBe(canonical);
+      expect(metadata.description).toBe(guide.description);
+      expect(metadata.openGraph).toMatchObject({ type: 'article', url: canonical });
+      expect(html).toMatch(/"@type":"(?:Article|NewsArticle)"/);
+      expect(html).toContain('"author":{"@type":"Organization","name":"Proba Match"');
+      expect(html).toContain('"mainEntityOfPage":"' + canonical + '"');
+      expect(html).toContain('"citation":');
+      pages.set(guide.slug, html);
+    }
+
+    for (const guide of footballGuides) {
+      for (const related of guide.related) {
+        expect(pages.get(guide.slug)).toContain(`href="${footballGuidePath(related)}"`);
+        expect(pages.get(related)).toContain(`href="${footballGuidePath(guide.slug)}"`);
+      }
+    }
+  });
   it('keeps structured glossary descriptions present in the rendered server content', () => {
     const html = renderToStaticMarkup(createElement(Glossary)).replace(
       /<script[\s\S]*?<\/script>/g,

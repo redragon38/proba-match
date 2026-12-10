@@ -72,6 +72,26 @@ export function playerStructuredData(player: Player, team: Team | undefined) {
       : {}),
   };
 }
+
+export function competitionStructuredData(competition: Competition, season: number) {
+  const image = structuredImage(competition.logo);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SportsOrganization',
+    '@id': absoluteUrl(`/competition/${competition.slug}#competition`),
+    name: competition.name,
+    sport: 'Football',
+    url: absoluteUrl(`/competition/${competition.slug}`),
+    mainEntityOfPage: absoluteUrl(`/competition/${competition.slug}`),
+    ...(competition.country ? { location: { '@type': 'Country', name: competition.country } } : {}),
+    ...(image ? { logo: image } : {}),
+    memberOf: {
+      '@type': 'SportsSeason',
+      name: `${competition.name} ${season}`,
+      season: String(season),
+    },
+  };
+}
 export function matchStartDate(match: Match) {
   if (match.kickoffKnown === false) return isoDate(match.sourceDate);
   return isoDateTime(match.kickoff);
