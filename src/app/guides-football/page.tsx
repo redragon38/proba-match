@@ -36,6 +36,22 @@ export default function FootballGuidesPage() {
       <p className="intro-text">
         Actualité des clubs et des compétitions, décisions d’arbitrage et analyse des matchs.
       </p>
+      <section className="card padded article-pillar-links" aria-labelledby="guides-thematiques">
+        <h2 id="guides-thematiques">Guides thématiques football</h2>
+        <p>
+          Parcourez nos pages de référence pour retrouver rapidement les résultats, le calendrier,
+          les compétitions et les statistiques disponibles.
+        </p>
+        <nav className="internal-link-list" aria-label="Guides thématiques football">
+          <Link href="/resultats-football">Résultats de football</Link>
+          <Link href="/calendrier-football">Calendrier football</Link>
+          <Link href="/ligue-1">Ligue 1</Link>
+          <Link href="/ligue-des-champions">Ligue des Champions</Link>
+          <Link href="/statistiques-football">Statistiques football</Link>
+          <Link href="/compositions-probables">Compositions probables</Link>
+          <Link href="/mercato-football">Mercato football</Link>
+        </nav>
+      </section>
       <nav className="reading-toc article-topics" aria-label="Rubriques des articles">
         {topics.map(({ topic, heading }) => (
           <a key={topic} href={`#${topic}`}>
