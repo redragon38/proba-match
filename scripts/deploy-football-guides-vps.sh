@@ -62,6 +62,19 @@ const assert = require('node:assert/strict');
   }
   const index = await check('/guides-football');
   const sitemap = await check('/sitemap.xml');
+  for (const path of [
+    '/resultats-football',
+    '/calendrier-football',
+    '/ligue-1',
+    '/ligue-des-champions',
+    '/statistiques-football',
+    '/compositions-probables',
+    '/mercato-football',
+  ]) await check(path);
+  const rss = await fetch(origin + '/rss.xml', { signal: AbortSignal.timeout(12000) });
+  assert.equal(rss.status, 200, '/rss.xml');
+  assert.match(rss.headers.get('content-type') ?? '', /application\/rss\+xml/i);
+  assert.match(await rss.text(), /<item>/i);
   const slugs = process.argv[2].split('\n');
   for (const slug of slugs) {
     assert.ok(index.includes('href="/guides-football/' + slug + '"'), 'catalogue : ' + slug);
