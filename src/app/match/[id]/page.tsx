@@ -128,7 +128,10 @@ export default async function Page({
   // history (whose DB records contain immutable model inputs) made unrelated tabs
   // compete for CPU and memory during concurrent SSR requests.
   const [latest, history] = await Promise.all([
-    getPredictions(data, new Set([m.id]), false),
+    // A match page must remain useful even when the background publication job
+    // missed one fixture: compute this single missing forecast from the scoped
+    // dataset instead of silently rendering an empty prediction panel.
+    getPredictions(data, new Set([m.id]), true),
     tab === 'prediction' ? getPredictionHistory(m.id, data.source) : Promise.resolve([]),
   ]);
   const archivedPrediction = history.at(-1);
