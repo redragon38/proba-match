@@ -12,6 +12,13 @@ export const monitorSeeds = [
   '/lexique-football',
   '/sources-donnees',
   '/comparateur/equipes',
+  '/resultats-football',
+  '/calendrier-football',
+  '/ligue-1',
+  '/ligue-des-champions',
+  '/statistiques-football',
+  '/compositions-probables',
+  '/mercato-football',
 ];
 
 const decode = (text = '') =>
