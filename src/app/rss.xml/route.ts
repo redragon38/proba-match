@@ -13,10 +13,11 @@ function escapeXml(value: string) {
 }
 
 function guideDate(guide: (typeof footballGuides)[number]) {
-  const value = 'updatedAt' in guide && typeof guide.updatedAt === 'string'
-    ? guide.updatedAt
-    : 'publishedAt' in guide && typeof guide.publishedAt === 'string'
-      ? guide.publishedAt
+  const datedGuide = guide as { updatedAt?: unknown; publishedAt?: unknown };
+  const value = typeof datedGuide.updatedAt === 'string'
+    ? datedGuide.updatedAt
+    : typeof datedGuide.publishedAt === 'string'
+      ? datedGuide.publishedAt
       : undefined;
   return value ? new Date(`${value}T12:00:00Z`).toUTCString() : undefined;
 }
