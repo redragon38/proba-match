@@ -154,6 +154,34 @@ export const publicPages: Record<string, [string, string]> = {
     'Comprendre les probabilités et statistiques football',
     'Probabilité 1N2, buts attendus, score le plus probable et confiance : des exemples simples pour lire les statistiques football sans fausse certitude.',
   ],
+  '/resultats-football': [
+    'Résultats de football — scores et fiches de matchs',
+    'Retrouvez les résultats de football disponibles, le contexte des compétitions et les informations publiées pour chaque rencontre sur Proba Match.',
+  ],
+  '/calendrier-football': [
+    'Calendrier football — matchs à venir et rencontres suivies',
+    'Consultez le calendrier football disponible par équipe et compétition, avec les statuts et la fraîcheur des données indiqués.',
+  ],
+  '/ligue-1': [
+    'Ligue 1 — résultats, calendrier et classement',
+    'Suivez la Ligue 1 avec les résultats, le calendrier, les classements et les fiches de matchs disponibles sur Proba Match.',
+  ],
+  '/ligue-des-champions': [
+    'Ligue des Champions — résultats, calendrier et analyses',
+    'Retrouvez les rencontres de Ligue des Champions disponibles, leur calendrier, leurs résultats et les analyses football de Proba Match.',
+  ],
+  '/statistiques-football': [
+    'Statistiques football — xG, possession, tirs et performances',
+    'Comprenez et comparez les statistiques football disponibles : buts, tirs, possession, xG, passes, duels et performances individuelles.',
+  ],
+  '/compositions-probables': [
+    'Compositions probables football — compositions officielles et équipes',
+    'Consultez les compositions disponibles avant et pendant les matchs en distinguant les informations probables des compositions officielles.',
+  ],
+  '/mercato-football': [
+    'Mercato football — transferts, rumeurs et informations vérifiées',
+    'Retrouvez les articles mercato avec une distinction claire entre transfert confirmé, intérêt rapporté et rumeur.',
+  ],
 };
 export const editorialPaths = [
   footballGuidesPath,
@@ -163,6 +191,13 @@ export const editorialPaths = [
   '/comprendre-probabilites',
   '/lexique-football',
   '/sources-donnees',
+  '/resultats-football',
+  '/calendrier-football',
+  '/ligue-1',
+  '/ligue-des-champions',
+  '/statistiques-football',
+  '/compositions-probables',
+  '/mercato-football',
 ];
 export function publicMetadata(path: string, index?: boolean) {
   const [title, description] = publicPages[path];
