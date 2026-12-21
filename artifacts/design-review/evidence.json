@@ -1,0 +1,78 @@
+{
+  "contract": "Proba Match : consulter scores, catalogues et fiches, puis interpréter les chiffres grâce aux guides. Hiérarchie des titres, données et navigation cohérente sur mobile et ordinateur.",
+  "targetViewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Contrôle clavier du lien Aller au contenu et audit axe des vues publiques de référence. Voir également seo-audit.json."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Contrôles des vues à 390 et 1440 px, avec un H1, sans débordement ni erreur JavaScript. Voir site-render-check.json."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "Aucun nouveau chargement asynchrone."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "desktop.png montre le repli sans données lorsque la base est indisponible."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Le repli existant affiche Données indisponibles lorsque la base locale est absente, visible dans desktop.png."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Le bandeau de couverture reste visible sur les vues de catalogue et de match."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Catalogue local et fiche de match visibles dans desktop-equipes.png et desktop-match.png."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "Aucune nouvelle interface soumise à autorisation."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-catalog.png",
+      "observation": "Accueil avec données de test et cartes défilantes."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-catalog.png",
+      "observation": "Accueil avec navigation latérale et cartes."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-equipes.png",
+      "observation": "Catalogue des équipes et recherche."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-match.png",
+      "observation": "Fiche de rencontre et score."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-classements.png",
+      "observation": "Classements et filtres sur mobile."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-comprendre-probabilites.png",
+      "observation": "Guide de lecture sur mobile."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Repli sans base de données disponible."
+    }
+  ]
+}

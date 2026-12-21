@@ -1,0 +1,73 @@
+{
+  "observedAt": "2026-12-21T13:49:15.338500+00:00",
+  "origin": "https://proba-match.vercel.app",
+  "scope": "Public sample of the currently deployed site, before local changes are deployed",
+  "pages": [
+    {
+      "path": "/",
+      "httpStatus": 200,
+      "title": "Proba Match — scores, calendrier et statistiques football",
+      "h1Text": [
+        "Le football, aujourd’hui."
+      ],
+      "canonical": [
+        "https://proba-match.com"
+      ]
+    },
+    {
+      "path": "/equipes",
+      "httpStatus": 200,
+      "title": "Équipes de football — résultats et statistiques | Proba Match",
+      "h1Text": [
+        "Les clubs qui font le football."
+      ],
+      "canonical": [
+        "https://proba-match.com/equipes"
+      ]
+    },
+    {
+      "path": "/methodologie",
+      "httpStatus": 200,
+      "title": "Méthodologie — sources et modèle Elo–Poisson | Proba Match",
+      "h1Text": [
+        "Méthodologie des probabilités football",
+        "Aucune certitude."
+      ],
+      "canonical": [
+        "https://proba-match.com/methodologie"
+      ]
+    }
+  ],
+  "robots": {
+    "httpStatus": 200,
+    "text": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://proba-match.com/sitemap.xml\n"
+  },
+  "sitemap": {
+    "httpStatus": 200,
+    "entries": 5402,
+    "hosts": {
+      "proba-match.com": 5402
+    }
+  },
+  "limitation": "No public deployment performed. Search Console, indexing and field performance were not verified.",
+  "vpsPublicSample": {
+    "observedAt": "2026-12-21T14:04:07.011753+00:00",
+    "origin": "https://proba-match.com",
+    "homepage": {
+      "httpStatus": 200,
+      "canonical": "https://proba-match.com"
+    },
+    "robots": {
+      "httpStatus": 200,
+      "text": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://proba-match.com/sitemap.xml\n"
+    },
+    "sitemap": {
+      "httpStatus": 200,
+      "entries": 7604,
+      "hosts": {
+        "proba-match.com": 7604
+      }
+    },
+    "deployment": "Previous version observed before the local changes were published."
+  }
+}

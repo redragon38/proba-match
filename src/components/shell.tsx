@@ -150,9 +150,18 @@ export function Shell({
           />
         </Link>
         <nav className="top-nav" aria-label="Navigation principale">
-          <Link href="/matchs">Matchs</Link>
-          <Link href="/competitions">Compétitions</Link>
-          <Link href="/analyses">Analyses & prédictions</Link>
+          <Link href="/matchs" aria-current={matchesActive ? 'page' : undefined}>
+            Matchs
+          </Link>
+          <Link
+            href="/competitions"
+            aria-current={pathname.startsWith('/competition') ? 'page' : undefined}
+          >
+            Compétitions
+          </Link>
+          <Link href="/analyses" aria-current={pathname === '/analyses' ? 'page' : undefined}>
+            Analyses & prédictions
+          </Link>
         </nav>
         <div className="header-actions">
           <QuickSearch />

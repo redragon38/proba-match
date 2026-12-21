@@ -1,4 +1,5 @@
 'use client';
+import { SportPageIntro } from '@/components/sport-page-intro';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -138,9 +139,13 @@ export function Comparator({
   }
   return (
     <div className="page">
+      <SportPageIntro
+        kind="compare"
+        eyebrow="METTRE LES CHIFFRES EN PERSPECTIVE"
+        title={`Comparer deux ${kind === 'teams' ? 'équipes' : 'joueurs'}`}
+        description="Choisissez deux profils pour comparer les statistiques disponibles sur la période sélectionnée."
+      />
       <SourceBanner data={data} />
-      <span className="eyebrow">METTRE LES CHIFFRES EN PERSPECTIVE</span>
-      <h1>Comparer deux {kind === 'teams' ? 'équipes' : 'joueurs'}</h1>
       <nav className="segmented space-top">
         <Link
           className={`button ${kind === 'teams' ? '' : 'secondary'}`}
@@ -155,10 +160,6 @@ export function Comparator({
           Joueurs
         </Link>
       </nav>
-      <p className="intro-text">
-        Choisissez deux profils pour comparer leurs volumes de jeu, leur forme et leurs forces. Les
-        données manquantes restent signalées.
-      </p>
       {kind === 'teams' && A && B && (
         <div className="card padded">
           <h2>Périmètre des chiffres</h2>

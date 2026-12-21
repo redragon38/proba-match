@@ -16,6 +16,7 @@ import type { Dataset, Match, Prediction } from '@/types/football';
 import { countryLabel, dateKey } from '@/lib/format';
 import { formatProbability } from '@/lib/probability-format';
 import { Empty, ProbabilityBar, SectionTitle, TeamBadge } from '@/components/ui';
+import { HomeHeading } from './home-heading';
 import { SourceBanner } from '@/components/source-banner';
 import { MatchList } from './match-list';
 import { useFavorites } from '@/features/favorites';
@@ -152,25 +153,19 @@ export function Dashboard({
   ];
   return (
     <div className="page">
-      <SourceBanner data={data} />
-      <div className="page-heading">
-        <div>
-          <span className="eyebrow">LE FOOTBALL, ÉCLAIRÉ PAR LES DONNÉES</span>
-          <h1>
-            {full ? 'Tous les matchs' : 'Matchs de football : scores, calendrier et analyses'}
-          </h1>
-          <p>Les matchs, les scores et les analyses. Tout simplement.</p>
+      {full && <SourceBanner data={data} />}
+      {full ? (
+        <div className="page-heading">
+          <div>
+            <span className="eyebrow">LE FOOTBALL, ÉCLAIRÉ PAR LES DONNÉES</span>
+            <h1>Tous les matchs</h1>
+            <p>Parcourez les rencontres par date et compétition.</p>
+          </div>
         </div>
-        <span className="date-heading">
-          <CalendarDays size={15} />
-          {new Date(`${activeDate}T12:00:00Z`).toLocaleDateString('fr-FR', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            timeZone: 'UTC',
-          })}
-        </span>
-      </div>
+      ) : (
+        <HomeHeading />
+      )}
+      {!full && <SourceBanner data={data} />}
       <div className="match-section-heading">
         <div>
           <h2>

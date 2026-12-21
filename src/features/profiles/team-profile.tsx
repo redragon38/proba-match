@@ -1,4 +1,5 @@
 'use client';
+import { RelatedReading } from '@/components/related-reading';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Dataset, Prediction, Team } from '@/types/football';
@@ -226,22 +227,26 @@ export function TeamProfile({
           <section className="card padded">
             {players.length ? (
               <>
-              {players.map((p) => (
-                <Link className="squad-row" href={`/joueur/${p.slug}`} key={p.id}>
-                  <span>{p.number ?? '–'}</span>
-                  <div>
-                    <b>{p.name}</b>
-                    <small>{p.position}</small>
-                  </div>
-                  {p.stats.goals != null && <span>{p.stats.goals} <small>but(s)</small></span>}
-                </Link>
-              ))}
-              {players.some((player) => player.stats.goals == null) && (
-                <p className="data-note">
-                  Buts : donnée non documentée pour{' '}
-                  {players.filter((player) => player.stats.goals == null).length} joueur(s).
-                </p>
-              )}
+                {players.map((p) => (
+                  <Link className="squad-row" href={`/joueur/${p.slug}`} key={p.id}>
+                    <span>{p.number ?? '–'}</span>
+                    <div>
+                      <b>{p.name}</b>
+                      <small>{p.position}</small>
+                    </div>
+                    {p.stats.goals != null && (
+                      <span>
+                        {p.stats.goals} <small>but(s)</small>
+                      </span>
+                    )}
+                  </Link>
+                ))}
+                {players.some((player) => player.stats.goals == null) && (
+                  <p className="data-note">
+                    Buts : donnée non documentée pour{' '}
+                    {players.filter((player) => player.stats.goals == null).length} joueur(s).
+                  </p>
+                )}
               </>
             ) : (
               <Empty />
@@ -273,6 +278,7 @@ export function TeamProfile({
           </Link>
         </aside>
       </div>
+      <RelatedReading kind="team" />
     </div>
   );
 }

@@ -203,12 +203,16 @@ Le modèle de lecture conserve les saisons configurées et l’accueil reçoit u
 
 ## Déploiement
 
-1. Relier ce dépôt à Vercel, preset Next.js.
-2. Configurer les variables serveur et une base PostgreSQL accessible.
-3. Exécuter `npm run db:migrate` une fois dans une étape de livraison disposant de l’accès base.
-4. Build : `npm run build`. La génération Prisma est incluse, aucune migration destructive au build.
-5. Configurer le planificateur, importer l’historique et vérifier `/admin`.
-6. Renseigner les coordonnées réelles de l’éditeur/hébergeur dans les mentions légales et vérifier les droits de diffusion du fournisseur.
+La production VPS utilise `compose.production.yml`, Caddy et le domaine canonique
+`https://proba-match.com`. Le fichier `.env.vps` reste sur le serveur et doit définir
+`NEXT_PUBLIC_SITE_URL=https://proba-match.com` ainsi que les variables serveur nécessaires.
+
+1. Valider le build et les tests sur une base isolée avant livraison.
+2. Sur le VPS, construire les images avec `docker compose -f compose.production.yml build`.
+3. Exécuter la migration avec `docker compose -f compose.production.yml run --rm migrate`.
+4. Démarrer les services avec `docker compose -f compose.production.yml up -d`.
+5. Vérifier les pages publiques, les redirections et le sitemap sur le domaine canonique.
+6. Renseigner les coordonnées réelles de l’éditeur et de l’hébergeur dans les mentions légales.
 
 Aucun déploiement distant n’est déclenché par les scripts d’installation. Les pages légales sont une préparation technique : elles indiquent explicitement les informations d’exploitant encore inconnues. Aucun outil publicitaire ou analytique tiers n’est actif. Les notifications push quand le site est fermé et les comptes visiteurs ne sont pas activés ; leur schéma est préparé.
 

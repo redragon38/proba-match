@@ -19,6 +19,7 @@ import './probabilities.css';
 import './match-insights.css';
 import './reading.css';
 import './mobile.css';
+import './editorial-design.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,10 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteOrigin()),
     verification: searchVerification(),
-    title: {
-      default: 'Proba Match — Le football, éclairé par les données',
-      template: '%s | Proba Match',
-    },
+    title: 'Proba Match — Le football, éclairé par les données',
     description:
       'Matchs, statistiques, comparaisons et projections football. Une plateforme gratuite et transparente, en français.',
     openGraph: {
@@ -49,9 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const data = await getShellData();
 
   return (
@@ -59,9 +55,7 @@ export default async function RootLayout({
       <body>
         <DeferredAnalytics />
 
-        {process.env.NEXT_PUBLIC_WEB_VITALS_ENABLED === 'true' && (
-          <WebVitals />
-        )}
+        {process.env.NEXT_PUBLIC_WEB_VITALS_ENABLED === 'true' && <WebVitals />}
 
         <JsonLd
           value={{
@@ -82,8 +76,7 @@ export default async function RootLayout({
                 '@id': absoluteUrl('/#organization'),
                 name: 'Proba Match',
                 url: siteOrigin(),
-                description:
-                  'Plateforme de statistiques et de probabilités football.',
+                description: 'Plateforme de statistiques et de probabilités football.',
                 logo: {
                   '@type': 'ImageObject',
                   url: absoluteUrl('/icon.png'),
@@ -95,11 +88,7 @@ export default async function RootLayout({
 
         <DataUpdates revision={data.revision} />
 
-        <Shell
-          liveCount={data.liveCount}
-          year={new Date().getFullYear()}
-          leagues={data.leagues}
-        >
+        <Shell liveCount={data.liveCount} year={new Date().getFullYear()} leagues={data.leagues}>
           {children}
         </Shell>
       </body>

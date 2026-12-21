@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SportPageIntro } from '@/components/sport-page-intro';
 import { getDataset } from '@/services/football';
 import { getPredictions } from '@/services/predictions';
 import { publicMetadata } from '@/lib/seo';
@@ -54,17 +55,16 @@ export default async function AnalysesPage({ searchParams }: { searchParams: Pro
     ? data.teams.find((team) => team.id === query.equipe)
     : undefined;
   return (
-    <main className="page">
-      <span className="eyebrow">ESTIMATIONS PUBLIÉES AVANT LE COUP D’ENVOI</span>
-      <h1>Analyses et prédictions disponibles</h1>
-      <p className="intro-text">
-        Seules les rencontres disposant d’un instantané avant-match exploitable figurent ici. Les
-        probabilités expriment une incertitude et ne garantissent aucun résultat.
-      </p>
+    <div className="page">
+      <SportPageIntro
+        kind="analysis"
+        eyebrow="ESTIMATIONS PUBLIÉES AVANT LE COUP D’ENVOI"
+        title="Analyses et prédictions disponibles"
+        description="Seules les rencontres disposant d’un instantané avant-match exploitable figurent ici. Les probabilités expriment une incertitude et ne garantissent aucun résultat."
+      />
       {selectedTeam && (
         <p className="data-note">
-          Analyses liées à <Link href={`/equipe/${selectedTeam.slug}`}>{selectedTeam.name}</Link>
-          .
+          Analyses liées à <Link href={`/equipe/${selectedTeam.slug}`}>{selectedTeam.name}</Link>.
         </p>
       )}
       <form className="filter-panel" method="get">
@@ -124,8 +124,11 @@ export default async function AnalysesPage({ searchParams }: { searchParams: Pro
                 </h2>
                 {validResult(match) && (
                   <p>
-                    Résultat confirmé : <strong>{match.homeScore}–{match.awayScore}</strong>. Les
-                    probabilités ci-dessous sont l’instantané archivé avant le coup d’envoi.
+                    Résultat confirmé :{' '}
+                    <strong>
+                      {match.homeScore}–{match.awayScore}
+                    </strong>
+                    . Les probabilités ci-dessous sont l’instantané archivé avant le coup d’envoi.
                   </p>
                 )}
                 <div className="metrics three">
@@ -173,6 +176,6 @@ export default async function AnalysesPage({ searchParams }: { searchParams: Pro
         Les filtres servent à la consultation et ne créent pas de pages distinctes dans Google.{' '}
         <Link href="/bilan-predictions">Consulter le bilan des prédictions publiées</Link>.
       </p>
-    </main>
+    </div>
   );
 }

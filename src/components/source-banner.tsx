@@ -1,4 +1,4 @@
-import { FlaskConical, CircleCheck } from 'lucide-react';
+import { FlaskConical, CircleCheck, CircleHelp } from 'lucide-react';
 import { lateResultsWarning } from '@/services/football/freshness';
 import type { Dataset } from '@/types/football';
 export function SourceBanner({
@@ -21,8 +21,8 @@ export function SourceBanner({
           </>
         ) : (
           <>
-            <CircleCheck size={14} />
-            <strong>Données football</strong>
+            {data.updatedAt ? <CircleCheck size={14} /> : <CircleHelp size={14} />}
+            <strong>{data.updatedAt ? 'Données football' : 'Données indisponibles'}</strong>
             <span>
               {data.updatedAt
                 ? `Catalogue publié le ${new Date(data.updatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} ; chaque donnée peut avoir une date de vérification différente.`

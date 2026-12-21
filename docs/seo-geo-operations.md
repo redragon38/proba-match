@@ -14,10 +14,10 @@ Le graphe `WebSite` / `Organization` identifie la marque Proba Match ; il n’in
 
 ## Avant et après publication
 
-1. Configurer l’origine canonique réelle dans `NEXT_PUBLIC_SITE_URL`. Le domaine retenu reste `https://proba-match.vercel.app` ; aucune migration de domaine n’est effectuée par cette passe.
+1. Configurer l’origine canonique réelle dans `NEXT_PUBLIC_SITE_URL`. Le domaine VPS retenu est `https://proba-match.com` ; aucune migration de domaine n’est effectuée par cette passe.
 2. Renseigner uniquement les vrais jetons `GOOGLE_SITE_VERIFICATION` et `BING_SITE_VERIFICATION`, si la validation HTML est choisie. Les laisser vides ne prétend pas valider la propriété du site.
 3. Exécuter `npm run check`, puis lancer le serveur de production local et `npm run test:seo`. Tester également `npm run test:e2e -- tests/e2e/editorial-geo.spec.ts tests/e2e/reading-guide.spec.ts`. Les parcours liés aux matchs nécessitent une base isolée réellement alimentée.
-4. Après déploiement, exécuter `VERIFY_URL=https://proba-match.vercel.app SEO_CANONICAL_ORIGIN=https://proba-match.vercel.app SEO_REQUIRE_HTTPS=true npm run test:seo`. Vérifier séparément les redirections HTTP et variantes de domaine sur l’hébergeur.
+4. Après déploiement, exécuter `VERIFY_URL=https://proba-match.com SEO_CANONICAL_ORIGIN=https://proba-match.com SEO_REQUIRE_HTTPS=true npm run test:seo`. Vérifier séparément les redirections HTTP et variantes de domaine sur l’hébergeur.
 5. Dans Search Console, inspecter les cinq guides éditoriaux, vérifier le canonical choisi et soumettre `/sitemap.xml`. Vérifier le réglage d’inclusion dans les fonctionnalités de recherche générative lorsqu’il est proposé. Une URL dans le sitemap ne garantit pas l’indexation.
 6. Dans Bing Webmaster Tools, soumettre le sitemap et examiner l’indexation ainsi que les rapports AI Performance disponibles. Contrôler que les protections CDN/WAF autorisent réellement les robots de recherche vérifiés, y compris OAI-SearchBot pour la recherche ChatGPT. L’autorisation des robots de recherche et celle de l’entraînement sont des choix différents ; ne pas remplacer aveuglément la politique actuelle.
 

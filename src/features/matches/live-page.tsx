@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { LocalTime } from '@/components/local-time';
 import { isUpcoming } from '@/services/football/match-selection';
 import { countryLabel } from '@/lib/format';
+import { SportPageIntro } from '@/components/sport-page-intro';
 export function LivePage({ data }: { data: Dataset }) {
   const live = useLive(data.matches),
     { values } = useFavorites();
@@ -32,17 +33,17 @@ export function LivePage({ data }: { data: Dataset }) {
   );
   return (
     <div className="page">
+      <SportPageIntro
+        kind="live"
+        eyebrow="AU RYTHME DU TERRAIN"
+        title="Scores de football en direct"
+        description="Suivez les scores et les statistiques disponibles des rencontres en cours."
+      />
       <SourceBanner data={data} />
       <p className="data-note">
         Cette page relit les données sauvegardées toutes les 10 secondes. La fréquence de réception
         des scores dépend du fournisseur et du service de synchronisation ; elle n’est pas garantie
         par ce rafraîchissement.
-      </p>
-      <span className="eyebrow">AU RYTHME DU TERRAIN</span>
-      <h1>Le football en direct.</h1>
-      <p className="intro-text">
-        Scores, moments forts et statistiques disponibles. Chaque changement de score est mis en
-        évidence.
       </p>
       <div className="live-health" role="status">
         {matches.length > 0 && !live.error && !live.degraded && !data.degraded && (

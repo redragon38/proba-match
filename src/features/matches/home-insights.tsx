@@ -1,3 +1,4 @@
+import { HomeAbout } from './home-about';
 import { upcomingSelection } from '@/services/football/match-selection';
 import Link from 'next/link';
 import type { Dataset, Prediction } from '@/types/football';
@@ -18,6 +19,7 @@ export async function HomeInsights({
     .slice(0, 3);
   return (
     <div className="page home-insights">
+      <HomeAbout />
       <SectionTitle
         title="Les équipes en forme"
         eyebrow="LES CINQ DERNIERS MATCHS DISPONIBLES"

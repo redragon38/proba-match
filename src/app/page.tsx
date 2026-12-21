@@ -1,6 +1,10 @@
 import { publicMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import { HomeAbout } from '@/features/matches/home-about';
+import { HomeHeading } from '@/features/matches/home-heading';
 import { SourceBanner } from '@/components/source-banner';
+import { JsonLd } from '@/components/json-ld';
+import { absoluteUrl } from '@/lib/seo';
 export const metadata = publicMetadata('/');
 import { Dashboard } from '@/features/matches/dashboard';
 import { getDataset } from '@/services/football';
@@ -17,11 +21,26 @@ export default async function Home({
 }) {
   const query = await searchParams;
   const data = await getDataset();
+  const pageData = (
+    <JsonLd
+      value={{
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': absoluteUrl('/#webpage'),
+        url: absoluteUrl('/'),
+        name: 'Scores, calendrier et analyses football | Proba Match',
+        inLanguage: 'fr',
+        isPartOf: { '@id': absoluteUrl('/#website') },
+        about: { '@id': absoluteUrl('/#organization') },
+      }}
+    />
+  );
   if (!data.matches.length)
     return (
-      <main className="page">
+      <div className="page">
+        {pageData}
+        <HomeHeading />
         <SourceBanner data={data} />
-        <h1>Matchs de football : scores, calendrier et analyses</h1>
         <section className="card padded">
           <h2>Les rencontres ne sont pas disponibles pour le moment</h2>
           <p>
@@ -37,7 +56,8 @@ export default async function Home({
             </Link>
           </p>
         </section>
-      </main>
+        <HomeAbout />
+      </div>
     );
   const date =
     query.date &&
@@ -70,6 +90,7 @@ export default async function Home({
   );
   return (
     <>
+      {pageData}
       <Dashboard
         key={`${date}-${query.statut}`}
         data={view}

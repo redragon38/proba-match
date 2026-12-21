@@ -1,4 +1,5 @@
 'use client';
+import { RelatedReading } from '@/components/related-reading';
 import Link from 'next/link';
 import { competitionSeason } from '@/lib/competition-season';
 import { CompetitionBadge } from '@/components/ui';
@@ -218,6 +219,7 @@ export function CompetitionProfile({
           </section>
         </aside>
       </div>
+      <RelatedReading kind="competition" />
     </div>
   );
 }

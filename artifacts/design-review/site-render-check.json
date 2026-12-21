@@ -1,0 +1,130 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/equipes",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/classements",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/comprendre-probabilites",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/live",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/analyses",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/comparateur/equipes",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/match/paris-saint-germain-olympique-de-marseille-demo-0-0",
+    "width": 390,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/equipes",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/classements",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/comprendre-probabilites",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/live",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/analyses",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/comparateur/equipes",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "route": "/match/paris-saint-germain-olympique-de-marseille-demo-0-0",
+    "width": 1440,
+    "status": 200,
+    "h1": 1,
+    "scrollWidth": 1440,
+    "errors": []
+  }
+]

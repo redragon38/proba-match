@@ -6,6 +6,7 @@ import { Empty } from '@/components/ui';
 import { StandingTable } from './standing-table';
 import type { standingsView } from '@/services/football/read-model';
 import { countryLabel } from '@/lib/format';
+import { SportPageIntro } from '@/components/sport-page-intro';
 export function Standings({ data, seasons, tables }: ReturnType<typeof standingsView>) {
   const [scope, setScope] = useState<'all' | 'home' | 'away' | 'last5'>('all');
   const [country, setCountry] = useState('all'),
@@ -15,9 +16,13 @@ export function Standings({ data, seasons, tables }: ReturnType<typeof standings
   const selected = comps.find((c) => c.id === competition);
   return (
     <div className="page">
+      <SportPageIntro
+        kind="standings"
+        eyebrow="LA SAISON, EN CHIFFRES"
+        title="Classements de football"
+        description="Explorez les positions par compétition, saison et contexte de rencontre."
+      />
       <SourceBanner data={data} />
-      <span className="eyebrow">LA SAISON, EN CHIFFRES</span>
-      <h1>Classements</h1>
       <div className="filter-panel space-top">
         <label>
           Pays

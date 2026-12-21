@@ -5,6 +5,19 @@ import { matchFactSummary } from './match-facts';
 import { isUpcoming } from '@/services/football/match-selection';
 import { validResult } from '@/prediction-engine/availability';
 
+export function competitionStructuredData(competition: Competition) {
+  const url = absoluteUrl(`/competition/${competition.slug}`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SportsOrganization',
+    '@id': `${url}#competition`,
+    name: competition.name,
+    sport: 'Football',
+    url,
+    mainEntityOfPage: url,
+  };
+}
+
 export function structuredImage(value: string | undefined) {
   if (!value) return undefined;
   try {

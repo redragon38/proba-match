@@ -142,3 +142,69 @@ NON VÉRIFIÉ EXTERNEMENT : production HTTPS, Search Console, indexation Google,
 Voir `artifacts/PRELAUNCH-AUDIT.md`. Dernier build/typecheck/lint PASS ; 159 pages et 2 057 contrôles SEO sans échec/avertissement automatisé ; 210 vues responsive, 14 interactions et 26 E2E PASS. Intégration DB/UI finale PASS après ajout de l’avertissement de résultats en retard. Origine canonique préparée : https://probamatch.com. Production distante, Google et CWV terrain : NON VÉRIFIÉ EXTERNEMENT.
 
 SEO POST-MODIFICATION : Build PASS ; Indexation WARNING ; Metadata PASS ; URLs/Canonical/Sitemap/Robots PASS local ; Maillage/Images/Mobile PASS ; Performance WARNING terrain ; Structured Data PASS local ; Erreurs techniques PASS dans les parcours finaux. Le verdict de lancement est PAS PRÊT AU LANCEMENT pour les raisons opérationnelles, données et publication détaillées dans le rapport final.
+
+## SEO POST-MODIFICATION — Design et GEO (21 décembre 2026)
+
+L’accueil dispose d’un en-tête illustré, d’une hiérarchie visuelle revue et d’une présentation explicite du modèle et de ses limites. La palette sombre et la navigation active ont été harmonisées. Les titres et métadonnées sociales utilisent un marquage cohérent. Les liens vers la méthodologie, les sources et le bilan facilitent la découverte des explications. Le balisage WebPage relie l’accueil au site et à l’organisation existants.
+
+| Contrôle | Résultat |
+|---|---|
+| Build | PASS — production, typecheck et lint |
+| Indexation | PASS local — règles et sitemap ; WARNING pour l’indexation réelle |
+| Metadata | PASS local — titres, descriptions et partage social |
+| URLs, Canonical | PASS local — origine canonique configurée pour le test |
+| Sitemap, Robots | PASS local |
+| Maillage | PASS — 3 213 liens découverts, aucun lien cassé ni redirection interne |
+| Images | PASS — attributs et dimensions sur les pages auditées |
+| Mobile | PASS — 18 vues navigateur et accueil à 320, 390, 700 et 1 440 px |
+| Performance | WARNING — mesures locales uniquement, données terrain non vérifiées |
+| Structured Data | PASS local — JSON-LD valide et contenu sémantique cohérent |
+| Erreurs techniques | PASS sur les parcours audités |
+
+Vérifications sur serveur de production local et base PostgreSQL isolée contenant des données synthétiques de test. L’audit final avec origine canonique configurée a couvert 599 pages et 8 987 contrôles PASS, sans FAIL ni WARNING automatisé. Les 18 vues navigateur ne présentent aucune violation axe relevée, erreur JavaScript ou débordement horizontal. Les mesures locales ne constituent pas des Core Web Vitals terrain. Le poids HTML maximal observé est de 587 640 octets. L’audit détaillé est dans [seo-audit.json](seo-audit.json).
+
+Typecheck, lint, build et 375 tests unitaires réussis. Les tests E2E éditoriaux ciblés ont donné 8 réussites et 2 tests ignorés. La suite E2E complète reste non validée. Les captures et observations de rendu sont dans [design-review](design-review/evidence.json).
+
+Correction effectuée pendant l’audit — suppression du débordement horizontal de la grille de l’accueil sur mobile, puis nouvelle validation sur le build final.
+
+NON VÉRIFIÉ EXTERNEMENT — déploiement Vercel, redirections HTTP/www, indexation et performances terrain, visibilité dans les réponses des moteurs d’IA. Après déploiement, exécuter `VERIFY_URL=https://proba-match.vercel.app SEO_REQUIRE_HTTPS=true npm run test:seo`, contrôler les variantes chez l’hébergeur et consulter Search Console et les données terrain. Les recommandations éditoriales suivent les [conseils Google pour les fonctionnalités d’IA](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Aucune garantie de citation ou de classement ne peut être déduite des tests locaux.
+
+## SEO POST-MODIFICATION — Fiches, catalogues et domaines
+
+Les catalogues, classements, scores en direct, comparateurs et analyses disposent d’en-têtes cohérents. Les fiches de match, d’équipe, de compétition et de joueur proposent des guides de lecture contextualisés. Les articles, métriques et fiches partagent une hiérarchie visuelle harmonisée. Le balisage de la compétition reprend l’identifiant déjà utilisé par ses équipes et ses rencontres.
+
+| Contrôle | Résultat |
+|---|---|
+| Build | PASS — typecheck, lint et build de production |
+| Indexation | PASS local — règles et sitemap. Indexation réelle NON TESTÉE |
+| Metadata | PASS local — titres, descriptions et partage social |
+| URLs, Canonical | PASS local — origine choisie et redirections 308 des quatre anciens hôtes avec conservation du chemin et des paramètres |
+| Sitemap, Robots | PASS local |
+| Maillage | PASS — 3 213 liens découverts, aucun lien cassé ni redirection interne |
+| Images | PASS local — attributs et dimensions sur les pages auditées |
+| Mobile | PASS — 18 vues auditées et 16 vues supplémentaires à 390 et 1 440 px |
+| Performance | WARNING — mesures locales uniquement, données terrain NON TESTÉES |
+| Structured Data | PASS local — JSON-LD et cohérence sémantique |
+| Erreurs techniques | PASS sur les parcours audités |
+
+Le dernier audit de production locale, sur une base PostgreSQL isolée avec données de test, couvre 599 pages et 8 987 contrôles PASS. Les 18 vues navigateur ne présentent aucune violation axe, erreur JavaScript ou débordement relevé. Les tests ciblés comptent 5 réussites unitaires et 12 réussites E2E. La suite E2E complète reste NON TESTÉE pour cette modification. Les captures sont dans [design-review](design-review/evidence.json).
+
+Le site public répondait en HTTP 200 lors de l’échantillonnage de l’accueil, des équipes, de la méthodologie, de robots.txt et du sitemap. Les trois pages déclaraient alors des URL canoniques sur proba-match.com. Les 5 402 entrées du sitemap public utilisaient ce même domaine. Les changements locaux n’ont pas été déployés. Voir [public-seo-sample.json](public-seo-sample.json).
+
+Action manuelle après déploiement — vérifier les redirections HTTP et www chez l’hébergeur, puis exécuter `VERIFY_URL=https://proba-match.vercel.app SEO_REQUIRE_HTTPS=true npm run test:seo`. Search Console, indexation réelle, performances terrain et visibilité dans les réponses des moteurs d’IA restent NON VÉRIFIÉES EXTERNELLEMENT.
+
+### Déploiement autorisé, accès indisponible
+
+Le compte Vercel connecté expose uniquement le projet apple-musique-web. La recherche de proba-match n’a trouvé aucun projet et la consultation du déploiement public a répondu 404 pour ce compte. La CLI a indiqué une session invalide. Le statut GitHub Vercel du commit fc9214f est en échec et renvoie vers l’aide Vercel sur les déploiements bloqués.
+
+Aucun déploiement ni changement de projet n’a été effectué. Connecter le compte Vercel propriétaire du projet existant et vérifier son état de déploiement avant de reprendre. Les secrets ne doivent pas être transmis dans la conversation.
+
+## Production VPS — domaine confirmé
+
+Le propriétaire a confirmé `https://proba-match.com` comme domaine canonique du VPS. La politique SEO, les redirections, les exemples d’environnement et les consignes de livraison utilisent ce domaine. Le Caddyfile existant conserve le domaine et sa redirection www.
+
+PASS local — build, typecheck, lint, 5 tests unitaires ciblés, 12 tests E2E ciblés et 8 987 contrôles SEO sur 599 pages de test. Les redirections locales vers le domaine VPS conservent le chemin et les paramètres. L’hôte canonique répond sans redirection dans ce test. Les mesures terrain restent NON TESTÉES.
+
+Le site VPS public répondait en HTTP 200 sur l’accueil, robots.txt et le sitemap. Le sitemap public contenait 7 604 URL sur le domaine choisi. Voir [public-seo-sample.json](public-seo-sample.json). La nouvelle version reste à publier et à vérifier sur le VPS.
+
+Échantillon public complémentaire — huit pages de fiches, catalogues et guides ont répondu en HTTP 200 avec description, canonical et JSON-LD. Les résultats figurent dans [public-page-sample.json](public-page-sample.json). Cet échantillon ne valide pas les 7 604 URL du sitemap.

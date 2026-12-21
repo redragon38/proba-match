@@ -1,4 +1,5 @@
 'use client';
+import { RelatedReading } from '@/components/related-reading';
 import Link from 'next/link';
 import { CompetitionBadge } from '@/components/ui';
 import { ArrowLeft, MapPin, UserRound } from 'lucide-react';
@@ -505,6 +506,7 @@ export function MatchDetail({
           )}
         </>
       )}
+      <RelatedReading kind="match" />
     </div>
   );
 }

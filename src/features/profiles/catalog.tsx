@@ -8,6 +8,25 @@ import { SourceBanner } from '@/components/source-banner';
 import { Empty, TeamBadge } from '@/components/ui';
 import { FavoriteButton } from '@/features/favorites';
 import { normalizeSearch, tolerantNameMatch } from '@/services/search-index';
+import { UsersRound, Shield, Trophy } from 'lucide-react';
+
+const introductions = {
+  players: {
+    title: 'Joueurs de football',
+    description: 'Explorez les profils et les statistiques individuelles disponibles par club.',
+    icon: UsersRound,
+  },
+  teams: {
+    title: 'Équipes de football',
+    description: 'Retrouvez les résultats, la forme récente et les calendriers des clubs suivis.',
+    icon: Shield,
+  },
+  competitions: {
+    title: 'Compétitions de football',
+    description: 'Consultez les classements, les équipes et les rencontres par compétition.',
+    icon: Trophy,
+  },
+};
 export function Catalog({
   data,
   kind,
@@ -37,19 +56,21 @@ export function Catalog({
     kind === 'players' ? data.players : kind === 'teams' ? data.teams : data.competitions
   ).filter((r) => tolerantNameMatch(normalizeSearch(r.name), normalizeSearch(search)));
   const count = total ?? rows.length;
+  const intro = introductions[kind];
+  const IntroIcon = intro.icon;
   const pageHref = (n: number) =>
     `${path}${n > 1 || search ? `?${new URLSearchParams({ ...(n > 1 ? { page: String(n) } : {}), ...(search ? { q: search } : {}) })}` : ''}`;
   return (
     <div className="page">
+      <header className="catalog-intro">
+        <div>
+          <span className="eyebrow">EXPLORER LE FOOTBALL</span>
+          <h1>{intro.title}</h1>
+          <p>{intro.description}</p>
+        </div>
+        <IntroIcon className="catalog-intro-icon" size={76} strokeWidth={1} aria-hidden="true" />
+      </header>
       <SourceBanner data={data} />
-      <span className="eyebrow">EXPLORER LE FOOTBALL</span>
-      <h1>
-        {kind === 'players'
-          ? 'Les acteurs du jeu.'
-          : kind === 'teams'
-            ? 'Les clubs qui font le football.'
-            : 'Toutes les compétitions.'}
-      </h1>
       {kind === 'players' && data.players.some((player) => player.source === 'espn') && (
         <p className="data-note">
           Catalogue ESPN : effectifs et statistiques de saison disponibles. Les données absentes

@@ -1,0 +1,109 @@
+[
+  {
+    "url": "https://proba-match.com/equipe/olympique-de-marseille-55d90959",
+    "http": 200,
+    "title": "OM : prochain match, résultats et statistiques | Proba MatchButs marqués · 10 dernières rencontres disponiblesM1 : 0M2 : 1M3 : 0M4 : 1M5 : 3M6 : 4M7 : 0M8 : 2M9 : 0M10 : 1",
+    "h1Text": [
+      "Olympique de Marseille"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/equipe/olympique-de-marseille-55d90959"
+    ],
+    "jsonLdBlocks": 3
+  },
+  {
+    "url": "https://proba-match.com/joueur/aaron-bouwman-6bccfbfb",
+    "http": 200,
+    "title": "Aaron Bouwman — Ajax Amsterdam — profil et statistiques | Proba Match",
+    "h1Text": [
+      "Aaron Bouwman"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/joueur/aaron-bouwman-6bccfbfb"
+    ],
+    "jsonLdBlocks": 3
+  },
+  {
+    "url": "https://proba-match.com/competition/ligue-1",
+    "http": 200,
+    "title": "Ligue 1 — saison 2026/2027, classement et calendrier | Proba Match",
+    "h1Text": [
+      "Ligue 1"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/competition/ligue-1"
+    ],
+    "jsonLdBlocks": 3
+  },
+  {
+    "url": "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204",
+    "http": 200,
+    "title": "Sunderland AFC–Manchester City FC : match du 30 mai 2027 à 17:00 | Proba Match",
+    "h1Text": [
+      "Sunderland AFC",
+      " – ",
+      "Manchester City FC"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/match/1ad0e317-5556-84e4-8222-e1197f8bd204"
+    ],
+    "jsonLdBlocks": 3
+  },
+  {
+    "url": "https://proba-match.com/equipes",
+    "http": 200,
+    "title": "Équipes de football — résultats et statistiques | Proba Match",
+    "h1Text": [
+      "Équipes"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/equipes"
+    ],
+    "jsonLdBlocks": 1
+  },
+  {
+    "url": "https://proba-match.com/competitions",
+    "http": 200,
+    "title": "Compétitions de football — calendrier et classement | Proba Match",
+    "h1Text": [
+      "Compétitions"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/competitions"
+    ],
+    "jsonLdBlocks": 1
+  },
+  {
+    "url": "https://proba-match.com/methodologie",
+    "http": 200,
+    "title": "Méthodologie — sources et modèle Elo–Poisson | Proba Match",
+    "h1Text": [
+      "Méthodologie des probabilités football",
+      "Aucune certitude."
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/methodologie"
+    ],
+    "jsonLdBlocks": 3
+  },
+  {
+    "url": "https://proba-match.com/comprendre-probabilites",
+    "http": 200,
+    "title": "Comprendre les probabilités et statistiques football | Proba Match",
+    "h1Text": [
+      "Comprendre les probabilités football"
+    ],
+    "descriptionPresent": true,
+    "canonical": [
+      "https://proba-match.com/comprendre-probabilites"
+    ],
+    "jsonLdBlocks": 4
+  }
+]

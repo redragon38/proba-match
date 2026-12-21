@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { isPreviewDeployment } from './src/lib/deployment';
 import { contentSecurityPolicy } from './src/lib/security-policy';
+import { canonicalSiteOrigin, legacySiteHosts } from './src/lib/canonical-origin';
 const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
@@ -9,10 +10,10 @@ const config: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   async redirects() {
-    return ['probamatch.com', 'www.probamatch.com'].map((host) => ({
+    return legacySiteHosts.map((host) => ({
       source: '/:path*',
       has: [{ type: 'host' as const, value: host }],
-      destination: 'https://proba-match.com/:path*',
+      destination: `${canonicalSiteOrigin}/:path*`,
       permanent: true,
     }));
   },

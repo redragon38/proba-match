@@ -1,3 +1,4 @@
+import { RelatedReading } from '@/components/related-reading';
 import { playerBirthDate, playerAge } from '@/lib/factual-dates';
 import { playerStructuredData } from '@/lib/sports-structured-data';
 import Link from 'next/link';
@@ -422,6 +423,7 @@ export default async function Page({
           </div>
         </>
       )}
+      <RelatedReading kind="player" />
     </div>
   );
 }

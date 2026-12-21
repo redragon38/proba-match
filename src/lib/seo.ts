@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import type { Dataset, Match } from '@/types/football';
 import { isPreviewDeployment } from './deployment';
+import { canonicalSiteOrigin, legacySiteHosts } from './canonical-origin';
 import { sanitizeMatchStatistics } from './statistic-values';
 import { validResult } from '@/prediction-engine/availability';
 
 /** One origin for metadata, JSON-LD, robots and sitemap; never trust a request Host. */
 export function siteOrigin(value = process.env.NEXT_PUBLIC_SITE_URL): string {
-  // Existing Vercel projects may still carry the former public-origin variable.
-  const configured = ['https://probamatch.com', 'https://www.probamatch.com'].includes(value ?? '')
-    ? 'https://proba-match.vercel.app'
+  // Older deployments may still carry a former public-origin variable.
+  const configured = legacySiteHosts.some(
+    (host) => (value ?? '').replace(/\/$/, '') === `https://${host}`,
+  )
+    ? canonicalSiteOrigin
     : value;
   const url = new URL(
     configured ||
-      (process.env.VERCEL_ENV === 'production'
-        ? 'https://proba-match.vercel.app'
-        : 'http://localhost:3000'),
+      (process.env.NODE_ENV === 'production' ? canonicalSiteOrigin : 'http://localhost:3000'),
   );
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   if (
@@ -24,9 +25,7 @@ export function siteOrigin(value = process.env.NEXT_PUBLIC_SITE_URL): string {
     url.search ||
     url.hash ||
     (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) ||
-    (process.env.VERCEL_ENV === 'production' &&
-      (local ||
-        (url.hostname.endsWith('.vercel.app') && url.hostname !== 'proba-match.vercel.app')))
+    (process.env.VERCEL_ENV === 'production' && (local || url.hostname.endsWith('.vercel.app')))
   ) {
     throw new Error(
       'NEXT_PUBLIC_SITE_URL must be an HTTPS origin (HTTP is allowed only on localhost).',
@@ -43,8 +42,9 @@ export function seoMetadata(
   description: string,
   index?: boolean,
 ): Metadata {
+  const brandedTitle = title.includes('Proba Match') ? title : `${title} | Proba Match`;
   return {
-    title,
+    title: brandedTitle,
     description,
     alternates: { canonical: absoluteUrl(path) },
     ...(isPreviewDeployment()
@@ -65,7 +65,7 @@ export function seoMetadata(
             },
           }),
     openGraph: {
-      title,
+      title: brandedTitle,
       description,
       url: absoluteUrl(path),
       locale: 'fr_FR',
@@ -82,7 +82,7 @@ export function seoMetadata(
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: brandedTitle,
       description,
       images: [absoluteUrl('/opengraph-image')],
     },
@@ -91,7 +91,7 @@ export function seoMetadata(
 export const publicPages: Record<string, [string, string]> = {
   '/': [
     'Scores, calendrier et analyses football | Proba Match',
-    'Consultez les matchs de football, les résultats confirmés, les calendriers et les analyses disponibles. Sources et limites des données sont indiquées.',
+    'Consultez les scores de football, les calendriers des compétitions et les analyses statistiques disponibles sur Proba Match. Sources et limites sont indiquées.',
   ],
   '/matchs': [
     'Matchs de football — scores et calendrier',
