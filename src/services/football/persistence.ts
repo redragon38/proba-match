@@ -492,8 +492,8 @@ export async function persistPlayerProfiles(data: Dataset, profileIds: Set<strin
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
+          // Enrichment verifies only this subset. Keep the calendar expiry.
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });
@@ -612,8 +612,8 @@ export async function persistMatchDetails(
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
+          // Enrichment verifies only this subset. Keep the calendar expiry.
           payload: json(working),
-          expiresAt: new Date(Date.now() + 7 * 3600_000),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });

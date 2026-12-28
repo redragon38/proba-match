@@ -16,7 +16,12 @@ export function cronHandler(
       return Response.json({ error: 'Non autorisé' }, { status: 401 });
     try {
       return Response.json(await work(request));
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.message === 'FOTMOB_ACCESS_PAUSED')
+        return Response.json(
+          { error: 'Accès FotMob refusé, synchronisation suspendue.' },
+          { status: 503, headers: { 'Cache-Control': 'no-store' } },
+        );
       return Response.json(
         { error: 'Synchronisation indisponible. Consultez le journal.' },
         { status: 503 },

@@ -8,13 +8,13 @@ test('recherche clavier et catalogue', async ({ page }) => {
   await page.goto('/equipes');
   const item = page.locator('.catalog-item h2').first();
   const name = (await item.count()) ? await item.innerText() : 'inexistant';
-  await page.getByRole('button', { name: 'Rechercher une équipe ou un joueur' }).click();
+  await page.getByRole('button', { name: 'Rechercher une équipe, un joueur ou un match' }).click();
   await page.getByRole('combobox', { name: 'Rechercher partout' }).fill(name);
   if (name !== 'inexistant') await expect(page.getByRole('option').first()).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Rechercher une équipe ou un joueur' }),
+    page.getByRole('button', { name: 'Rechercher une équipe, un joueur ou un match' }),
   ).toBeFocused();
 });
 test('compétitions repliables', async ({ page }) => {
@@ -37,7 +37,7 @@ test('recherche depuis la page 404', async ({ page }) => {
 test('actualisation automatique sans recharger le document', async ({ page }) => {
   await page.clock.install({ time: new Date() });
   await page.goto('/live', { waitUntil: 'networkidle' });
-  await expect(page.getByRole('heading', { name: 'Le football en direct.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Scores de football en direct' })).toBeVisible();
   await page.evaluate(() => {
     document.documentElement.dataset.testMarker = 'retained';
   });

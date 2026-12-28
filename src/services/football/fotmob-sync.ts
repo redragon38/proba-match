@@ -163,6 +163,7 @@ export async function syncFotmobAdvancedDetails(limit = 3) {
           },
         });
       } catch (error) {
+        if (error instanceof Error && error.message === 'FOTMOB_HTTP_403') throw error;
         failures++;
         log('FOTMOB_DETAILS_FAILED', {
           code:

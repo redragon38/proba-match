@@ -8,6 +8,19 @@ import { footballLease, assertJobActive } from './lease-context';
 /** All writers share the same lease, so OpenFootball cannot overwrite an enrichment snapshot. */
 export async function footballJob<T>(provider: string, work: () => Promise<T>) {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_NOT_CONFIGURED');
+  // A refusal applies to both FotMob jobs, even across process restarts.
+  // Skip before taking the lease or writing another failed run.
+  if (provider === 'fotmob-live' || provider === 'fotmob-details') {
+    const refused = await db.syncRun.findFirst({
+      where: {
+        provider: { in: ['fotmob-live', 'fotmob-details'] },
+        errorCode: 'FOTMOB_HTTP_403',
+        finishedAt: { gt: new Date(Date.now() - 6 * 3600_000) },
+      },
+      select: { id: true },
+    });
+    if (refused) throw new Error('FOTMOB_ACCESS_PAUSED');
+  }
   // Long persistence transactions can occupy the single Vercel pool connection.
   // Keep lease renewal independent so a successful import is not marked lost.
   const heartbeatDb = process.env.VERCEL
