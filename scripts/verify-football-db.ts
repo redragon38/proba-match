@@ -480,6 +480,16 @@ try {
     2,
     'OpenFootball outage preserves local data',
   );
+  // Next runs in a separate process. Advancing Playwright's clock cannot expire
+  // its 10s marker cache. Assert the actual catalogue snapshot before each tick.
+  async function waitForCatalogue(matchId: string, kickoff: string) {
+    await expect.poll(async () => {
+      const response = await originalFetch(`http://localhost:3001/api/matches?date=${day}`);
+      assert.equal(response.status, 200);
+      const result = await response.json();
+      return result.matches.find((row: { id: string }) => row.id === matchId)?.kickoff;
+    }, { timeout: 15000, intervals: [500, 1000] }).toBe(kickoff);
+  }
   if (page) await page.goto(`http://localhost:3001/matchs?date=${day}`);
   document.matches.push({
     ...sourceRow,
@@ -490,14 +500,15 @@ try {
   globalThis.fetch = async () => Response.json(document);
   await run();
   assert.equal(await db.match.count(), 2);
+  const added = (await readLocalDataset()).matches.find((m) => m.id !== id)!;
   if (page) {
+    await waitForCatalogue(added.id, added.kickoff);
     await page.clock.fastForward(31000);
     await expect(
       page.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
     ).toBeVisible();
     await page.screenshot({ path: 'artifacts/automatic-sync.png' });
   }
-  const added = (await readLocalDataset()).matches.find((m) => m.id !== id)!;
   assert.equal(added.competitionId, match.competitionId);
   assert.equal(added.sourceDate, day);
   if (page) await page.goto(`http://localhost:3001/match/${added.id}`);
@@ -507,6 +518,7 @@ try {
   assert.equal(Date.parse(rescheduled.kickoff) - Date.parse(added.kickoff), 3600000);
   assert.equal(await db.match.count(), 2);
   if (page) {
+    await waitForCatalogue(added.id, rescheduled.kickoff);
     await page.clock.fastForward(31000);
     await expect(page.locator('.score-block time')).toHaveAttribute(
       'datetime',
