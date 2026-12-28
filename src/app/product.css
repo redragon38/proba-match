@@ -214,13 +214,19 @@ small,
 .suggestions button {
   min-height: 44px;
 }
-.button,
 .icon-button,
 .favorite-button,
 .side-link,
 .sport-match-card {
   transition:
     background 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+/* Update foreground and background together during theme hydration or switching.
+   Interpolating the background alone can briefly put white text on pale green. */
+.button {
+  transition:
     border-color 0.16s,
     box-shadow 0.16s;
 }
