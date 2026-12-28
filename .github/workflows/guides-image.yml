@@ -1,7 +1,7 @@
 name: Build guides image
 on:
   push:
-    branches: [fix/worker-provider-isolation]
+    branches: [fix/worker-recovery]
 permissions:
   contents: read
 jobs:
@@ -30,14 +30,3 @@ jobs:
               if entry.name.endswith((".js",".json",".mjs",".txt",".html")):
                   assert not re.search(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,}|ghp_[A-Za-z0-9]{36}|postgres(?:ql)?://[^/\s]+:[^/\s]+@",archive.extractfile(entry).read())
           '
-          docker save proba-worker:isolated | gzip > guides.tar.gz
-          sha256sum guides.tar.gz > SHA256SUMS
-          cat SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: guides-${{ github.sha }}
-          path: |
-            guides.tar.gz
-            SHA256SUMS
-          retention-days: 3
-          compression-level: 0

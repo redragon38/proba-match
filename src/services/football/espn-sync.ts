@@ -1,3 +1,4 @@
+import { checkRoom } from './recovery';
 import { db } from '@/database/client';
 import { slugify } from '@/lib/format';
 import { log } from '@/lib/logger';
@@ -26,6 +27,7 @@ const upsert = <T extends { id: string }>(old: T[], fresh: T[]) => [
 export async function syncExpandedFootball(
   options: {
     history?: boolean;
+    recovery?: boolean;
     force?: boolean;
     leagues?: ExpandedLeague[];
     predictions?: boolean;
@@ -35,6 +37,7 @@ export async function syncExpandedFootball(
   return footballJob('espn', async () => {
     const data = await readLocalDataset();
     data.matches = await readLocalHistory();
+    if (options.recovery) checkRoom();
     const provider = new EspnProvider();
     let imported = 0,
       failures = 0,
@@ -239,8 +242,8 @@ export async function syncExpandedFootball(
     if (imported) {
       data.matches.sort((a, b) => b.kickoff.localeCompare(a.kickoff));
       await persistDataset(data, new Set(), { profiles: false });
-      await rebuildElo(data.matches);
-      if (options.predictions !== false) await persistPredictions(data);
+      if (!options.recovery) await rebuildElo(data.matches);
+      if (!options.recovery && options.predictions !== false) await persistPredictions(data);
     }
     return {
       status: failures ? 'partial' : 'success',

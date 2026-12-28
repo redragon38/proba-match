@@ -1,3 +1,4 @@
+import { cronHealth } from './recovery';
 import { db } from '@/database/client';
 import { expandedScopes } from './providers/espn';
 import { openScopes } from './openfootball-sync';
@@ -11,10 +12,14 @@ import { telemetrySnapshot, timed } from '@/services/telemetry';
 export async function footballHealth(now = Date.now()) {
   if (!process.env.DATABASE_URL)
     return { status: 'fail' as const, issues: ['DATABASE_NOT_CONFIGURED'] };
+  const cron = process.env.FOOTBALL_SCHEDULER === 'cron';
   const [snapshot, heartbeat, sources, latest, quota] = await timed('db:health', () =>
     Promise.all([
       healthSnapshot(now),
-      db.cacheEntry.findUnique({ where: { key: 'football:worker' }, select: { payload: true } }),
+      db.cacheEntry.findUnique({
+        where: { key: cron ? 'football:cron-heartbeat' : 'football:worker' },
+        select: { payload: true },
+      }),
       db.dataSource.findMany({
         where: {
           id: {
@@ -54,9 +59,9 @@ export async function footballHealth(now = Date.now()) {
     if (metrics.count >= 5 && metrics.p95Ms != null && metrics.p95Ms > 1000)
       warnings.push(`SLOW_OPERATION:${operation}`);
   }
-  const worker = workerHealth(heartbeat?.payload, now);
+  const worker = cron ? cronHealth(heartbeat?.payload, now) : workerHealth(heartbeat?.payload, now);
   // Hobby cron has a daily cadence and an hour of scheduling tolerance.
-  const maxSourceAge = process.env.VERCEL ? 26 * 3600000 : 7 * 3600000;
+  const maxSourceAge = cron || process.env.VERCEL ? 26 * 3600000 : 7 * 3600000;
   if (!snapshot) issues.push('DATASET_MISSING');
   if (snapshot?.lateResults) warnings.push('OPENFOOTBALL_RESULTS_LATE');
   if (
