@@ -1,0 +1,54 @@
+name: Retire two verified temporary transfers
+on:
+  push:
+    branches: [ops/transfer-490989d]
+    paths: [.github/workflows/retire-transfers.yml]
+permissions:
+  packages: write
+  contents: read
+jobs:
+  retire:
+    if: github.repository == 'redragon38/proba-match' && github.event.before == 'baf5ba03e9fe61c1d84dc5b94995b74ca7143c62' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify owner, sole manifest, tag and digest before retiring each transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request as http,urllib.error
+          pins={
+           'proba-match-app-transfer-490989dec9ba':'sha256:85e0824adcfbae6b44b90476f6e2c22f593780e2ace0625de58eb3d1f29f49fc',
+           'proba-match-worker-transfer-db7a9aa370eb':'sha256:4cf368cff5a91fdffd6c8ed375a7e5a8892a9f449822f7d390520c646dc4572c'}
+          def api(name,suffix='',method='GET'):
+              assert name in pins
+              url='https://api.github.com/users/redragon38/packages/container/'+name+suffix
+              req=http.Request(url,method=method,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              try:
+                  with http.urlopen(req,timeout=20) as r:
+                      if method=='DELETE':
+                          print(name,'DELETE',r.status,flush=True)
+                          assert r.status==204
+                          return
+                      return json.load(r)
+              except urllib.error.HTTPError as err:
+                  print(name,method,err.code,flush=True)
+                  raise
+          def verify(name):
+              p=api(name)
+              assert p['owner']['login'].lower()=='redragon38' and p['name']==name and p['package_type']=='container'
+              versions=api(name,'/versions?per_page=100')
+              print(name,p['id'],[(x['name'],x['metadata']['container']['tags']) for x in versions],flush=True)
+              assert len(versions)==1 and versions[0]['name']==pins[name]
+              assert versions[0]['metadata']['container']['tags']==[name.split('-')[-1]]
+              return p['id']
+          ids={name:verify(name) for name in pins}
+          for name in pins:
+              assert verify(name)==ids[name]
+              api(name,method='DELETE')
+              try: api(name)
+              except urllib.error.HTTPError as err:
+                  if err.code!=404: raise
+              else: raise RuntimeError('package still visible')
+          PY
