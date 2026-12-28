@@ -127,13 +127,10 @@ try {
     const lock = await db.syncLock.findUniqueOrThrow({ where: { key: 'football' } });
     const remaining = lock.expiresAt.getTime() - Date.now();
     assert.ok(
-      remaining > 29 * 60000 && remaining <= 30 * 60000,
+      remaining > 90_000 && remaining <= 120_000,
       'Lease expiry uses UTC regardless of PostgreSQL timezone',
     );
-    await db.syncLock.update({
-      where: { key: 'football' },
-      data: { expiresAt: new Date(Date.now() + 30 * 60000) },
-    });
+    // Exercise the real renewable lease. A timestamp over five minutes ahead is obsolete.
     await assert.rejects(
       footballJob('overlap', async () => ({})),
       /SYNC_ALREADY_RUNNING/,
