@@ -73,7 +73,7 @@ export async function footballJob<T>(provider: string, work: () => Promise<T>) {
         : error instanceof Error && /^[A-Z][A-Z0-9_]{1,63}$/.test(error.message)
           ? error.message
           : 'UNEXPECTED_ERROR';
-    log('FOOTBALL_JOB_FAILED', { code: knownCode, runId: run?.id });
+    log('FOOTBALL_JOB_FAILED', { code: knownCode, runId: run?.id, provider });
     if (run)
       await db.syncRun
         .update({

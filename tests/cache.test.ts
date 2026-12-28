@@ -1,6 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MemoryCache } from '@/services/cache';
+import { datasetCache, MemoryCache } from '@/services/cache';
 describe('Cache partagé en mémoire', () => {
+  it('retains only the latest complete snapshot across successive revisions', async () => {
+    datasetCache.clear();
+    try {
+      for (const revision of [1, 2, 3])
+        await datasetCache.get('dataset:' + revision, async () => revision, 60000, 0);
+      expect(datasetCache.size).toBe(1);
+      expect(await datasetCache.get('dataset:3', async () => -1, 60000, 0)).toBe(3);
+    } finally {
+      datasetCache.clear();
+    }
+  });
   it('coalesce les demandes simultanées', async () => {
     const c = new MemoryCache();
     const loader = vi.fn(async () => 42);

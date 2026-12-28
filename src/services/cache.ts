@@ -80,7 +80,8 @@ export class MemoryCache {
   }
 }
 export const cache = new MemoryCache();
-export const datasetCache = new MemoryCache(2);
+// The previous full snapshot is unreachable once the revision advances.
+export const datasetCache = new MemoryCache(1);
 export const CACHE_TTL = {
   live: 30_000,
   scheduled: 300_000,

@@ -20,6 +20,16 @@ jobs:
           curl -fsS --retry 12 --retry-all-errors --retry-max-time 45 --retry-delay 2 http://127.0.0.1:3000/healthz.txt
           python3 scripts/check-guides.py http://127.0.0.1:3000 --all
           docker image inspect proba-guides:8c30602 --format '{{.Id}} {{.Architecture}} {{.Size}}'
+          docker image inspect proba-guides:8c30602 --format '{{json .Config.Env}}' | python3 -c 'import json,sys; assert all(v.split("=",1)[0] in {"PATH","NODE_VERSION","YARN_VERSION","NODE_ENV","NEXT_TELEMETRY_DISABLED","PORT","HOSTNAME"} for v in json.load(sys.stdin))'
+          docker export check | python3 -c '
+          import re,sys,tarfile
+          archive=tarfile.open(fileobj=sys.stdin.buffer,mode="r|")
+          for entry in archive:
+              if not entry.isfile() or not entry.name.startswith("app/"): continue
+              assert not re.search(r"(^|/)(\.env(\..*)?|id_rsa|id_ed25519|\.npmrc)$",entry.name)
+              if entry.name.endswith((".js",".json",".mjs",".txt",".html")):
+                  assert not re.search(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,}|ghp_[A-Za-z0-9]{36}|postgres(?:ql)?://[^/\s]+:[^/\s]+@",archive.extractfile(entry).read())
+          '
           docker save proba-guides:8c30602 | gzip > guides.tar.gz
           sha256sum guides.tar.gz > SHA256SUMS
           cat SHA256SUMS

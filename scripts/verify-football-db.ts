@@ -292,7 +292,7 @@ try {
   await bindIdentity('api-football', 'team', '2', match.awayId);
   await bindIdentity('api-football', 'match', '123', id);
   if (process.env.FOOTBALL_VERIFY_UI === 'true') {
-    server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', '3001'], {
+    server = spawn(process.execPath, ['--import', './scripts/football-http-fixture.mjs', 'node_modules/next/dist/bin/next', 'start', '-p', '3001'], {
       env: { ...process.env, FOOTBALL_API_KEY: '' },
       stdio: 'ignore',
     });
@@ -321,6 +321,14 @@ try {
       window.document.documentElement.dataset.testDocument = 'unchanged';
     });
     assert.equal((await originalFetch('http://localhost:3001/api/cron/live')).status, 401);
+    const failed = await originalFetch('http://localhost:3001/api/cron/live', {
+      headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
+    });
+    assert.equal(failed.status, 503);
+    assert.ok(await db.syncRun.findFirst({
+      where: { provider: 'fotmob-live', status: 'failed', errorCode: 'FOTMOB_HTTP_502' },
+    }));
+    assert.equal(await db.syncLock.count(), 0);
     assert.equal(
       (
         await originalFetch('http://localhost:3001/api/cron/live', {
