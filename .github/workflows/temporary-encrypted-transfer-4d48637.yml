@@ -1,0 +1,54 @@
+name: Temporary encrypted worker transfer 4d48637
+on:
+  push:
+    branches: [ops/receiver-20261228]
+    paths: ['.github/workflows/temporary-encrypted-transfer-4d48637.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: redragon38/proba-match
+      TAG: temporary-encrypted-worker-4d48637
+      REV: 4d4863748397869b3d9b52ecf0e36c093df00683
+    steps:
+      - name: Confirm build and test-only successor CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/actions/runs/52400222102" --jq .head_sha)" = 26af6c8e92bf9cf6705c5b3df67527121efbfaa8
+          test "$(gh api "repos/$REPO/actions/runs/52400222102" --jq .conclusion)" = success
+          test "$(gh api "repos/$REPO/actions/runs/52401240450" --jq .head_sha)" = e95e161ee9961efaa57c1216a39bb55c61a8a105
+          test "$(gh api "repos/$REPO/actions/runs/52401240450" --jq .conclusion)" = success
+          test "$(gh api "repos/$REPO/compare/$REV...e95e161ee9961efaa57c1216a39bb55c61a8a105" --jq '[.files[].filename]|join(",")')" = tests/e2e/probability-ui.spec.ts
+      - name: Independently verify encrypted artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/actions/artifacts/18093342449" --jq .workflow_run.id)" = 52400222102
+          gh api "repos/$REPO/actions/artifacts/18093342449/zip" > worker.zip
+          echo 'e1f8dc7e2ea17cd68a2f00f56d28dd4958ed8aff31972515fad46ee15c0b9f23  worker.zip' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,zipfile
+          with zipfile.ZipFile('worker.zip') as archive:
+              assert archive.namelist()==['worker.age']
+              with archive.open('worker.age') as f:
+                  magic=b'age-encryption.org/v1\n'
+                  first=f.read(len(magic))
+                  assert first==magic
+                  h=hashlib.sha256(first)
+                  for block in iter(lambda:f.read(1048576),b''): h.update(block)
+              assert h.hexdigest()=='9bfef1716f8d9a1845f0a4fa025486622d2306a707fa0aa36f2216872e36f5fb'
+          PY
+      - name: Publish only unreadable ciphertext for temporary VPS retrieval
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Transfer release already exists; refusing overwrite"; exit 1
+          fi
+          gh release create "$TAG" worker.zip --repo "$REPO" --target "$REV" --prerelease --latest=false --title 'Temporary encrypted VPS worker transfer' --notes 'Encrypted transport only. No plaintext Docker image or private key. This temporary release will be deleted after verified deployment.'
