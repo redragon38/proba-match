@@ -36,6 +36,17 @@ class Audit(unittest.TestCase):
             self.assertIn('--no-deps',args)
             self.assertIn('--no-build',args)
             self.assertEqual(args[-1],'app')
+    def test_public_pins(self):
+        import json
+        for svc in ship.IMAGES:
+            ref='ghcr.io/redragon38/proba-match-'+svc+'-transfer-'+ship.IMAGES[svc][0][:12]+'@sha256:'+ship.PINS[svc]
+            m={'Architecture':'amd64','Os':'linux','Id':'test','RepoDigests':[ref],'Config':{'Labels':{'org.opencontainers.image.revision':ship.IMAGES[svc][0]}}}
+            with patch.object(ship.subprocess,'run') as call,patch.object(ship,'run',return_value=json.dumps([m])):
+                self.assertEqual(ship.pull(svc),'test')
+                self.assertEqual(call.call_args.args[0][-1],ref)
+            m['RepoDigests']=[]
+            with patch.object(ship.subprocess,'run'),patch.object(ship,'run',return_value=json.dumps([m])):
+                with self.assertRaises(SystemExit): ship.pull(svc)
     def test_auto_rollback(self):
         import os
         cwd=os.getcwd()

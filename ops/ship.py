@@ -71,6 +71,24 @@ def load(svc):
     label=run('docker','image','inspect','-f','{{index .Config.Labels "org.opencontainers.image.revision"}}',tag)
     require(label==rev,'revision mismatch')
     return run('docker','image','inspect','-f','{{.Id}}',tag)
+PINS = {
+    'app': '85e0824adcfbae6b44b90476f6e2c22f593780e2ace0625de58eb3d1f29f49fc',
+    'worker': '4cf368cff5a91fdffd6c8ed375a7e5a8892a9f449822f7d390520c646dc4572c',
+}
+
+def pull(svc):
+    rev=IMAGES[svc][0]
+    digest=PINS[svc]
+    require(len(digest)==64 and all(c in '0123456789abcdef' for c in digest),'missing registry digest')
+    ref='ghcr.io/redragon38/proba-match-'+svc+'-transfer-'+rev[:12]+'@sha256:'+digest
+    with tempfile.TemporaryDirectory() as empty:
+        subprocess.run(['docker','--config',empty,'pull','--platform','linux/amd64',ref],check=True)
+    meta=json.loads(run('docker','image','inspect',ref))[0]
+    require(meta['Architecture']=='amd64' and meta['Os']=='linux','wrong platform')
+    require(meta['Config']['Labels']['org.opencontainers.image.revision']==rev,'wrong release')
+    require(ref in meta['RepoDigests'],'registry digest mismatch')
+    return meta['Id']
+
 def current(svc):
     return run('docker','inspect','-f','{{.Image}}','app-'+svc+'-1')
 def switch(svc,target):
@@ -93,8 +111,15 @@ def main(action):
         operate(action)
 def operate(action):
     if action=='fetch': return fetch()
+    if action=='pull':
+        for svc in IMAGES:
+            preflight()
+            print(svc,pull(svc))
+        return
+    public=action in ('web','jobs')
+    action={'web':'app','jobs':'worker'}.get(action,action)
     svc=action.removeprefix('undo-')
-    require(svc in IMAGES,'fetch | app | worker | undo-worker | undo-app')
+    require(svc in IMAGES,'pull | web | jobs | undo-worker | undo-app | fetch | app | worker')
     before=STATE/(svc+'.before')
     after=STATE/(svc+'.after')
     snapshot=STATE/(svc+'.compose')
@@ -114,7 +139,7 @@ def operate(action):
         shutil.copyfile(CONFIG,snapshot)
         before.write_text(old)
     run('docker','tag',old,'proba-before-'+svc+':'+old[7:19])
-    target=load(svc)
+    target=pull(svc) if public else load(svc)
     after.write_text(target)
     try:
         switch(svc,target)
