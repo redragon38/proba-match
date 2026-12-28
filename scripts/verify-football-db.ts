@@ -428,12 +428,10 @@ try {
   assert.equal(data.matches[0].statistics.find((s) => s.label === 'Possession')?.home, 60);
   assert.equal(data.matches[0].lineups.length, 2);
   if (page) {
-    const live = await (await originalFetch('http://localhost:3001/api/live')).json();
-    assert.equal(
-      live.matches.find((m: { id: string }) => m.id === id)?.homeScore,
-      1,
-      'Internal live API receives updated score',
-    );
+    await expect.poll(async () => {
+      const live = await (await originalFetch('http://localhost:3001/api/live')).json();
+      return live.matches.find((m: { id: string }) => m.id === id)?.homeScore;
+    }, { timeout: 15000, intervals: [500, 1000] }).toBe(1);
     await page.clock.fastForward(31000);
     await expect(page.locator('.score-block > strong')).toHaveText('1 : 0');
     await expect(page.getByText('Integration Scorer', { exact: true })).toBeVisible();
@@ -457,6 +455,12 @@ try {
   );
   assert.equal((await db.standing.findFirstOrThrow({ where: { teamId: match.homeId } })).points, 3);
   if (page) {
+    // Browser clock jumps do not advance the separate Next server's 10s revision TTL.
+    await expect.poll(async () => {
+      const res = await originalFetch('http://localhost:3001/api/live?ids=' + encodeURIComponent(id) + '&detail=1');
+      const live = await res.json();
+      return live.matches.find((m: { id: string }) => m.id === id)?.homeScore;
+    }, { timeout: 15000, intervals: [500, 1000] }).toBe(2);
     await page.clock.fastForward(31000);
     await expect(page.locator('.score-block > strong')).toHaveText('2 : 0');
   }
