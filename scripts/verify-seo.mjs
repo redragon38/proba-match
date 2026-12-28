@@ -87,6 +87,8 @@ try {
       '/bilan-predictions',
       '/a-propos',
       '/methodologie',
+      '/guides-football',
+      '/guides-football/gambardella-fc-bondues-losc-tirage-novembre-2026',
       '/comprendre-probabilites',
       '/lexique-football',
       '/sources-donnees',

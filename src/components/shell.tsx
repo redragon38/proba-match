@@ -264,6 +264,7 @@ export function Shell({
             <span>© {year} Proba Match · Le football, éclairé par les données.</span>
             <nav>
               <Link href="/a-propos">À propos</Link>
+              <Link href="/guides-football">Guides du football</Link>
               <Link href="/methodologie">Méthodologie</Link>
               <Link href="/analyses">Analyses</Link>
               <Link href="/bilan-predictions">Bilan des prédictions</Link>

@@ -88,6 +88,7 @@ export function seoMetadata(
     },
   };
 }
+import { footballGuidePath, footballGuides, footballGuidesPath } from './football-guides';
 export const publicPages: Record<string, [string, string]> = {
   '/': [
     'Scores, calendrier et analyses football | Proba Match',
@@ -129,6 +130,16 @@ export const publicPages: Record<string, [string, string]> = {
     'À propos de Proba Match',
     'Découvrez Proba Match, une plateforme gratuite de statistiques football : origine des données, transparence des analyses et limites des projections.',
   ],
+  [footballGuidesPath]: [
+    'Guides du football et actualités des compétitions',
+    'Retrouvez les dates, tirages et résultats des compétitions de football, ainsi que les règles et décisions arbitrales expliquées.',
+  ],
+  ...Object.fromEntries(
+    footballGuides.map((g) => [
+      footballGuidePath(g.slug),
+      [g.title, g.description] as [string, string],
+    ]),
+  ),
   '/methodologie': [
     'Méthodologie — sources et modèle Elo–Poisson',
     'Comprenez les sources OpenFootball, ESPN et API-Football, le modèle Elo–Poisson, les probabilités et les limites des analyses Proba Match.',
@@ -147,6 +158,8 @@ export const publicPages: Record<string, [string, string]> = {
   ],
 };
 export const editorialPaths = [
+  footballGuidesPath,
+  ...footballGuides.map((g) => footballGuidePath(g.slug)),
   '/a-propos',
   '/methodologie',
   '/comprendre-probabilites',
