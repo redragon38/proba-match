@@ -10,12 +10,19 @@ const config: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   async redirects() {
-    return legacySiteHosts.map((host) => ({
-      source: '/:path*',
-      has: [{ type: 'host' as const, value: host }],
-      destination: `${canonicalSiteOrigin}/:path*`,
-      permanent: true,
-    }));
+    return [
+      {
+        source: '/equipe/manchester-city-fc-5db9065c',
+        destination: `${canonicalSiteOrigin}/equipe/manchester-city-fc-fc24e65d`,
+        statusCode: 301 as const,
+      },
+      ...legacySiteHosts.map((host) => ({
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: host }],
+        destination: `${canonicalSiteOrigin}/:path*`,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     const publicHttps =

@@ -338,7 +338,7 @@
   font-weight: 650;
 }
 .profile-tabs a:hover,
-.detail-tabs a:hover {
+.detail-tabs :is(a, button):hover {
   color: var(--green);
 }
 @media (prefers-reduced-motion: reduce) {

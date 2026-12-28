@@ -30,11 +30,18 @@ test('onglets match et liens vers les équipes du catalogue réel', async ({ pag
   );
   await page.goto('/match/' + matches[0].slug);
   await expect(page.locator('main h1')).toHaveCount(1);
-  for (const tab of ['Statistiques', 'Compositions', 'Événements']) {
+  await expect(page.locator('.detail-tabs a[href*="onglet="]')).toHaveCount(0);
+  for (const [tab, key] of [
+    ['Statistiques', 'statistiques'],
+    ['Compositions', 'compositions'],
+    ['Événements', 'evenements'],
+  ]) {
     await page
       .getByRole('navigation', { name: 'Rubriques du match' })
-      .getByRole('link', { name: tab, exact: true })
+      .getByRole('button', { name: tab, exact: true })
       .click();
+    await expect(page).toHaveURL(new RegExp('onglet=' + key));
+    await expect(page.locator('.detail-tabs button[aria-current="page"]')).toHaveText(tab);
     await expect(page.locator('main')).toBeVisible();
   }
   await page.locator('.match-headline a[href^="/equipe/"]').first().click();

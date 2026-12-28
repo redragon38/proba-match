@@ -162,7 +162,7 @@
     display: none;
   }
 
-  .detail-tabs a,
+  .detail-tabs :is(a, button),
   .profile-tabs a,
   .match-filters button,
   .segmented button,

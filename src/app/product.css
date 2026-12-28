@@ -398,12 +398,12 @@ small,
   scrollbar-width: thin;
   gap: 2px;
 }
-.detail-tabs a {
+.detail-tabs :is(a, button) {
   flex-shrink: 0;
   min-height: 48px;
   padding-inline: 18px;
 }
-.detail-tabs a.active {
+.detail-tabs :is(a, button).active {
   color: var(--green);
   background: var(--green-light);
   border-radius: 8px 8px 0 0;
@@ -630,7 +630,7 @@ small,
   .detail-tabs {
     padding-inline: 4px;
   }
-  .detail-tabs a {
+  .detail-tabs :is(a, button) {
     padding-inline: 13px;
   }
   .profile-shortcuts {
@@ -754,7 +754,7 @@ body {
 .sport-card-meta,
 .sport-card-projection > span,
 .match-filters button,
-.detail-tabs > a,
+.detail-tabs > :is(a, button),
 .prob-labels,
 .prob-labels b,
 .prediction-essential-title,
@@ -827,7 +827,7 @@ body {
   padding-bottom: 16px;
   font-size: 12px;
 }
-.detail-tabs > a {
+.detail-tabs > :is(a, button) {
   padding-block: 14px;
 }
 .prediction-outcome > strong,

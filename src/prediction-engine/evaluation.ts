@@ -1,5 +1,11 @@
 import type { EvaluatedPrediction } from '@/types/football';
-export function metrics(rows: EvaluatedPrediction[]) {
+type MetricRow = Pick<EvaluatedPrediction, 'homeScore' | 'awayScore'> & {
+  prediction: Pick<
+    EvaluatedPrediction['prediction'],
+    'home' | 'draw' | 'away' | 'expectedHome' | 'expectedAway' | 'scores'
+  >;
+};
+export function metrics<T extends MetricRow>(rows: T[]) {
   if (!rows.length) return null;
   let correct = 0,
     brier = 0,

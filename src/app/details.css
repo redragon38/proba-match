@@ -15,7 +15,7 @@
   .metrics.three .metric strong {
     font-size: 23px;
   }
-  .detail-tabs > a {
+  .detail-tabs > :is(a, button) {
     padding: 16px;
   }
 }
@@ -99,7 +99,7 @@
   .detail-tabs {
     padding: 0 8px;
   }
-  .detail-tabs > a {
+  .detail-tabs > :is(a, button) {
     font-size: 12px;
     padding: 14px 12px;
   }

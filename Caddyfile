@@ -6,5 +6,6 @@ proba-match.com {
 
 www.proba-match.com {
 	header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+	redir /equipe/manchester-city-fc-5db9065c https://proba-match.com/equipe/manchester-city-fc-fc24e65d 301
 	redir https://proba-match.com{uri} permanent
 }

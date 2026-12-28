@@ -20,3 +20,18 @@ it('preserves the historical guides and exposes each article exactly once', () =
     expect(guide.source.url).toMatch(/^https:/);
   }
 });
+
+it('publie le lot des 27 et 28 décembre avec des liens résolus et des sources distinctes', () => {
+  const batch = footballGuides.filter((g) => g.publishedAt === '2026-12-28');
+  expect(batch.length).toBeGreaterThanOrEqual(5);
+  const slugs = new Set(footballGuides.map((g) => g.slug));
+  expect(slugs.size).toBe(footballGuides.length);
+  expect(new Set(batch.map((g) => g.source.url)).size).toBeGreaterThanOrEqual(5);
+  for (const guide of batch) {
+    expect(guide.related.length).toBeGreaterThan(0);
+    for (const link of guide.related) {
+      expect(slugs.has(link)).toBe(true);
+      expect(link).not.toBe(guide.slug);
+    }
+  }
+});

@@ -1,7 +1,7 @@
 name: Build guides image
 on:
   push:
-    branches: [fix/restore-guides]
+    branches: ['editorial/**']
 permissions:
   contents: read
 jobs:
@@ -15,12 +15,12 @@ jobs:
       - name: Build and verify runner
         run: |
           set -euo pipefail
-          docker build --target runner --label org.opencontainers.image.revision="$GITHUB_SHA" -t proba-guides:8c30602 .
-          docker run -d --name check -p 127.0.0.1:3000:3000 proba-guides:8c30602
+          docker build --target runner --label org.opencontainers.image.revision="$GITHUB_SHA" -t proba-guides:$GITHUB_SHA .
+          docker run -d --name check -p 127.0.0.1:3000:3000 proba-guides:$GITHUB_SHA
           curl -fsS --retry 12 --retry-all-errors --retry-max-time 45 --retry-delay 2 http://127.0.0.1:3000/healthz.txt
           python3 scripts/check-guides.py http://127.0.0.1:3000 --all
-          docker image inspect proba-guides:8c30602 --format '{{.Id}} {{.Architecture}} {{.Size}}'
-          docker image inspect proba-guides:8c30602 --format '{{json .Config.Env}}' | python3 -c 'import json,sys; assert all(v.split("=",1)[0] in {"PATH","NODE_VERSION","YARN_VERSION","NODE_ENV","NEXT_TELEMETRY_DISABLED","PORT","HOSTNAME"} for v in json.load(sys.stdin))'
+          docker image inspect proba-guides:$GITHUB_SHA --format '{{.Id}} {{.Architecture}} {{.Size}}'
+          docker image inspect proba-guides:$GITHUB_SHA --format '{{json .Config.Env}}' | python3 -c 'import json,sys; assert all(v.split("=",1)[0] in {"PATH","NODE_VERSION","YARN_VERSION","NODE_ENV","NEXT_TELEMETRY_DISABLED","PORT","HOSTNAME"} for v in json.load(sys.stdin))'
           docker export check | python3 -c '
           import re,sys,tarfile
           archive=tarfile.open(fileobj=sys.stdin.buffer,mode="r|")
@@ -30,14 +30,20 @@ jobs:
               if entry.name.endswith((".js",".json",".mjs",".txt",".html")):
                   assert not re.search(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,}|ghp_[A-Za-z0-9]{36}|postgres(?:ql)?://[^/\s]+:[^/\s]+@",archive.extractfile(entry).read())
           '
-          docker save proba-guides:8c30602 | gzip > guides.tar.gz
-          sha256sum guides.tar.gz > SHA256SUMS
-          cat SHA256SUMS
+      - name: Encrypt the verified web image for the VPS
+        if: hashFiles('ops/web-recipient.txt') != ''
+        run: |
+          set -euo pipefail
+          recipient=$(cat ops/web-recipient.txt)
+          [[ "$recipient" =~ ^age1[a-z0-9]{58}$ ]]
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          docker save proba-guides:$GITHUB_SHA | gzip -1 | age -r "$recipient" -o web.age
+          sha256sum web.age
       - uses: actions/upload-artifact@v4
+        if: hashFiles('ops/web-recipient.txt') != ''
         with:
-          name: guides-${{ github.sha }}
-          path: |
-            guides.tar.gz
-            SHA256SUMS
-          retention-days: 3
+          name: encrypted-web-${{ github.sha }}
+          path: web.age
+          retention-days: 2
           compression-level: 0
