@@ -490,6 +490,23 @@ try {
       return result.matches.find((row: { id: string }) => row.id === matchId)?.kickoff;
     }, { timeout: 15000, intervals: [500, 1000] }).toBe(kickoff);
   }
+  async function checkPublishedPage(browserPage: Page, expected: string) {
+    // Route handlers and server components may keep separate in-process caches.
+    // Probe the same SSR entry point without reloading the already-open browser.
+    await expect.poll(async () => {
+      const res = await originalFetch(browserPage.url());
+      assert.equal(res.status, 200);
+      return (await res.text()).includes(expected);
+    }, { timeout: 16000, intervals: [1000] }).toBe(true);
+    const poll = browserPage.waitForResponse(
+      r => new URL(r.url()).pathname === '/api/updates',
+      { timeout: 35000 },
+    );
+    await browserPage.clock.fastForward(31000);
+    const response = await poll;
+    assert.equal(response.status(), 200);
+    assert.equal((await response.json()).revision, (await readLocalDataset()).revision);
+  }
   if (page) await page.goto(`http://localhost:3001/matchs?date=${day}`);
   document.matches.push({
     ...sourceRow,
@@ -503,7 +520,7 @@ try {
   const added = (await readLocalDataset()).matches.find((m) => m.id !== id)!;
   if (page) {
     await waitForCatalogue(added.id, added.kickoff);
-    await page.clock.fastForward(31000);
+    await checkPublishedPage(page, 'Integration New Opponent');
     await expect(
       page.locator('.match-row').filter({ hasText: 'Integration New Opponent' }),
     ).toBeVisible();
@@ -519,7 +536,7 @@ try {
   assert.equal(await db.match.count(), 2);
   if (page) {
     await waitForCatalogue(added.id, rescheduled.kickoff);
-    await page.clock.fastForward(31000);
+    await checkPublishedPage(page, rescheduled.kickoff);
     await expect(page.locator('.score-block time')).toHaveAttribute(
       'datetime',
       rescheduled.kickoff,
