@@ -17,7 +17,7 @@ jobs:
           set -euo pipefail
           docker build --target runner --label org.opencontainers.image.revision="$GITHUB_SHA" -t proba-guides:8c30602 .
           docker run -d --name check -p 127.0.0.1:3000:3000 proba-guides:8c30602
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/healthz.txt
+          curl -fsS --retry 12 --retry-all-errors --retry-max-time 45 --retry-delay 2 http://127.0.0.1:3000/healthz.txt
           python3 scripts/check-guides.py http://127.0.0.1:3000 --all
           docker image inspect proba-guides:8c30602 --format '{{.Id}} {{.Architecture}} {{.Size}}'
           docker save proba-guides:8c30602 | gzip > guides.tar.gz
