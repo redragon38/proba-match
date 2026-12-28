@@ -1,0 +1,68 @@
+name: Transfer pinned runner images
+on:
+  push:
+    branches: [ops/transfer-490989d]
+    paths: [.github/workflows/verified-transfer.yml]
+permissions:
+  actions: read
+  contents: read
+  packages: write
+concurrency: transfer-490989d
+jobs:
+  transfer:
+    if: github.repository == 'redragon38/proba-match'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both original archives and inspect runner contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys, subprocess as sp, zipfile, json, tarfile, re, shutil
+          from pathlib import Path
+          sys.path.insert(0, 'ops')
+          from ship import IMAGES, digest
+          for svc,(rev,tag,aid,expected,inner) in IMAGES.items():
+              package='proba-match-'+svc+'-transfer-'+rev[:12]
+              target='ghcr.io/redragon38/'+package+':'+rev[:12]
+              with open(svc+'.zip','wb') as out:
+                  sp.run(['gh','api','repos/redragon38/proba-match/actions/artifacts/'+aid+'/zip'],stdout=out,check=True)
+              assert digest(Path(svc+'.zip'))==expected
+              with zipfile.ZipFile(svc+'.zip') as z, z.open('guides.tar.gz') as src, open(svc+'.gz','wb') as dst:
+                  shutil.copyfileobj(src,dst)
+              assert digest(Path(svc+'.gz'))==inner
+              sp.run(['docker','load','-i',svc+'.gz'],check=True)
+              meta=json.loads(sp.check_output(['docker','image','inspect',tag]))[0]
+              assert meta['Architecture']=='amd64' and meta['Os']=='linux'
+              assert meta['Config']['Labels']['org.opencontainers.image.revision']==rev
+              assert all(e.split('=',1)[0] in {'PATH','NODE_VERSION','YARN_VERSION','NODE_ENV','NEXT_TELEMETRY_DISABLED','PORT','HOSTNAME'} for e in meta['Config']['Env'])
+              cid=sp.check_output(['docker','create',tag],text=True).strip()
+              sp.run(['docker','export','-o',svc+'.tar',cid],check=True)
+              with tarfile.open(svc+'.tar') as archive:
+                  for f in archive:
+                      if not f.isfile() or not f.name.startswith('app/'): continue
+                      assert not re.search(r'(^|/)(\.env(\..*)?|id_rsa|id_ed25519|\.npmrc|.*\.(sql|sqlite|dump))$',f.name)
+                      if f.name.endswith(('.js','.mjs','.json','.html','.txt')):
+                          assert not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,}|ghp_[A-Za-z0-9]{36}|postgres(?:ql)?://[^/\s]+:[^/\s]+@',archive.extractfile(f).read())
+              sp.run(['docker','tag',tag,target],check=True)
+              print('VERIFIED',target,meta['Id'],rev)
+              with open('targets','a') as output: print(package,target,file=output)
+          PY
+      - name: Publish new transfer packages only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          while read -r package target; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/users/redragon38/packages/container/$package")
+            test "$code" = 404 || { echo "$package status $code, refusing upload"; exit 1; }
+            if docker manifest inspect "$target" >/dev/null 2>&1; then exit 1; fi
+            docker push --platform linux/amd64 "$target"
+            docker buildx imagetools inspect "$target"
+          done < targets
