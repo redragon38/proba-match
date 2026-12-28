@@ -31,7 +31,7 @@ export const getDataset = requestCache(async function getDataset(): Promise<Data
           }),
         ),
       10_000,
-      20_000,
+      0, // Await a fresh revision on the first request after expiry.
     );
     return await datasets
       .get(
