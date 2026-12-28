@@ -92,7 +92,7 @@ def load_image(state,rev,expected,inner,imageid):
     age=shutil.which('age') or str(BASE/'tools/usr/bin/age')
     key=BASE/'recipient.key'
     require(key.is_file() and not key.is_symlink() and key.stat().st_uid==0 and key.stat().st_mode&0o077==0,'unsafe recipient key')
-    with zipfile.ZipFile(archive) as z, tempfile.TemporaryFile(dir=state) as encrypted, tempfile.TemporaryFile(dir=state) as tar:
+    with zipfile.ZipFile(archive) as z, tempfile.TemporaryFile(dir=state,buffering=0) as encrypted, tempfile.TemporaryFile(dir=state,buffering=0) as tar:
         require(z.namelist()==['web.age'],'unexpected ZIP members')
         i=z.getinfo('web.age'); require(i.file_size<250_000_000,'bad age size')
         with z.open(i) as src: shutil.copyfileobj(src,encrypted)
@@ -102,6 +102,7 @@ def load_image(state,rev,expected,inner,imageid):
         subprocess.run([age,'--decrypt','-i',str(key)],stdin=encrypted,stdout=tar,check=True)
         require(tar.tell()<250_000_000,'unexpected compressed image size');tar.seek(0)
         require(tar.read(2)==b'\x1f\x8b','not gzip');tar.seek(0)
+        os.lseek(tar.fileno(),0,os.SEEK_SET) # Child process consumes the actual descriptor offset.
         subprocess.run(['docker','load'],stdin=tar,check=True)
     tag='proba-guides:'+rev
     meta=json.loads(run('docker','image','inspect',tag))[0]
