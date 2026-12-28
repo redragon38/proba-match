@@ -28,7 +28,7 @@ NEW_PATH='/equipe/manchester-city-fc-fc24e65d'
 def require(ok,msg):
     if not ok: raise RuntimeError(msg)
 def run(*args):
-    return subprocess.check_output(args,text=True).strip()
+    return subprocess.check_output(args,text=True,timeout=45).strip()
 def digest(path):
     with open(path,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def current(service):
@@ -62,6 +62,7 @@ def fetch_archive(state, expected):
     if dest.exists() and digest(dest)==expected:
         print('Encrypted ZIP already verified'); return
     # Accept only the supplied signed HTTPS URL to the file host; entered as hex without echo.
+    print('Preflight OK; the encrypted archive URL must be entered on the terminal.',flush=True)
     raw=getpass.getpass('Paste URL encoded as hexadecimal (hidden): ')
     try:
         url=bytes.fromhex(raw).decode('utf-8'); parsed=urllib.parse.urlsplit(url)
@@ -168,7 +169,10 @@ def check_articles():
         require(code==200 and final==p and '<h1' in html and 'rel="canonical" href="'+p+'"' in html,'article HTTP/content/canonical failed: '+slug)
         require('name="robots" content="noindex' not in html,'article noindex: '+slug)
         print('Article 200',slug,flush=True)
-    code,sitemap,_=http(ORIGIN+'/sitemap.xml');require(code==200 and all(ORIGIN+'/guides-football/'+x in sitemap for x in NEW_ARTICLES),'sitemap missing new guides')
+    # Test the newly deployed app's sitemap directly; reverse-proxy cache may still hold the previous generation.
+    sitemap=run('docker','exec','app-app-1','node','-e',
+      "fetch('http://127.0.0.1:3000/sitemap.xml',{signal:AbortSignal.timeout(20000)}).then(async r=>{if(!r.ok)process.exit(1);console.log(await r.text())}).catch(()=>process.exit(1))")
+    require(all(ORIGIN+'/guides-football/'+x in sitemap for x in NEW_ARTICLES),'new application sitemap missing guides')
 
 def check_redirect():
     for host in ['https://proba-match.com','https://www.proba-match.com']:
