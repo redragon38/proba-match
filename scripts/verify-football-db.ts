@@ -595,6 +595,13 @@ try {
     const profiles = (await readLocalDataset()).players;
     assert.ok(profiles.length, 'Controlled provider fixtures create player profiles');
     for (const profile of profiles) {
+      // The fixture changes an existing display name without changing the player URL.
+      // A 200 alone can still represent the previous cached revision.
+      await expect.poll(async () => {
+        const res = await originalFetch(`http://localhost:3001/joueur/${profile.slug}`);
+        assert.equal(res.status, 200);
+        return (await res.text()).match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1];
+      }, { timeout: 16000, intervals: [1000] }).toBe(profile.name);
       for (const width of [320, 390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const response = await page.goto(`http://localhost:3001/joueur/${profile.slug}`);
