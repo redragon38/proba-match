@@ -1,0 +1,23 @@
+name: Remove temporary encrypted transfer 4d48637
+on:
+  push:
+    branches: [ops/receiver-20261228]
+    paths: [.github/workflows/cleanup-transfer-4d48637.yml]
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: redragon38/proba-match
+    steps:
+      - name: Verify and remove only the temporary encrypted release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=temporary-encrypted-worker-4d48637
+          gh release view "$tag" --json isPrerelease,tagName,assets --jq 'select(.isPrerelease == true and .tagName == "temporary-encrypted-worker-4d48637" and (.assets | length) == 1 and .assets[0].name == "worker.zip") | .tagName' | grep -Fx "$tag"
+          gh release delete "$tag" --cleanup-tag --yes
+          if gh release view "$tag" >/dev/null 2>&1; then exit 1; fi
+          echo "Temporary encrypted transfer release removed"
