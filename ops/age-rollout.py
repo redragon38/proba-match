@@ -95,7 +95,7 @@ def load_image(state,rev,expected,inner,imageid):
         require(z.namelist()==['web.age'],'unexpected ZIP members')
         i=z.getinfo('web.age'); require(i.file_size<250_000_000,'bad age size')
         with z.open(i) as src: shutil.copyfileobj(src,encrypted)
-        encrypted.seek(0); require(encrypted.read(21)==b'age-encryption.org/v1\n','not age encrypted'); encrypted.seek(0)
+        encrypted.seek(0); require(encrypted.read(len(b'age-encryption.org/v1\n'))==b'age-encryption.org/v1\n','not age encrypted'); encrypted.seek(0)
         require(hashlib.file_digest(encrypted,'sha256').hexdigest()==inner,'ciphertext digest mismatch'); encrypted.seek(0)
         # Complete authentication/decryption before calling docker load.
         subprocess.run([age,'--decrypt','-i',str(key)],stdin=encrypted,stdout=tar,check=True)
