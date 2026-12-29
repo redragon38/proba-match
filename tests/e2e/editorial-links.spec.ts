@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
-import guides from '../../content/guides-football.json';
+import { readFileSync } from 'node:fs';
+const guides: { slug: string; title: string; publishedAt?: string }[] = JSON.parse(
+  readFileSync('content/guides-football.json', 'utf8'),
+);
 
 test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
 
@@ -15,7 +18,12 @@ test('home links to dated articles without JavaScript', async ({ page }) => {
     const response = await page.goto(path!);
     expect(response?.status()).toBe(200);
     await expect(page.locator('main h1')).toHaveText(article!.title);
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', new RegExp(path! + '$'));
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      new RegExp(path! + '$'),
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
   }
 });
