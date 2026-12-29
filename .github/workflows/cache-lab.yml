@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash ops/lab30/run.sh
+      - run: bash ops/lab30/vps.sh
 
   web-mount:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash ops/lab30/mount.sh
+      - run: bash ops/lab30/real.sh
