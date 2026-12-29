@@ -1,3 +1,4 @@
+import { displayResult } from '@/lib/display-results';
 import { footballGuides, footballGuidePath } from '@/lib/football-guides';
 import { publicMetadata } from '@/lib/seo';
 import Link from 'next/link';
@@ -92,7 +93,10 @@ export default async function Home({
     /^\d{4}-\d{2}-\d{2}$/.test(query.date) &&
     Number.isFinite(new Date(query.date).getTime())
       ? query.date
-      : closestMatchDate(data, query.statut);
+      : closestMatchDate(
+          { ...data, matches: data.matches.map((m) => displayResult(m, data)) },
+          query.statut,
+        );
   const upcomingMatches = upcomingSelection(data);
   const view = dashboardDataset(data, date, upcomingMatches);
   const now = Date.parse(data.updatedAt);

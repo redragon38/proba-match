@@ -1,4 +1,5 @@
 'use client';
+import { displayResult } from '@/lib/display-results';
 import { PageShortcuts } from '@/components/page-shortcuts';
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
@@ -91,7 +92,8 @@ export function Dashboard({
         (status === 'all' || status === 'favorites' || match.status === status),
     );
   const activeDate = hasMatchesToday ? today : initialDate;
-  const live = useLive(data.matches);
+  const raw = useLive(data.matches);
+  const live = { ...raw, matches: raw.matches.map((m) => displayResult(m, data)) };
   const dayMatches = full
     ? live.matches
     : live.matches.filter(

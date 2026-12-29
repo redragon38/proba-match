@@ -1,3 +1,4 @@
+import { displayResult } from '@/lib/display-results';
 import Link from 'next/link';
 import { redirect, notFound } from 'next/navigation';
 import { publicMetadata, catalogueMetadata, catalogueSize } from '@/lib/seo';
@@ -8,6 +9,7 @@ import { dateKey } from '@/lib/format';
 import { dashboardDataset } from '@/services/football/read-model';
 import {
   matchSelection,
+  matchSummary,
   upcomingSelection,
   type MatchQuery,
 } from '@/services/football/match-selection';
@@ -36,7 +38,14 @@ export default async function Matches({ searchParams }: { searchParams: Promise<
     notFound();
   let selection;
   try {
-    selection = matchSelection(data, q);
+    const rows = data.matches.map((m) => displayResult(m, data));
+    const originals = new Map(
+      rows.flatMap((row, i) =>
+        row.editorialSource ? [[row.id, matchSummary(data.matches[i])] as const] : [],
+      ),
+    );
+    const selected = matchSelection({ ...data, matches: rows }, q);
+    selection = { ...selected, matches: selected.matches.map((m) => originals.get(m.id) ?? m) };
   } catch {
     return (
       <div className="page">

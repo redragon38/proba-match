@@ -1,3 +1,4 @@
+import { displayResult } from '@/lib/display-results';
 import { matchStructuredData } from '@/lib/sports-structured-data';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { seoMetadata, matchIndexable } from '@/lib/seo';
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const m = data.matches.find((m) => m.slug === id || m.id === id);
   if (!m) notFound();
   const prediction = (await getPredictions(data, new Set([m.id]), false))[m.id];
-  const copy = matchSeoCopy(m, data, Boolean(prediction));
+  const copy = matchSeoCopy(displayResult(m, data), data, Boolean(prediction));
   return seoMetadata(
     `/match/${m.slug}`,
     copy.title,
@@ -40,7 +41,8 @@ export default async function Page({
     permanentRedirect(
       `/match/${m.slug}${q.onglet ? `?onglet=${encodeURIComponent(q.onglet)}` : ''}`,
     );
-  const structured = data.source !== 'demo' ? matchStructuredData(m, data) : null;
+  const structured =
+    data.source !== 'demo' ? matchStructuredData(displayResult(m, data), data) : null;
   const allowed = [
     'apercu',
     'prediction',
