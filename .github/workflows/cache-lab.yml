@@ -1,24 +1,25 @@
-name: Cache rehearsal only
+name: Ops isolated acceptance
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  rehearsal:
+  final:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash ops/lab30/vps.sh
-
-  web-mount:
-    runs-on: ubuntu-latest
-    timeout-minutes: 18
-    steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash ops/lab30/real.sh
+          path: cache
+          ref: 1ef413be1e2938c50051e662b2a3a5a5274bb06d
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: web
+          ref: d18ad6c424210f30ce94c18b1128816950314a54
+      - run: bash ops/lab30/final.sh
