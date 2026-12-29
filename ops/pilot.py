@@ -5,6 +5,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
+import ssl
+from urllib.request import getproxies, proxy_bypass
 import aiohttp
 from crawl import SITE, UA, HOT, Page, normalize
 
@@ -16,6 +18,20 @@ CLOCK = time.monotonic
 
 class Halt(Exception):
     pass
+
+def network(site):
+    if site.startswith('http://127.0.0.1:'):
+        return {}
+    try:
+        proxy = getproxies()['https']
+        u = urlsplit(proxy)
+        if (proxy_bypass(urlsplit(site).hostname) or u.scheme != 'http'
+                or not u.hostname or u.path not in ('','/') or u.query or u.fragment
+                or u.username is not None or u.port == 0):
+            raise ValueError()
+        return dict(proxy=proxy, ssl=ssl.create_default_context())
+    except Exception:
+        raise Halt() from None
 
 def eligible(site, url):
     if not url or not url.startswith(site+'/'):
@@ -38,6 +54,8 @@ def permitted(path):
     try:
         p = json.loads(path.read_text())
         return (p['stable'] is True and p['maintenance'] is False and
+                p['samples']==11 and 600<=p['window_s']<=605 and p['ovh_checked'] is True and
+                all(type(p[k]) is int for k in ('utc','ram_mib','free_mib','cpu_pct','oom_delta','restarts_delta','window_s')) and
                 0 <= time.time()-p['utc'] <= 300 and p['ram_mib'] >= 1536 and
                 p['free_mib'] >= 2320 and 0 <= p['cpu_pct'] < 50 and
                 p['oom_delta'] == 0 and p['restarts_delta'] == 0)
@@ -63,7 +81,7 @@ class Pilot:
     def __init__(self, db, guides, permit, *, limit=62, workers=1, delay=2, site=SITE):
         if not (1 <= limit <= 62 and workers in (1,2) and 1 <= delay <= 60):
             raise ValueError('bounds')
-        if site != SITE and not re.fullmatch(r'http://127\.0\.0\.1:[0-9]+',site):
+        if site != SITE and not re.fullmatch(r'https?://127\.0\.0\.1:[0-9]+',site):
             raise ValueError('host')
         self.db, self.permit, self.site = db, permit, site
         self.limit, self.workers, self.delay = limit, workers, delay
@@ -110,7 +128,7 @@ class Pilot:
         async with self.guard:
             while True:
                 self.check()
-                remaining = self.last + self.delay + .01 - CLOCK()
+                remaining = self.last + self.delay + .10 - CLOCK()
                 if remaining <= 0: break
                 await asyncio.sleep(min(.1,remaining))
             if self.sent >= self.limit or params.method!='GET':
@@ -158,7 +176,7 @@ class Pilot:
         issue=''
         self.active[u]=ctx
         try:
-            async with s.get(u,allow_redirects=False,trace_request_ctx=ctx) as r:
+            async with s.get(u,**self.route,allow_redirects=False,trace_request_ctx=ctx) as r:
                 code=r.status
                 if code in (403,429): self.stop('blocked')
                 if code>=500:
@@ -200,12 +218,16 @@ class Pilot:
     async def run(self):
         self.start=CLOCK()
         self.check()
+        try:self.route=network(self.site)
+        except Halt:
+            self.stop('proxy-policy')
+            return
         self.seed()
         previous=self.db.execute("SELECT coalesce(max(rowid),0) FROM pages").fetchone()[0]
         trace=aiohttp.TraceConfig()
         trace.on_request_headers_sent.append(self.gate)
         async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(force_close=True,limit=self.workers),
-                headers={'User-Agent':UA,'Accept-Encoding':'identity'},trust_env=False,
+                headers={'User-Agent':UA,'Accept-Encoding':'identity'},trust_env=False,  # explicit system proxy only, never netrc
                 cookie_jar=aiohttp.DummyCookieJar(),auto_decompress=False,
                 timeout=aiohttp.ClientTimeout(total=TIMEOUT,connect=5,ceil_threshold=1000),
                 trace_configs=[trace]) as s:

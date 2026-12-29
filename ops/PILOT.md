@@ -1,6 +1,6 @@
 # Pilote externe, une campagne par version
 
-Python 3.11+ sous Linux, aiohttp==3.14.5. Exécuter les tests avec python3 -B ops/test_pilot.py -v.
+Python 3.11+ sous Linux, aiohttp==3.14.5. Exécuter les tests avec python3 -B -m unittest discover -s ops -p 'test_pilot*.py' -v.
 La recette HTTP est limitée au loopback. Aucun test contre le site dans la CI.
 
 Ne pas démarrer un autre scan. Suspendre le déclencheur habituel avant essai.
@@ -37,3 +37,40 @@ Une réponse déjà en vol peut être interrompue. Pour 3 s ou plus, intervalle 
 à 3 s, 4 s après un 5xx. Connexion 5 s, timeout total 12 s incluant régulation.
 Sortie 0 = lot sans anomalie, 1 = anomalie, 2 = arrêt. Un succès ne certifie
 jamais la totalité du sitemap. Ne pas publier les journaux SQLite ou CSV.
+
+## Réseau imposé
+
+Le pilote public exige le proxy HTTP CONNECT explicite de HTTPS_PROXY/https_proxy,
+résolu par urllib.request.getproxies. Les exclusions système NO_PROXY, absence de proxy,
+identifiants intégrés ou protocole incompatible arrêtent le lot. Ne jamais modifier
+les règles réseau pour le lancer. Le proxy est passé explicitement à chaque GET,
+trust_env=False évite la lecture implicite de netrc et un repli direct.
+Validation TLS par le magasin Python système avec SSL_CERT_FILE éventuel.
+Seule la recette HTTP sur 127.0.0.1 utilise une connexion directe.
+La durée totale inclut CONNECT, TLS et le régulateur. Le journal ms commence
+au départ du GET. Marge de 100 ms sur chaque intervalle de départ. Les arrivées
+distantes peuvent fluctuer. Le proxy ajoute une négociation CONNECT par GET.
+
+## Mesure ponctuelle sur le VPS
+
+Vérifier extérieurement la bonne instance OVH, ses opérations, incidents et travaux
+sur toute la fenêtre et le prochain lot, ainsi que les interventions locales.
+Si tout est clair, exécuter depuis une copie vérifiée du commit, en terminal KVM.
+Ne pas utiliser un pipeline qui pourrait exécuter un script partiel.
+
+sudo python3 -I -B ops/pilot_permit.py --ovh-clear-at-start
+
+Onze relevés espacés de 60 s, cgroups v2. Images web, worker et caches épinglées.
+Caddy et scheduler identifiés par nom et projet/service Compose, empreintes
+constantes sur la fenêtre, sans empreinte initiale indépendante. Les 6 conteneurs,
+PID, compteurs, démarrages et états doivent rester identiques. Hausse de high,
+max ou OOM, changement du boot, horloge incohérente ou écart >5 s bloquants.
+CPU arrondi au supérieur, iowait inclus. Mémoire et espace minimum observés.
+Quand OVH? apparaît, reconfirmer extérieurement puis saisir OVH-CLEAR sous 45 s
+uniquement si la fenêtre et le lot sont dégagés. Sinon interrompre.
+ovh_checked indique cette attestation humaine. Aucun appel OVH et aucune
+garantie sur les événements entre mesures. Copier uniquement le JSON stdout
+vers le fichier privé --permit de l'hôte externe. samples=11, window_s=600..605,
+utc entier en secondes au dernier relevé. Les anciens formats sont refusés.
+Le signal expire même en cours de lot. Contrôler en continu pendant le pilote,
+retirer le permis dès alerte. Ne jamais modifier la date ni inventer de mesure.

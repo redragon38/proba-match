@@ -77,11 +77,11 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         await b.run()
         self.assertEqual(self.hits[-1][1],'/page-0')
         signal=self.path.with_suffix('.json')
-        receipt=dict(utc=time.time(),stable=True,maintenance=False,ram_mib=1636,
+        receipt=dict(utc=int(time.time()),samples=11,window_s=600,ovh_checked=True,stable=True,maintenance=False,ram_mib=1636,
                      free_mib=2614,cpu_pct=30,oom_delta=0,restarts_delta=0)
         signal.write_text(json.dumps(receipt))
         self.assertTrue(p.permitted(signal))
-        for key,val in [('utc',time.time()-301),('cpu_pct',58.77),('maintenance',True),('oom_delta',1),('ram_mib',1400)]:
+        for key,val in [('utc',int(time.time())-301),('cpu_pct',50),('maintenance',True),('oom_delta',1),('ram_mib',1400)]:
             signal.write_text(json.dumps({**receipt,key:val}))
             self.assertFalse(p.permitted(signal))
 
