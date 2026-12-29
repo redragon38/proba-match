@@ -1,0 +1,57 @@
+set -euo pipefail
+cd ops/lab30
+cat > compose.yaml <<'EOF'
+services:
+  app:
+    image: nginx:1.29-alpine
+    volumes: ["./origin.conf:/etc/nginx/conf.d/default.conf:ro"]
+  cache:
+    image: nginx:1.29-alpine
+    logging:
+      driver: json-file
+    volumes: ["./compact.conf:/etc/nginx/nginx.conf:ro"]
+  green:
+    image: nginx:1.29-alpine
+    volumes: ["./compact.conf:/etc/nginx/nginx.conf:ro"]
+  edge:
+    image: caddy:2.10-alpine
+    ports: ["127.0.0.1:18888:80"]
+    volumes: ["./edge:/etc/caddy:ro"]
+EOF
+echo 'server {listen 3000; location / {return 200 "ready";} location /missing {return 404;} }' > origin.conf
+mkdir edge
+printf ':80 {\n reverse_proxy cache:8080\n}\n' > edge/Caddyfile
+sed 's/^  cache:/  green:/' rotation.yaml > green.yaml
+dc(){ docker compose -f compose.yaml -f green.yaml "$@"; }
+dc config -q
+dc up -d
+dc exec -T green nginx -t
+url=http://127.0.0.1:18888
+curl -fsS --retry 10 --retry-all-errors --retry-delay 1 "$url/healthz.txt" | grep -q ready
+old=$(dc ps -q cache)
+sudo mkdir -m 700 /root/proba-private-logs
+if sudo python3 archive.py "$old"; then exit 1; fi
+switch(){
+ printf ':80 {\n reverse_proxy %s:8080\n}\n' "$1" > edge/Caddyfile
+ dc exec -T edge caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+ curl -fsS "$url/match/fixture?q=ignoreMe" | grep -q ready
+}
+(for i in {1..150}; do curl -fsS --max-time 3 "$url/healthz.txt" | grep -q ready; sleep .03; done) &
+probe=$!
+switch green
+test "$(curl -s -o /dev/null -w '%{http_code}' "$url/missing")" = 404
+switch cache
+switch green
+wait "$probe"
+dc logs --no-log-prefix green > check.log
+grep ' match 200 ' check.log
+grep ' other 404 ' check.log
+! grep -E 'ignoreMe| health 200 ' check.log || exit 1
+docker inspect -f '{{json .HostConfig.LogConfig}}' "$(dc ps -q green)" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["Type"]=="json-file" and d["Config"]["max-size"]=="10m" and d["Config"]["max-file"]=="5" and d["Config"]["compress"]=="true"'
+dc stop -t 60 cache
+sudo python3 archive.py "$old"
+sudo gzip -t "/root/proba-private-logs/$old.json.gz"
+dc start cache
+sleep 2
+switch cache
+echo PASS

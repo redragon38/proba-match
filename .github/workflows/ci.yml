@@ -1,5 +1,9 @@
 name: Vérification
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches-ignore: ['ops/cache-lab-30']
+    tags: ['**']
 jobs:
   quality:
     runs-on: ubuntu-latest

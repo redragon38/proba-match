@@ -1,0 +1,15 @@
+name: Cache rehearsal only
+on:
+  push:
+    branches: [ops/cache-lab-30]
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ops/lab30/run.sh
