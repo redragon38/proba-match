@@ -19,12 +19,33 @@ done
 cid=$(docker create "local:$target")
 mkdir "$dir/stage"
 docker cp "$cid:/app/.next" "$dir/stage/"
-test -z "$(find "$dir/stage" ! -type f ! -type d -print -quit)"
+python3 - "$dir/stage/.next" <<'PY'
+from pathlib import Path
+import sys,os,json
+root=Path(sys.argv[1])
+links={}
+for p in root.rglob('*'):
+ if p.is_symlink():
+  v=os.readlink(p)
+  rel=str(p.relative_to(root))
+  print('SYMLINK',rel,v)
+  links[rel]=v
+ elif not (p.is_dir() or p.is_file()):raise ValueError('unexpected special file')
+print('link count',len(links))
+(root.parent.parent/'links.json').write_text(json.dumps(links))
+PY
 tar -C "$dir/stage" -czf "$dir/delta.tgz" .next
 du -sB1 "$dir/stage" "$dir/delta.tgz"
 stat -c %s "$dir/delta.tgz"
 echo "outside differences $(comm -3 <(sort "$dir/$base.files") <(sort "$dir/$target.files") | wc -l)"
 cmp "$dir/$base.files" "$dir/$target.files"
+docker run --rm -i --network none --mount "type=bind,source=$dir/stage/.next,target=/app/.next,readonly" --mount "type=bind,source=$dir/links.json,target=/links.json,readonly" --entrypoint node "local:$base" - <<'JS'
+const fs=require('fs')
+for(const [k,v] of Object.entries(require('/links.json'))){
+ const p='/app/.next/'+k
+ if(fs.readlinkSync(p)!==v||!/^\/app\/(\.next|node_modules)\//.test(fs.realpathSync(p)))throw Error('unsafe link')
+}
+JS
 cd "$dir/$target"
 check(){
  curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://localhost:18791/healthz.txt
