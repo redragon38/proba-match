@@ -1,25 +1,20 @@
-name: Ops isolated acceptance
+name: Pilot isolated loopback
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  final:
+  pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+          ref: daa24df1ca28419111376ce60fa1cc629e341f1c
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: false
-          path: cache
-          ref: 1ef413be1e2938c50051e662b2a3a5a5274bb06d
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          path: web
-          ref: d18ad6c424210f30ce94c18b1128816950314a54
-      - run: bash ops/lab30/final.sh
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: aiohttp==3.14.5
+      - run: python -B ops/test_pilot.py -v
