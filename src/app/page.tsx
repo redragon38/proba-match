@@ -1,3 +1,4 @@
+import { footballGuides, footballGuidePath } from '@/lib/football-guides';
 import { publicMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { HomeAbout } from '@/features/matches/home-about';
@@ -14,6 +15,32 @@ import { closestMatchDate, upcomingSelection } from '@/services/football/match-s
 import { HomeInsights } from '@/features/matches/home-insights';
 import { publicPredictionIds } from '@/services/prediction-visibility';
 export const dynamic = 'force-dynamic';
+function LatestArticles() {
+  const latest = footballGuides
+    .flatMap((g) => (g.publishedAt ? [{ ...g, publishedAt: g.publishedAt }] : []))
+    .reverse()
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 5);
+  return (
+    <section className="card padded" aria-labelledby="recent-articles">
+      <h2 id="recent-articles">Derniers articles de football</h2>
+      <ul>
+        {latest.map((g) => (
+          <li key={g.slug}>
+            <Link className="text-link" prefetch={false} href={footballGuidePath(g.slug)}>
+              {g.title}
+            </Link>
+            {' · '}
+            <time dateTime={g.publishedAt}>{g.publishedAt.split('-').reverse().join('/')}</time>
+          </li>
+        ))}
+      </ul>
+      <Link className="text-link" href="/guides-football">
+        Tous les articles de football
+      </Link>
+    </section>
+  );
+}
 export default async function Home({
   searchParams,
 }: {
@@ -57,6 +84,7 @@ export default async function Home({
           </p>
         </section>
         <HomeAbout />
+        <LatestArticles />
       </div>
     );
   const date =
@@ -101,6 +129,9 @@ export default async function Home({
         upcomingMatches={upcomingMatches}
       />
       <HomeInsights data={data} predictions={predictions} />
+      <div className="page">
+        <LatestArticles />
+      </div>
     </>
   );
 }

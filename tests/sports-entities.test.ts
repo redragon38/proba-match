@@ -14,6 +14,20 @@ const data = createDemoDataset(new Date('2026-09-11T12:00:00Z'));
 const match = data.matches[0];
 const team = data.teams.find((t) => t.id === match.homeId)!;
 const player = data.players[0];
+it('distinguishes multi-competition results from the club league', () => {
+  const results = [0, 1].map((i) => ({
+    ...match,
+    id: String(i),
+    competitionId: 'cup' + i,
+    status: 'finished' as const,
+    homeScore: 0,
+    awayScore: 0,
+    kickoff: 2024 + i + '-10-10T15:00:00Z',
+  }));
+  expect(teamFactSummary(team, { ...data, matches: results })).toContain(
+    '2 résultats terminés toutes compétitions confondues de 2024 à 2025',
+  );
+});
 describe('Factual sports identities and dates', () => {
   it('links event participants and player membership to the same canonical team identity', () => {
     const competition = data.competitions.find((c) => c.id === team.competitionId)!;
@@ -63,19 +77,14 @@ describe('Factual sports identities and dates', () => {
       'eventStatus',
     );
     expect(
-      matchStructuredData(
-        { ...match, status: 'finished', homeScore: null, awayScore: null },
-        data,
-      ),
+      matchStructuredData({ ...match, status: 'finished', homeScore: null, awayScore: null }, data),
     ).not.toHaveProperty('eventStatus');
     expect(matchStructuredData({ ...match, status: 'live' }, data)?.eventStatus).toMatch(
       /EventInProgress$/,
     );
     expect(
-      matchStructuredData(
-        { ...match, status: 'finished', homeScore: 1, awayScore: 0 },
-        data,
-      )?.eventStatus,
+      matchStructuredData({ ...match, status: 'finished', homeScore: 1, awayScore: 0 }, data)
+        ?.eventStatus,
     ).toMatch(/EventCompleted$/);
     expect(matchStructuredData({ ...match, status: 'scheduled' }, data)).not.toHaveProperty(
       'eventStatus',

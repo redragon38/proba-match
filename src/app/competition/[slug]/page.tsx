@@ -35,10 +35,15 @@ export async function generateMetadata({
       ? requested
       : c.season;
   const label = competitionSeason(c, season);
+  const fixtures = d.matches.filter(
+    (m) => m.competitionId === c.id && (m.season ?? c.season) === season,
+  );
+  const table = season === c.season ? Boolean(d.standings[c.id]?.length) : false;
+  const offer = table ? 'classement et calendrier' : 'calendrier et résultats';
   return seoMetadata(
     `/competition/${c.slug}`,
-    `${c.name} — saison ${label}, classement et calendrier`,
-    `Saison ${label} de ${c.name} : classement, résultats et calendrier selon les données disponibles. La couverture du catalogue Proba Match peut être partielle.`,
+    `${c.name} — saison ${label}, ${offer}`,
+    `Saison ${label} de ${c.name} : ${fixtures.length ? fixtures.length + ' rencontre' + (fixtures.length === 1 ? '' : 's') + ' au calendrier.' : 'Aucune rencontre disponible pour cette saison.'} Couverture partielle possible.`,
     d.source !== 'demo' && !query.saison && d.matches.some((m) => m.competitionId === c.id),
   );
 }

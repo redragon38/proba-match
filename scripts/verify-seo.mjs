@@ -290,6 +290,28 @@ try {
     for (const href of data.links)
       if (href.startsWith('/') && !href.startsWith('//')) links.add(href.split('#')[0]);
   }
+  const graph = new Map(report.pages.map((p) => [p.path, p.links]));
+  const depth = new Map([['/', 0]]);
+  for (const [from, d] of depth) {
+    for (const href of graph.get(from) ?? []) {
+      if (!href.startsWith('/') || href.startsWith('//')) continue;
+      const target = href.split('#')[0];
+      if (graph.has(target) && !depth.has(target)) depth.set(target, d + 1);
+    }
+  }
+  report.discovery = {
+    sampled: graph.size,
+    unreachedInSample: [...sitemapPaths].filter((path) => !depth.has(path)),
+    depth: Object.fromEntries(depth),
+  };
+  console.info(
+    'SSR graph',
+    graph.size,
+    'reached',
+    depth.size,
+    'unreached sitemap sample',
+    report.discovery.unreachedInSample.length,
+  );
   for (const field of ['title', 'description']) {
     const indexed = report.pages.filter((p) => !p.robots.includes('noindex'));
     const repeated = indexed
