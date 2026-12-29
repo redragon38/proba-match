@@ -36,7 +36,7 @@ class Permit(unittest.TestCase):
             if path.name=='stat':return 'cpu 1 2 3 4 5 6 7 8'
             return 'boot'
         fields=dict(max=0,high=0,oom=0,oom_kill=0,MemAvailable=2048000)
-        with patch.object(m,'docker',side_effect=lambda *args:'\n'.join(rows) if args[0]=='container' else '/docker'), \
+        with patch.object(m,'docker',side_effect=lambda *args:('null\nnull\nnull\n[]' if len(args)==5 else '\n'.join(rows)) if args[0]=='container' else '/docker'), \
              patch.object(m.Path,'read_text',read),patch.object(m.Path,'resolve',lambda p,strict:p), \
              patch.object(m,'fields',return_value=fields),patch.object(m,'free',return_value=2500):
             self.assertEqual(m.snapshot()[2:],(2000,2500))
@@ -44,6 +44,43 @@ class Permit(unittest.TestCase):
             with self.assertRaises(ValueError):m.snapshot()
             rows[0]=rows[0].replace(' unhealthy ',' healthy ').replace(m.pins['cache'],'b'*64)
             with self.assertRaises(ValueError):m.snapshot()
+
+    def test_refusal(self):
+        with patch.object(m,'metrics',{'samples':0}):
+            with self.assertRaises(ValueError):self.measure((2,1535))
+            self.assertEqual(m.refusal(ValueError('sensitive'))['code'],'RAM')
+            self.assertNotIn('sensitive',json.dumps(m.refusal(PermissionError('sensitive'))))
+            with self.assertRaises(ValueError):self.measure((3,2319))
+            self.assertEqual(m.stage,'DISK')
+            with self.assertRaises(ValueError):self.measure((1,(240,720,0,1160)))
+            self.assertEqual(m.stage,'CPU')
+            with self.assertRaises(ValueError):self.measure((0,('boot',1)))
+            self.assertEqual(m.stage,'COUNTERS_OR_HOST_CHANGE')
+
+    def test_profile(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root=m.Path(d).resolve()
+            payload=root/'payload/.next'
+            payload.mkdir(parents=True)
+            rev='a'*40
+            raw=json.dumps(dict(target=rev,base='sha256:'+m.pins['app'],build='TEST')).encode()
+            (root/'release.json').write_bytes(raw)
+            (payload/'BUILD_ID').write_text('TEST')
+            labels=[rev,m.hashlib.sha256(raw).hexdigest(),'TEST']
+            mount=dict(Destination='/app/.next',Source=str(payload),RW=False,Type='bind')
+            m.verify_web([None]*3,[])
+            with self.assertRaises(ValueError):m.verify_web(labels,[mount])
+            with patch.object(m,'WEB_DELTA',(*labels,str(root))):
+                m.verify_web(labels,[mount])
+                for mounts in ([],[mount,mount],[mount|dict(RW=True)],[mount|dict(Source='/bad')]):
+                    with self.assertRaises(ValueError):m.verify_web(labels,mounts)
+                with self.assertRaises(ValueError):m.verify_web([None]*3,[mount])
+                (payload/'BUILD_ID').write_text('wrong')
+                with self.assertRaises(ValueError):m.verify_web(labels,[mount])
+                (root/'release.json').write_bytes(raw+b' ')
+                with self.assertRaises(ValueError):m.verify_web(labels,[mount])
+                self.assertEqual(m.stage,'WEB_MANIFEST')
 
     def test_policy(self):
         for env in [{},{'https_proxy':'http://127.0.0.1:9','no_proxy':'*'},{'https_proxy':'socks5://localhost'}]:

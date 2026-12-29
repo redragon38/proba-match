@@ -74,3 +74,26 @@ vers le fichier privé --permit de l'hôte externe. samples=11, window_s=600..60
 utc entier en secondes au dernier relevé. Les anciens formats sont refusés.
 Le signal expire même en cours de lot. Contrôler en continu pendant le pilote,
 retirer le permis dès alerte. Ne jamais modifier la date ni inventer de mesure.
+
+## Diagnostic ponctuel
+
+sudo python3 -I -B ops/pilot_permit.py --diagnose
+
+Toujours stable=false, sortie 2. SINGLE_SAMPLE_ONLY indique une première lecture
+complète dans les limites instantanées. Aucun CPU déduit d'un instantané.
+samples compte les observations complètes. Les minima RAM/disque ne sont
+présents qu'après lecture. CPU est le maximum des intervalles terminés.
+DOCKER_INSPECT, WEB_INSPECT et DOCKER_INFO avec suffixe FAILED, TIMEOUT ou DENIED
+localisent un défaut de commande. ROW_FORMAT, COMPOSE_LABEL, IMAGE_*, HEALTH,
+CGROUP_LAYOUT, CGROUP_PATH et CGROUP_EVENTS concernent les identités ou sondes.
+RAM, DISK et CPU indiquent un seuil atteint. Aucun message d'exception affiché.
+Le diagnostic ne remplace jamais la fenêtre ni la confirmation OVH.
+
+WEB_DELTA=None exige l'image épinglée sans montage applicatif ni labels de delta.
+Pour la prochaine livraison, publier et vérifier une nouvelle révision du collecteur
+avec le tuple WEB_DELTA renseigné depuis les preuves CI et le chemin exact de stage
+approuvé. Ne pas apprendre ces valeurs depuis le conteneur observé. Vérifier aussi
+la révision du collecteur sur KVM. Le contrôle compare les trois labels, le bind
+unique en lecture seule, le SHA256 de release.json, la base et BUILD_ID. Il ne
+recalcule pas les empreintes de tous les fichiers du paquet. Revenir au collecteur
+de base après rollback. Aucun pin variable en argument ou en environnement.
