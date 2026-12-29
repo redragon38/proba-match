@@ -1,9 +1,13 @@
 import type { Dataset, Match } from '@/types/football';
 import { validResult } from '@/prediction-engine/availability';
 
+import { isoDate, isoDateTime } from './factual-dates';
+export function sitemapDate(value?: string) {
+  return isoDate(value) ?? isoDateTime(value);
+}
 function latest(values: Array<string | undefined>) {
   return values
-    .filter((value): value is string => Boolean(value) && Number.isFinite(Date.parse(value!)))
+    .filter((value): value is string => Boolean(sitemapDate(value)))
     .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
 }
 
