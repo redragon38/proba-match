@@ -1,0 +1,43 @@
+name: Remove temporary encrypted transfer 502081014
+on:
+  push:
+    branches: [ops/receiver-20261229]
+    paths: [.github/workflows/cleanup-transfer-3af6651.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check exact release, tag, encrypted ZIP and retained Actions artifact
+        run: |
+          set -euo pipefail
+          repo=repos/redragon38/proba-match
+          tag=temporary-encrypted-web-3af6651
+          rev=3af665179ecc80b1e189091bb6a201deabfa5c11
+          digest=sha256:b6f8a53f756b3e02eaff8c636d7aa963e02b60a240a5537a8806fb49df5ed5af
+          artifact() {
+            gh api "$repo/actions/artifacts/18126373173" | jq -e --arg d "$digest" '.id==18126373173 and .expired==false and .digest==$d and .size_in_bytes==141939972 and .workflow_run.id==52479550543'
+          }
+          refcheck() {
+            gh api "$repo/git/ref/tags/$tag" | jq -e --arg rev "$rev" --arg tag "$tag" '.ref==("refs/tags/"+$tag) and .object.type=="commit" and .object.sha==$rev'
+          }
+          absent() {
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/$repo/$1")
+            echo "$1 HTTP $status"
+            test "$status" = 404
+          }
+          artifact
+          refcheck
+          gh api "$repo/releases/502081014" | jq -e --arg rev "$rev" --arg tag "$tag" --arg d "$digest" '.id==502081014 and .tag_name==$tag and .target_commitish==$rev and .prerelease==true and .draft==false and (.assets|length)==1 and .assets[0].name=="web.zip" and .assets[0].size==141939972 and .assets[0].digest==$d'
+          gh api -X DELETE "$repo/releases/502081014"
+          absent releases/502081014
+          refcheck
+          gh api -X DELETE "$repo/git/refs/tags/$tag"
+          absent "git/ref/tags/$tag"
+          absent "releases/tags/$tag"
+          artifact
