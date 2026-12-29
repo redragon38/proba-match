@@ -74,7 +74,7 @@ export default function FootballGuidesPage() {
                   <p>{guide.description}</p>
                   {guideDateLabel(guide) && (
                     <time dateTime={guideDateValue(guide)} className="data-note">
-                      Mis à jour le {guideDateLabel(guide)}
+                      {guide.updatedAt ? 'Mis à jour le' : 'Publié le'} {guideDateLabel(guide)}
                     </time>
                   )}
                 </Link>

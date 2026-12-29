@@ -62,6 +62,15 @@ export function matchSeoCopy(match: Match, data: Dataset, hasPrediction = false)
       title: `${fixture} en direct — ${competition}`,
       description: `${summary} Score et événements affichés selon les dernières données reçues.`,
     };
+  if (isAwaitingResult(match))
+    return {
+      title: `${fixture} : résultat en attente, ${date}`,
+      description:
+        summary +
+        (hasPrediction
+          ? ' Les probabilités archivées avant le match ne constituent pas un résultat.'
+          : ''),
+    };
   if (match.status === 'scheduled')
     return {
       title: hasPrediction

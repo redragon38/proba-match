@@ -1,4 +1,5 @@
 'use client';
+import { PageShortcuts } from '@/components/page-shortcuts';
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -48,6 +49,12 @@ export function Dashboard({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const params = useSearchParams();
+  const pageHref = (n: number) => {
+    const next = new URLSearchParams(params.toString());
+    if (n === 1) next.delete('page');
+    else next.set('page', String(n));
+    return '/matchs' + (next.size ? '?' + next.toString() : '');
+  };
   const status = params.get('statut') ?? initialStatus;
   const country = params.get('pays') ?? 'all';
   const competition = params.get('competition') ?? 'all';
@@ -158,7 +165,9 @@ export function Dashboard({
         <div className="page-heading">
           <div>
             <span className="eyebrow">LE FOOTBALL, ÉCLAIRÉ PAR LES DONNÉES</span>
-            <h1>Tous les matchs</h1>
+            <h1>
+              Tous les matchs{pagination && pagination.page > 1 ? ` · page ${pagination.page}` : ''}
+            </h1>
             <p>Parcourez les rencontres par date et compétition.</p>
           </div>
         </div>
@@ -388,25 +397,26 @@ export function Dashboard({
             </div>
           )}
           {pagination && pagination.pages > 1 && (
-            <nav className="pagination" aria-label="Pagination des matchs">
-              {pagination.page > 1 && (
-                <Link
-                  href={`?${new URLSearchParams({ ...Object.fromEntries(params), page: String(pagination.page - 1) })}`}
-                >
-                  Précédent
-                </Link>
+            <>
+              <nav className="pagination" aria-label="Pagination des matchs">
+                {pagination.page > 1 && (
+                  <Link prefetch={false} href={pageHref(pagination.page - 1)}>
+                    Précédent
+                  </Link>
+                )}
+                <span>
+                  Page {pagination.page} sur {pagination.pages}
+                </span>
+                {pagination.page < pagination.pages && (
+                  <Link prefetch={false} href={pageHref(pagination.page + 1)}>
+                    Suivant
+                  </Link>
+                )}
+              </nav>
+              {Array.from(params.keys()).every((k) => k === 'page') && (
+                <PageShortcuts page={pagination.page} pages={pagination.pages} href={pageHref} />
               )}
-              <span>
-                Page {pagination.page} sur {pagination.pages}
-              </span>
-              {pagination.page < pagination.pages && (
-                <Link
-                  href={`?${new URLSearchParams({ ...Object.fromEntries(params), page: String(pagination.page + 1) })}`}
-                >
-                  Suivant
-                </Link>
-              )}
-            </nav>
+            </>
           )}
           <p className="list-note">
             <span aria-hidden="true">↻</span>{' '}

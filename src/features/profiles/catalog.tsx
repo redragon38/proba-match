@@ -1,4 +1,5 @@
 'use client';
+import { PageShortcuts } from '@/components/page-shortcuts';
 import Link from 'next/link';
 import { CompetitionBadge } from '@/components/ui';
 import { useEffect, useState } from 'react';
@@ -65,7 +66,10 @@ export function Catalog({
       <header className="catalog-intro">
         <div>
           <span className="eyebrow">EXPLORER LE FOOTBALL</span>
-          <h1>{intro.title}</h1>
+          <h1>
+            {intro.title}
+            {page > 1 ? ` · page ${page}` : ''}
+          </h1>
           <p>{intro.description}</p>
         </div>
         <IntroIcon className="catalog-intro-icon" size={76} strokeWidth={1} aria-hidden="true" />
@@ -169,37 +173,40 @@ export function Catalog({
         </>
       )}
       {count > 24 && (
-        <div className="pagination">
-          {(total !== undefined || !search) && page > 1 ? (
-            <Link className="button secondary" href={pageHref(page - 1)}>
-              Précédent
-            </Link>
-          ) : (
-            <button
-              className="button secondary"
-              disabled={page === 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Précédent
-            </button>
-          )}
-          <span>
-            Page {page} / {Math.ceil(count / 24)}
-          </span>
-          {(total !== undefined || !search) && page * 24 < count ? (
-            <Link className="button secondary" href={pageHref(page + 1)}>
-              Suivant
-            </Link>
-          ) : (
-            <button
-              className="button secondary"
-              disabled={page * 24 >= count}
-              onClick={() => setPage(page + 1)}
-            >
-              Suivant
-            </button>
-          )}
-        </div>
+        <>
+          <nav aria-label="Pagination du catalogue" className="pagination">
+            {(total !== undefined || !search) && page > 1 ? (
+              <Link className="button secondary" href={pageHref(page - 1)}>
+                Précédent
+              </Link>
+            ) : (
+              <button
+                className="button secondary"
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+              >
+                Précédent
+              </button>
+            )}
+            <span>
+              Page {page} / {Math.ceil(count / 24)}
+            </span>
+            {(total !== undefined || !search) && page * 24 < count ? (
+              <Link className="button secondary" href={pageHref(page + 1)}>
+                Suivant
+              </Link>
+            ) : (
+              <button
+                className="button secondary"
+                disabled={page * 24 >= count}
+                onClick={() => setPage(page + 1)}
+              >
+                Suivant
+              </button>
+            )}
+          </nav>
+          {!search && <PageShortcuts page={page} pages={Math.ceil(count / 24)} href={pageHref} />}
+        </>
       )}
     </div>
   );

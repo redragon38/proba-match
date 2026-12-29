@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { publicMetadata } from '@/lib/seo';
+import { redirect, notFound } from 'next/navigation';
+import { publicMetadata, catalogueMetadata, catalogueSize } from '@/lib/seo';
 import { Dashboard } from '@/features/matches/dashboard';
 import { getDataset } from '@/services/football';
 import { getPredictions } from '@/services/predictions';
@@ -12,12 +12,28 @@ import {
   type MatchQuery,
 } from '@/services/football/match-selection';
 import { Empty } from '@/components/ui';
-export const metadata = publicMetadata('/matchs');
+function plain(q: MatchQuery) {
+  return Object.keys(q).every((k) => k === 'page');
+}
+export async function generateMetadata({ searchParams }: { searchParams: Promise<MatchQuery> }) {
+  const q = await searchParams;
+  if (!plain(q) || !q.page || q.page === '1') return publicMetadata('/matchs');
+  const data = await getDataset();
+  return catalogueMetadata('/matchs', data.matches.length, Number(q.page), data.source !== 'demo');
+}
 export const dynamic = 'force-dynamic';
 export default async function Matches({ searchParams }: { searchParams: Promise<MatchQuery> }) {
   const q = await searchParams;
   if (q.statut === 'favorites') redirect('/favoris');
   const data = await getDataset();
+  if (
+    plain(q) &&
+    q.page !== undefined &&
+    (typeof q.page !== 'string' ||
+      !/^[1-9]\d*$/.test(q.page) ||
+      Number(q.page) > Math.max(1, Math.ceil(data.matches.length / catalogueSize)))
+  )
+    notFound();
   let selection;
   try {
     selection = matchSelection(data, q);
