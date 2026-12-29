@@ -1,0 +1,53 @@
+name: Temporary encrypted web transfer 3af6651
+on:
+  push:
+    branches: [ops/receiver-20261229]
+    paths: ['.github/workflows/temporary-encrypted-transfer-3af6651.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: redragon38/proba-match
+      TAG: temporary-encrypted-web-3af6651
+      REV: 3af665179ecc80b1e189091bb6a201deabfa5c11
+    steps:
+      - name: Confirm exact revision passed both workflow runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for run in 52479550543 52479550533; do
+            test "$(gh api "repos/$REPO/actions/runs/$run" --jq .head_sha)" = "$REV"
+            test "$(gh api "repos/$REPO/actions/runs/$run" --jq .conclusion)" = success
+          done
+      - name: Download and independently verify encrypted artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/actions/artifacts/18126373173/zip" > web.zip
+          echo 'b6f8a53f756b3e02eaff8c636d7aa963e02b60a240a5537a8806fb49df5ed5af  web.zip' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,zipfile
+          with zipfile.ZipFile('web.zip') as archive:
+              assert archive.namelist()==['web.age']
+              with archive.open('web.age') as f:
+                  magic=b'age-encryption.org/v1\n'
+                  first=f.read(len(magic))
+                  assert first==magic
+                  h=hashlib.sha256(first)
+                  for block in iter(lambda:f.read(1048576),b''): h.update(block)
+              assert h.hexdigest()=='7ae29f8acb0dc203b690cee86a1a73585e4f1bb2817b08560996b743ea6c5d06'
+          PY
+      - name: Publish only unreadable ciphertext for temporary VPS retrieval
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Transfer release already exists; refusing overwrite"; exit 1
+          fi
+          gh api --method POST "repos/$REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$REV" >/dev/null
+          gh release create --verify-tag "$TAG" web.zip --repo "$REPO" --target "$REV" --prerelease --latest=false --title 'Temporary encrypted VPS transfer' --notes 'Encrypted transport only. No plaintext Docker image or private key. This temporary release will be deleted after verified deployment.'
