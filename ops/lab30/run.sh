@@ -55,3 +55,10 @@ dc start cache
 sleep 2
 switch cache
 echo PASS
+# Isolated synthetic logger. Force a real rollover without touching the cache.
+logger=$(docker run -d --log-driver json-file --log-opt max-size=10m --log-opt max-file=5 --log-opt compress=true nginx:1.29-alpine sh -c 'yes "synthetic test line 0123456789" | head -n 140000; echo END-OF-TEST')
+test "$(docker wait "$logger")" = 0
+file=$(docker inspect -f '{{.LogPath}}' "$logger")
+sudo gzip -t "$file.1.gz"
+docker logs --tail 1 "$logger" | grep -q END-OF-TEST
+echo ROTATION-PASS
