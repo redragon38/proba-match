@@ -4,7 +4,7 @@ w=app-worker-1
 s=app-scheduler-1
 test "$(docker inspect -f '{{.Image}}' "$w")" = sha256:4cf368cff5a91fdffd6c8ed375a7e5a8892a9f449822f7d390520c646dc4572c || { echo STOP-worker-image; exit 1; }
 case "${1:-options}" in
- options|db)
+ options|tls|db)
  docker exec -i "$w" node --max-old-space-size=48 - "${1:-options}" <<'JS'
 const fs=require('node:fs'),tls=require('node:tls'),net=require('node:net')
 const env=process.env
@@ -13,20 +13,20 @@ function plan(raw){
  const u=new URL(raw), q=u.searchParams, keys=[...q.keys()]
  const value=(key,list)=>!q.has(key)?'absent':list.includes(q.get(key))?q.get(key):'other'
  console.log('options',known.filter(k=>q.has(k)).join(','),'unknown',keys.filter(k=>!known.includes(k)).length,'duplicates',keys.length-new Set(keys).size)
- const mode=value('sslmode',['disable','allow','prefer','require','verify-ca','verify-full'])
+ const rawMode=raw.split('?').slice(1).join('?').split('#')[0].split('&').find(k=>k.startsWith('sslmode='))
+ const v=rawMode===undefined?(q.get('sslmode')||''):new URLSearchParams(rawMode).get('sslmode')
+ const lower=v.trim().toLowerCase()
+ const mode=!q.has('sslmode')?'absent':['disable','allow','prefer','require','verify-ca','verify-full','no-verify'].includes(lower)?lower:'other'
+ console.log('trim',v!==v.trim(),'case',v.trim()!==lower,'CR',v.includes('\r'),'LF',v.includes('\n'))
  const accept=value('sslaccept',['strict','accept_invalid_certs'])
  console.log('sslmode',mode,'sslaccept',accept,'custom CA env', ['PGSSLROOTCERT','NODE_EXTRA_CA_CERTS','SSL_CERT_FILE','AIVEN_CA_CERT','AIVEN_CA_CERT_PATH'].filter(k=>env[k]).join(',')||'none')
- if(!['postgres:','postgresql:'].includes(u.protocol)||!u.hostname.endsWith('.aivencloud.com')||keys.length!==new Set(keys).size||u.hash||mode==='disable'||mode==='other'||accept==='other')throw Error()
+ if(!['postgres:','postgresql:'].includes(u.protocol)||!u.hostname.endsWith('.aivencloud.com')||keys.length!==new Set(keys).size||u.hash||mode==='disable'||accept==='other')throw Error()
  const roots=[q.get('sslcert'),q.get('sslrootcert'),env.PGSSLROOTCERT,env.AIVEN_CA_CERT_PATH].filter(Boolean)
  if(new Set(roots).size>1||['sslidentity','sslpassword','sslkey'].some(k=>q.has(k)))throw Error()
  if(keys.some(k=>!known.includes(k)&&/^(ssl|host|port|user|password|tls)/i.test(k)))throw Error()
  const root=roots[0]
  if(root&&(!root.startsWith('/')||!fs.statSync(root).isFile()||fs.statSync(root).size>1000000))throw Error()
  console.log('CA',root?'local-file':'default trust','policy',mode==='require'&&accept==='strict'?'explicit strict':'probe enforces strict')
- q.delete('sslrootcert')
- if(root)q.set('sslcert',root)
- q.set('sslmode','require');q.set('sslaccept','strict')
- q.set('connection_limit','1');q.set('pool_timeout','5');q.set('connect_timeout','5');q.set('socket_timeout','8')
  return {u,root}
 }
 function validate({u,root}){
@@ -35,6 +35,7 @@ function validate({u,root}){
    let s=net.connect(Number(u.port||5432),u.hostname)
    const timer=setTimeout(()=>done(Error()),6000)
    function done(e){clearTimeout(timer);s.destroy();e?reject(e):resolve()}
+   s.once('close',()=>done(Error()))
    s.once('error',done)
    s.once('connect',()=>s.write(Buffer.from('0000000804d2162f','hex')))
    s.once('data',b=>{
@@ -56,6 +57,12 @@ async function main(){
   phase='certificate'
   await validate(cfg)
   console.log('TLS chain and hostname verified')
+  if(process.argv[2]==='tls')return
+  phase='strict-parameters'
+  const q=cfg.u.searchParams
+  if([...q.keys()].some(k=>!['sslmode','sslaccept','sslcert','schema','connection_limit','pool_timeout','connect_timeout','socket_timeout'].includes(k)))throw Error()
+  q.set('sslmode','require')
+  q.set('sslaccept','strict')
   phase='client'
   const {PrismaClient}=require('@prisma/client')
   db=new PrismaClient({datasourceUrl:cfg.u.toString(),log:[]})
