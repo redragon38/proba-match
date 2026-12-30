@@ -1,0 +1,49 @@
+on:
+  push:
+    branches: [ops/transfer-559ff47]
+    paths: ['.github/workflows/remove559.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      repo: redragon38/proba-match
+      tag: tmp-seo-559ff478b1a9-18227933428
+      rev: 559ff478b1a9c227a01120800f688f339a3ad36a
+      zip: 7e91a00dce819043d61265a19777856c1d1cb1a883465afd36ede470c4207abe
+    steps:
+      - name: Verify exact encrypted transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          api=repos/$repo
+          artifact(){
+            gh api "$api/actions/artifacts/18227933428" | jq -e --arg h "$zip" --arg r "$rev" '.id==18227933428 and .workflow_run.id==52721503142 and .workflow_run.head_sha=="c02ac8182a857a02a4e6eab866c2b85f9edc5326" and .expired==false and .size_in_bytes==2387584 and .digest==("sha256:"+$h)'
+          }
+          refcheck(){
+            gh api "$api/git/ref/tags/$tag" | jq -e --arg r "$rev" --arg t "$tag" '.ref==("refs/tags/"+$t) and .object.type=="commit" and .object.sha==$r'
+          }
+          verify(){
+            gh api "$api/releases/$1" | jq -e --argjson id "$1" --arg h "$zip" --arg r "$rev" --arg t "$tag" '.id==$id and .tag_name==$t and .target_commitish==$r and .prerelease and (.draft|not) and (.assets|length)==1 and .assets[0].name=="web.zip" and .assets[0].size==2387584 and .assets[0].digest==("sha256:"+$h)'
+          }
+          absent(){
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/$api/$1")
+            echo "$1 HTTP $code"
+            test "$code" = 404
+          }
+          artifact
+          id=503836019
+          [[ "$id" =~ ^[1-9][0-9]+$ ]]
+          refcheck
+          verify "$id"
+          gh api -X DELETE "$api/releases/$id"
+          absent "releases/$id"
+          refcheck
+          gh api -X DELETE "$api/git/refs/tags/$tag"
+          absent "git/ref/tags/$tag"
+          absent "releases/tags/$tag"
+          artifact
