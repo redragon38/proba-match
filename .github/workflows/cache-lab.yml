@@ -1,40 +1,36 @@
-name: Worker drain isolated integration
+name: Offline sitemap benchmark
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  drain:
+  bench:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7ff67428e1d17be02cf44af39322b6743cd6ff55
+          ref: 559ff478b1a9c227a01120800f688f339a3ad36a
+          fetch-depth: 2
           persist-credentials: false
-      - run: bash scripts/test-worker-drain.sh
-      - name: Every method requires authentication, failed prediction never returns success
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: |
+          test "$(git rev-parse HEAD^)" = 351200093e50f40f3f3ebf1dccbd955ffb32c6ff
+          git diff --exit-code HEAD^ HEAD -- content
+          node scripts/bench-sitemap.mjs
+      - name: Compare serialized XML from the installed Next.js renderer
         run: |
-          set -euo pipefail
-          export CRON_SECRET
-          CRON_SECRET=$(openssl rand -hex 25)
-          docker run --network none --name denied -e CRON_SECRET -d local:worker
-          for attempt in {1..20}; do
-            if docker logs denied | grep -q WORKER_ADMISSION; then break; fi
-            sleep 1
-          done
-          docker exec -i denied node --input-type=module - <<'JS'
-          import assert from 'node:assert/strict';
-          const base='http://127.0.0.1:3000/api/';
-          for (const path of ['health', ...'api-football espn-details espn-players espn fixtures fotmob live match-window openfootball players predictions realtime recover standings statsbomb sync'.split(' ').map(k=>'cron/'+k)]) {
-            const r=await fetch(base+path,{method:path==='cron/recover'?'POST':'GET'});
-            assert.equal(r.status,401,path);
-          }
-          const failed=await fetch(base+'cron/predictions',{headers:{authorization:'Bearer '+process.env.CRON_SECRET}});
-          assert.equal(failed.status,503);
-          console.log('AUTH_17_AND_FAILED_PREDICTION_PASS');
-          JS
-          docker kill -s TERM denied
-          test "$(timeout 60 docker wait denied)" = 0
-          docker logs denied | grep -Fx WORKER_DRAIN_COMPLETE
+          node -e "const f=require('next/dist/build/webpack/loaders/metadata/resolve-route-data'); if(typeof f.resolveSitemap!=='function') throw Error('renderer')"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/bench-sitemap.mjs')
+          src=p.read_text()
+          assert src.count("JSON.stringify(result)")==1
+          src=src.replace("JSON.stringify(result)", "require('next/dist/build/webpack/loaders/metadata/resolve-route-data').resolveSitemap(result)")
+          p.with_name('compare-xml.mjs').write_text(src)
+          PY
+          node scripts/compare-xml.mjs
