@@ -290,37 +290,6 @@ try {
     for (const href of data.links)
       if (href.startsWith('/') && !href.startsWith('//')) links.add(href.split('#')[0]);
   }
-  const graph = new Map(report.pages.map((p) => [p.path, p.links]));
-  const depth = new Map([['/', 0]]);
-  for (const [from, d] of depth) {
-    for (const href of graph.get(from) ?? []) {
-      const url = new URL(href, new URL(from, base));
-      if (url.origin !== new URL(base).origin) continue;
-      const target = pathOf(url.href);
-      if (graph.has(target) && !depth.has(target)) depth.set(target, d + 1);
-    }
-  }
-  report.discovery = {
-    sampled: graph.size,
-    unreachedInSample: [...sitemapPaths].filter((path) => !depth.has(path)),
-    depth: Object.fromEntries(depth),
-  };
-  console.info(
-    'SSR graph',
-    graph.size,
-    'reached',
-    depth.size,
-    'unreached sitemap sample',
-    report.discovery.unreachedInSample.length,
-  );
-  const byRoute = {};
-  for (const path of sitemapPaths) {
-    const family = path.split('/')[1].split('?')[0] || 'home';
-    const counts = (byRoute[family] ??= {});
-    const d = depth.get(path) ?? 'unreached';
-    counts[d] = (counts[d] ?? 0) + 1;
-  }
-  console.info('Sitemap depths', JSON.stringify(byRoute));
   for (const field of ['title', 'description']) {
     const indexed = report.pages.filter((p) => !p.robots.includes('noindex'));
     const repeated = indexed
@@ -377,7 +346,6 @@ try {
     '/competition/seo-does-not-exist',
     '/comparateur/unknown',
     '/equipes?page=999999',
-    '/matchs?page=999999',
   ]) {
     const response = await request.get(`${base}${path}`);
     check('404', response.status() === 404, `${path}: HTTP ${response.status()}`);

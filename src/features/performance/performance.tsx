@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import type { Report } from './report';
+import type { Dataset, EvaluatedPrediction } from '@/types/football';
 import { metrics } from '@/prediction-engine/evaluation';
 import { Metric, Empty, SectionTitle } from '@/components/ui';
 import { SourceBanner } from '@/components/source-banner';
@@ -13,13 +13,11 @@ export function Performance({
   rows,
   demo,
   publicReport = false,
-  nonEvaluable = 0,
 }: {
-  data: Report['data'] | import('@/types/football').Dataset;
-  rows: Report['rows'];
+  data: Dataset;
+  rows: EvaluatedPrediction[];
   demo: boolean;
   publicReport?: boolean;
-  nonEvaluable?: number;
 }) {
   const [comp, setComp] = useState('all'),
     [month, setMonth] = useState('all'),
@@ -54,6 +52,10 @@ export function Performance({
       prediction: { ...row.prediction, home: 1 / 3, draw: 1 / 3, away: 1 / 3 },
     })),
   );
+  const evaluatedIds = new Set(rows.map((row) => row.prediction.matchId));
+  const nonEvaluable = data.matches.filter(
+    (match) => match.status === 'finished' && !evaluatedIds.has(match.id),
+  ).length;
   const calibration = stats
     ? calibrationOutcome === 'all'
       ? stats.calibration

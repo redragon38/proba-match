@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createDemoDataset } from '@/services/football/providers/mock';
-import {
-  sitemapDate,
-  entityContentModifiedAt,
-  matchContentModifiedAt,
-} from '@/lib/sitemap-lastmod';
+import { entityContentModifiedAt, matchContentModifiedAt } from '@/lib/sitemap-lastmod';
 
 describe('significant sitemap modification dates', () => {
   it('omits routine sync timestamps and keeps verified content receptions', () => {
@@ -32,11 +28,4 @@ describe('significant sitemap modification dates', () => {
       '2026-10-18T11:05:00Z',
     );
   });
-});
-
-it('keeps W3C dates but never invents a time zone', () => {
-  for (const d of ['2026-12-27', '2026-12-27T10:12:00Z', '2026-12-27T12:15+01:00'])
-    expect(sitemapDate(d)).toBe(d);
-  for (const d of ['2026-02-30', '2026-12-27T10:12:00', '12/27/2026'])
-    expect(sitemapDate(d)).toBeUndefined();
 });

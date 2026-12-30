@@ -636,6 +636,14 @@ try {
       }
     }
   }
+  // Detail-only writes must not reset a stale calendar's deadline.
+  const expiredAt = new Date(Date.now() - 60000);
+  await db.cacheEntry.update({ where: { key: 'football:dataset' }, data: { expiresAt: expiredAt } });
+  const { persistMatchDetails } = await import('../src/services/football/persistence');
+  await persistMatchDetails(await readLocalDataset(), new Set([id]), new Set());
+  const snapshot = await db.cacheEntry.findUniqueOrThrow({ where: { key: 'football:dataset' } });
+  assert.equal(snapshot.expiresAt.getTime(), expiredAt.getTime());
+  assert.equal((await readLocalDataset()).degraded, true);
   if (page && process.env.ADMIN_SECRET) {
     const heartbeat = {
       checkedAt: new Date(Date.now() - 180000).toISOString(),

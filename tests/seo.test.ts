@@ -68,9 +68,6 @@ describe('SEO contract', () => {
     data.players = [];
     const paths = indexablePaths(data);
     expect(paths).toContain('/live');
-    expect(paths.filter((p) => p.startsWith('/matchs?page='))).toHaveLength(
-      Math.max(0, Math.ceil(data.matches.length / 24) - 1),
-    );
     expect(paths).not.toContain('/joueurs');
     expect(paths).not.toContain('/recherche');
     for (const m of data.matches)

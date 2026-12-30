@@ -29,16 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     (other) => other.id !== p.id && other.name === p.name && other.teamId === p.teamId,
   );
   const identity = `${p.name}${club ? ` — ${club.name}` : ''}${homonym ? ` (${p.position}${birthDate ? `, ${birthDate.slice(0, 4)}` : ''})` : ''}`;
-  const scope = p.statsScope;
-  const league =
-    scope?.verified && scope.teamId === club.id
-      ? d.competitions.find((c) => c.id === scope.competitionId)
-      : undefined;
-  const count = p.stats.appearances;
-  const details =
-    league && scope && count != null && count > 0
-      ? `${count} match${count === 1 ? '' : 's'} en ${league.name}, saison ${scope.season}. ${p.stats.minutes != null ? p.stats.minutes + ' minutes de jeu.' : ''}`.trim()
-      : 'Consultez les statistiques disponibles et leur périmètre.';
   return seoMetadata(
     `/joueur/${slug}`,
     p.source === 'thesportsdb'
@@ -46,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : `${identity} — profil et statistiques`,
     p.source === 'thesportsdb'
       ? `Profil communautaire de ${identity} : club et poste indiqués par TheSportsDB. Effectif partiel, sans statistiques individuelles vérifiées.`
-      : `${identity} (${p.position}). ${details}`,
+      : `Profil de ${identity} : poste, équipe, temps de jeu et performances disponibles. Explorez son historique et ses statistiques sur Proba Match.`,
     d.source !== 'demo' && playerIndexable(p.stats.appearances),
   );
 }

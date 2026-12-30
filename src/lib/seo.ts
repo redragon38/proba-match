@@ -262,12 +262,11 @@ export function indexablePaths(data: Dataset): string[] {
     (path) => path !== '/joueurs' || data.players.length > 0,
   );
   for (const [path, count] of [
-    ['/matchs', data.matches.length],
     ['/equipes', data.teams.length],
     ['/joueurs', data.players.length],
     ['/competitions', data.competitions.length],
   ] as const) {
-    if (!count && path !== '/matchs') {
+    if (!count) {
       const index = paths.indexOf(path);
       if (index >= 0) paths.splice(index, 1);
     }

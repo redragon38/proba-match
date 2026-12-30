@@ -3,14 +3,14 @@ import { getDataset } from '@/services/football';
 import { absoluteUrl, indexablePaths, editorialPaths } from '@/lib/seo';
 import { editorialReviewDate } from '@/lib/editorial';
 import { isPreviewDeployment } from '@/lib/deployment';
-import { entityContentModifiedAt, sitemapDate } from '@/lib/sitemap-lastmod';
+import { entityContentModifiedAt } from '@/lib/sitemap-lastmod';
 import { footballGuidePath, footballGuides, footballGuidesPath } from '@/lib/football-guides';
 const guideDates = new Map(
   footballGuides.map((g) => [footballGuidePath(g.slug), g.updatedAt ?? g.publishedAt]),
 );
 function reviewDate(path: string) {
   if (path === footballGuidesPath) return undefined;
-  return sitemapDate(guideDates.has(path) ? guideDates.get(path) : editorialReviewDate(path));
+  return guideDates.has(path) ? guideDates.get(path) : editorialReviewDate(path);
 }
 export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

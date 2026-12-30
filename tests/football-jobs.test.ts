@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
+  refused: vi.fn(),
   acquire: vi.fn(),
   create: vi.fn(),
   update: vi.fn(),
@@ -9,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/database/client', () => ({
   db: {
     $queryRaw: mocks.acquire,
-    syncRun: { create: mocks.create, update: mocks.update },
+    syncRun: { findFirst: mocks.refused, create: mocks.create, update: mocks.update },
     syncLock: { deleteMany: mocks.release, updateMany: mocks.renew },
   },
 }));
@@ -77,4 +78,29 @@ describe('Nettoyage des synchronisations', () => {
     expect(mocks.release).toHaveBeenCalledOnce();
     expect(vi.getTimerCount()).toBe(0);
   });
+});
+
+it('blocks both FotMob jobs for six hours without another run or lease', async () => {
+  mocks.refused.mockResolvedValue({ id: 'refusal' });
+  const run = vi.fn();
+  for (const name of ['fotmob-live', 'fotmob-details'])
+    await expect(footballJob(name, run)).rejects.toThrow('FOTMOB_ACCESS_PAUSED');
+  expect(mocks.refused.mock.calls[0][0].where.finishedAt.gt.getTime()).toBe(Date.now() - 21600000);
+  expect(mocks.acquire).not.toHaveBeenCalled();
+  expect(mocks.create).not.toHaveBeenCalled();
+  expect(run).not.toHaveBeenCalled();
+  mocks.refused.mockResolvedValue(null);
+  await footballJob('fotmob-live', async () => ({ status: 'success' }));
+  expect(mocks.create).toHaveBeenCalledOnce();
+});
+
+it('completes other providers in order and still reports the failed batch', async () => {
+  const { runLiveSources } = await import('@/services/football/live-sources');
+  const seen: string[] = [];
+  await expect(runLiveSources({
+    realtime: async () => { throw new Error('FOTMOB_ACCESS_PAUSED'); },
+    espn: async () => seen.push('espn'),
+    statsbomb: async () => seen.push('statsbomb'),
+  })).rejects.toThrow('LIVE_SOURCE_FAILED');
+  expect(seen).toEqual(['espn', 'statsbomb']);
 });

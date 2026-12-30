@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CompetitionBadge } from '@/components/ui';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-import type { Competition, Prediction, Team } from '@/types/football';
+import type { Competition, Match, Prediction, Team } from '@/types/football';
 import { TeamBadge, Empty, ProbabilityCompact } from '@/components/ui';
 import { FavoriteButton, useFavorites } from '@/features/favorites';
 import { LocalTime } from '@/components/local-time';
@@ -16,7 +16,7 @@ export function MatchList({
   predictions,
   showDate = false,
 }: {
-  matches: import('@/lib/display-results').DisplayMatch[];
+  matches: Match[];
   teams: Team[];
   competitions: Competition[];
   predictions: Record<string, Prediction>;
@@ -104,14 +104,6 @@ export function MatchList({
                           ) : m.status === 'finished' ? (
                             <>
                               <span>TER.</span>
-                              {m.editorialSource && (
-                                <a
-                                  href={m.editorialSource}
-                                  title="Score vérifié séparément, hors synchronisation"
-                                >
-                                  <small>Source officielle</small>
-                                </a>
-                              )}
                               <small>
                                 <LocalTime iso={m.kickoff} known={m.kickoffKnown} />
                               </small>

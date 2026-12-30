@@ -203,10 +203,8 @@ export default function Page() {
           petits échantillons peuvent rendre ces estimations fragiles. L’indépendance des deux
           distributions ignore certaines corrélations entre scores. La validation chronologique
           permet de comparer les erreurs sur le passé disponible, sans prouver une amélioration
-          future sur toutes les compétitions. Consultez le{' '}
-          <Link href="/bilan-predictions">bilan des prédictions publiées</Link> pour vérifier
-          combien de matchs ont été évalués. Sur un petit échantillon, quelques résultats peuvent
-          fortement modifier les indicateurs.
+          future sur toutes les compétitions. Le nombre de prédictions publiées puis évaluées reste
+          insuffisant pour mesurer la performance réelle en production.
         </p>
         <p>
           Les données réelles peuvent être retardées ou incomplètes. Une rencontre annulée ou

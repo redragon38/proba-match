@@ -1,4 +1,3 @@
-import { reportProps } from '@/features/performance/report';
 import { cache } from '@/services/cache';
 import { getDataset } from '@/services/football';
 import { getEvaluations } from '@/services/predictions';
@@ -27,5 +26,21 @@ export default async function PredictionReportPage() {
         3_600_000,
       )
     : await getEvaluations();
-  return <Performance {...reportProps(data, rows)} demo={demo} publicReport />;
+  const evaluated = new Set(rows.map((row) => row.prediction.matchId));
+  return (
+    <Performance
+      data={{
+        ...data,
+        players: [],
+        injuries: [],
+        standings: {},
+        matches: data.matches.filter(
+          (match) => match.status === 'finished' || evaluated.has(match.id),
+        ),
+      }}
+      rows={rows}
+      demo={demo}
+      publicReport
+    />
+  );
 }

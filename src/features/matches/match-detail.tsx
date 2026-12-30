@@ -1,8 +1,6 @@
 'use client';
-import { displayResult } from '@/lib/display-results';
 import { RelatedReading } from '@/components/related-reading';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { CompetitionBadge } from '@/components/ui';
 import { ArrowLeft, MapPin, UserRound } from 'lucide-react';
 import type { Dataset, Match, Prediction } from '@/types/football';
@@ -53,9 +51,8 @@ export function MatchDetail({
   analysis?: ReturnType<typeof predictionInsights>;
   quality?: ReturnType<typeof informationQuality>;
 }) {
-  const router = useRouter();
   const live = useLive([initialMatch], true);
-  const match = displayResult(live.matches[0], data);
+  const match = live.matches[0];
   const home = data.teams.find((t) => t.id === match.homeId)!,
     away = data.teams.find((t) => t.id === match.awayId)!,
     comp = data.competitions.find((c) => c.id === match.competitionId)!;
@@ -108,7 +105,6 @@ export function MatchDetail({
             <TeamBadge team={home} size={75} />
             <h1 className="sr-only">
               {home.name} – {away.name}
-              {match.editorialSource && ` : ${match.homeScore}–${match.awayScore}`}
             </h1>
             <h2>{home.name}</h2>
             <Form values={homeSummary.form} />
@@ -136,12 +132,6 @@ export function MatchDetail({
             <strong>
               {match.homeScore ?? '–'} <span>:</span> {match.awayScore ?? '–'}
             </strong>
-            {match.editorialSource && (
-              <small>
-                <a href={match.editorialSource}>Source officielle</a> · Résultat vérifié séparément,
-                hors synchronisation.
-              </small>
-            )}
             <FavoriteButton id={`match:${match.id}`} label={`${home.short} – ${away.short}`} />
           </div>
           <Link href={`/equipe/${away.slug}`}>
@@ -160,42 +150,17 @@ export function MatchDetail({
             {match.referee ?? 'Arbitre non disponible'}
           </span>
         </div>
-        <nav aria-label="Rubriques du match">
-          <form
-            action={`/match/${match.slug}`}
-            className="detail-tabs"
-            method="get"
-            onSubmit={(event) => {
-              const button = (event.nativeEvent as SubmitEvent).submitter;
-              if (!(button instanceof HTMLButtonElement)) return;
-              event.preventDefault();
-              router.push(`/match/${match.slug}?onglet=${encodeURIComponent(button.value)}`);
-            }}
-          >
-            {tabs.map(([id, label]) =>
-              id === 'apercu' ? (
-                <Link
-                  key={id}
-                  href={`/match/${match.slug}`}
-                  className={tab === id ? 'active' : ''}
-                  aria-current={tab === id ? 'page' : undefined}
-                >
-                  {label}
-                </Link>
-              ) : (
-                <button
-                  key={id}
-                  type="submit"
-                  name="onglet"
-                  value={id}
-                  className={tab === id ? 'active' : ''}
-                  aria-current={tab === id ? 'page' : undefined}
-                >
-                  {label}
-                </button>
-              ),
-            )}
-          </form>
+        <nav className="detail-tabs" aria-label="Rubriques du match">
+          {tabs.map(([id, label]) => (
+            <Link
+              key={id}
+              href={`/match/${match.slug}?onglet=${id}`}
+              className={tab === id ? 'active' : ''}
+              aria-current={tab === id ? 'page' : undefined}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
       </section>
       <ShareButton path={`/match/${match.slug}`} title={`${home.name} – ${away.name}`} />

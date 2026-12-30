@@ -1,22 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
-
-// The featured match for today's date can legitimately have insufficient data.
-// Open a visible upcoming match with a published projection, using the real navigation.
-async function openAvailablePrediction(page: Page) {
-  await page.goto('/');
-  const card = page
-    .locator('.home-insights .sport-match-card')
-    .filter({ has: page.getByRole('group', { name: /^Probabilités avant-match/ }) })
-    .first();
-  await expect(card).toBeVisible();
-  await card.locator('a.sport-card-body').click();
-  await page.getByRole('button', { name: 'Prédiction', exact: true }).click();
-  await expect(page).toHaveURL(/[?&]onglet=prediction(?:&|$)/);
-  return page.url();
-}
+import { expect, test } from '@playwright/test';
 
 test('probabilités réelles lisibles sur mobile, tablette et desktop', async ({ page }) => {
-  const href = await openAvailablePrediction(page);
+  await page.goto('/');
+  const link = page.locator('a[href*="onglet=prediction"]').first();
+  await expect(link).toBeVisible();
+  const href = (await link.getAttribute('href'))!;
 
   for (const width of [375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -56,7 +44,10 @@ test('la projection reste lisible sans JavaScript et une URL inconnue répond 40
   });
   const page = await context.newPage();
   try {
-    await openAvailablePrediction(page);
+    await page.goto('/');
+    const href = await page.locator('a[href*="onglet=prediction"]').first().getAttribute('href');
+    expect(href).toBeTruthy();
+    await page.goto(href!);
     await expect(page.getByRole('heading', { name: 'Probabilités du match' })).toBeVisible();
     const missing = await page.goto('/match/inconnu');
     expect(missing?.status()).toBe(404);

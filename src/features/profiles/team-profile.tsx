@@ -55,16 +55,7 @@ export function TeamProfile({
         <TeamBadge team={team} size={86} />
         <div>
           <span className="eyebrow">
-            {countryLabel(team.country)}
-            {comp && (
-              <>
-                {' '}
-                ·{' '}
-                <Link className="text-link" prefetch={false} href={`/competition/${comp.slug}`}>
-                  {comp.name}
-                </Link>
-              </>
-            )}
+            {countryLabel(team.country)} · {comp?.name}
           </span>
           <h1>{team.name}</h1>
           <p>
