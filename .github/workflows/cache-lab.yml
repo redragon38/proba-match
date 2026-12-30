@@ -1,38 +1,16 @@
-name: Validate encrypted receipt only
+name: Worker drain isolated integration
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
-  actions: read
 jobs:
-  receipt:
+  drain:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fe16ee5b75af7b1b83892431bfe4e33c552444a7
+          ref: b49c9cd4f8357666e698f014fb5b042adbfd20eb
           persist-credentials: false
-      - name: Obtain pinned ciphertext inside runner
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          umask 077
-          gh api repos/redragon38/proba-match/actions/artifacts/18224353091/zip > web.zip
-      - run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          sha256sum ops/receive30.py ops/next30.py web.zip
-          python3 -I -B ops/receive30.py verify web.zip
-          d=/opt/proba-match/web-20261230
-          sudo mkdir -m 700 -p "$d"
-          sudo install -m 600 web.zip "$d/web.zip"
-          sudo python3 -I -B ops/receive30.py receive
-          if sudo python3 -I -B ops/receive30.py receive; then exit 1; fi
-          sudo sha256sum "$d/delta.age" "$d/release.json"
-          sudo stat -c '%a %s' "$d/delta.age" "$d/release.json"
-          printf X | dd of=web.zip bs=1 seek=0 conv=notrunc
-          if python3 -I -B ops/receive30.py verify web.zip; then exit 1; fi
-          echo RECEIPT-PASS
+      - run: bash scripts/test-worker-drain.sh
