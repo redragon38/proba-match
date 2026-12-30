@@ -1,90 +1,38 @@
-name: Offline stage and app-only Compose rehearsal
+name: Validate encrypted receipt only
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
+  actions: read
 jobs:
-  rehearse:
+  receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d18ad6c424210f30ce94c18b1128816950314a54
+          ref: fe16ee5b75af7b1b83892431bfe4e33c552444a7
           persist-credentials: false
+      - name: Obtain pinned ciphertext inside runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api repos/redragon38/proba-match/actions/artifacts/18224353091/zip > web.zip
       - run: |
           set -euo pipefail
           test "$RUNNER_ENVIRONMENT" = github-hosted
-          sudo apt-get update -qq
-          sudo apt-get install -y age
-          docker pull alpine:3.21
-          sudo python3 - <<'PY'
-          import os,sys,json,subprocess,shutil,tarfile
-          from pathlib import Path
-          sys.path.insert(0,'ops')
-          import next30
-          os.umask(0o077)
-          d=Path('/opt/proba-match/web-20261228')
-          d.mkdir(parents=True)
-          stage=Path('/opt/proba-match/web-20261230')
-          stage.mkdir(mode=0o700)
-          stage.chmod(0o700)
-          age=d/'tools/usr/bin/age'
-          age.parent.mkdir(parents=True)
-          shutil.copyfile('/usr/bin/age',age)
-          age.chmod(0o700)
-          subprocess.run(['age-keygen','-o',d/'recipient.key'],stderr=subprocess.DEVNULL,check=True)
-          pub=subprocess.check_output(['age-keygen','-y',d/'recipient.key'],text=True).strip()
-          src=stage/'fixture'
-          (src/'server').mkdir(parents=True)
-          (src/'static').mkdir()
-          (src/'node_modules/@prisma').mkdir(parents=True)
-          (src/'node_modules/@prisma/client-0000000000000000').symlink_to('../../../node_modules/@prisma/client')
-          (src/'BUILD_ID').write_text('simulated')
-          t=stage/'test.tar.gz'
-          with tarfile.open(t,'w:gz') as f:f.add(src,arcname='.next')
-          c=stage/'delta.age'
-          subprocess.run(['age','-r',pub,'-o',c,t],check=True)
-          rev='351200093e50f40f3f3ebf1dccbd955ffb32c6ff'
-          meta=stage/'release.json'
-          next30.write(meta,next30.manifest(t,c,rev))
-          for path in (c,meta,d/'recipient.key'):path.chmod(0o600)
-          def run(pin):
-              return subprocess.run(['python3','-I','-B','ops/next30.py','stage',stage,rev,pin]).returncode
-          assert run('0'*64)!=0 and not (stage/'payload').exists()
-          assert run(next30.digest(meta))==0
-          PY
-          cat > compose.production.yml <<'YAML'
-          x-base: &base
-            image: alpine:3.21
-            command: ['sleep','600']
-            user: '1001'
-            healthcheck:
-              test: ['CMD','true']
-              interval: 1s
-          services:
-            app: *base
-            worker: *base
-            scheduler: *base
-            cache: *base
-            caddy: *base
-          YAML
-          echo '{"services":{"app":{"image":"alpine:3.21"}}}' > app.json
-          echo '{"services":{"worker":{"image":"alpine:3.21"}}}' > worker.json
-          docker run -d --name pm-cache30 alpine:3.21 sleep 600
-          base=(sudo docker compose -p app -f compose.production.yml -f worker.json -f app.json)
-          new=("${base[@]}" -f /opt/proba-match/web-20261230/web.json)
-          flags=(up -d --no-build --pull never --no-deps --force-recreate --wait --wait-timeout 120 app)
-          "${base[@]}" up -d --no-build --pull never --wait
-          peers(){ docker inspect -f '{{.Id}} {{.State.StartedAt}} {{.RestartCount}}' app-worker-1 app-scheduler-1 app-cache-1 app-caddy-1 pm-cache30; }
-          prev=$(peers)
-          "${new[@]}" "${flags[@]}"
-          test "$(peers)" = "$prev"
-          test "$(docker exec app-app-1 cat /app/.next/BUILD_ID)" = simulated
-          test "$(docker inspect -f '{{(index .Mounts 0).RW}}' app-app-1)" = false
-          test "$(docker inspect -f '{{index .Config.Labels "com.proba.web.revision"}}' app-app-1)" = 351200093e50f40f3f3ebf1dccbd955ffb32c6ff
-          "${base[@]}" "${flags[@]}"
-          test "$(peers)" = "$prev"
-          docker exec app-app-1 test ! -e /app/.next/BUILD_ID
-          echo STAGE-SWITCH-ROLLBACK-PASS
+          sha256sum ops/receive30.py ops/next30.py web.zip
+          python3 -I -B ops/receive30.py verify web.zip
+          d=/opt/proba-match/web-20261230
+          sudo mkdir -m 700 -p "$d"
+          sudo install -m 600 web.zip "$d/web.zip"
+          sudo python3 -I -B ops/receive30.py receive
+          if sudo python3 -I -B ops/receive30.py receive; then exit 1; fi
+          sudo sha256sum "$d/delta.age" "$d/release.json"
+          sudo stat -c '%a %s' "$d/delta.age" "$d/release.json"
+          printf X | dd of=web.zip bs=1 seek=0 conv=notrunc
+          if python3 -I -B ops/receive30.py verify web.zip; then exit 1; fi
+          echo RECEIPT-PASS
