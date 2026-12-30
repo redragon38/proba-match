@@ -28,7 +28,8 @@ jobs:
           d=Path('/opt/proba-match/web-20261228')
           d.mkdir(parents=True)
           stage=Path('/opt/proba-match/web-20261230')
-          stage.mkdir()
+          stage.mkdir(mode=0o700)
+          stage.chmod(0o700)
           age=d/'tools/usr/bin/age'
           age.parent.mkdir(parents=True)
           shutil.copyfile('/usr/bin/age',age)
@@ -48,10 +49,11 @@ jobs:
           rev='351200093e50f40f3f3ebf1dccbd955ffb32c6ff'
           meta=stage/'release.json'
           next30.write(meta,next30.manifest(t,c,rev))
+          for path in (c,meta,d/'recipient.key'):path.chmod(0o600)
           def run(pin):
               return subprocess.run(['python3','-I','-B','ops/next30.py','stage',stage,rev,pin]).returncode
           assert run('0'*64)!=0 and not (stage/'payload').exists()
-          next30.stage(stage,rev,next30.digest(meta))
+          assert run(next30.digest(meta))==0
           PY
           cat > compose.production.yml <<'YAML'
           x-base: &base
