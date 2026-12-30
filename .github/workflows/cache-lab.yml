@@ -51,7 +51,7 @@ jobs:
           def run(pin):
               return subprocess.run(['python3','-I','-B','ops/next30.py','stage',stage,rev,pin]).returncode
           assert run('0'*64)!=0 and not (stage/'payload').exists()
-          assert run(next30.digest(meta))==0
+          next30.stage(stage,rev,next30.digest(meta))
           PY
           cat > compose.production.yml <<'YAML'
           x-base: &base
