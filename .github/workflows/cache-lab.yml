@@ -1,38 +1,17 @@
-name: Validate encrypted receipt only
+name: Offline 559 monitor
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
-  actions: read
 jobs:
-  receipt:
+  offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7a7243b451bd0dd6199280af8aa796ea922416bd
+          ref: c3f8f6ae975640155c118c07e9cf1c4001a205bd
           persist-credentials: false
-      - name: Obtain pinned ciphertext inside runner
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          umask 077
-          gh api repos/redragon38/proba-match/actions/artifacts/18227933428/zip > web.zip
       - run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          sha256sum ops/receive30seo.py ops/next30.py web.zip
-          python3 -I -B ops/receive30seo.py verify web.zip
-          d=/opt/proba-match/web-20261230-seo
-          sudo mkdir -m 700 -p "$d"
-          sudo install -m 600 web.zip "$d/web.zip"
-          sudo python3 -I -B ops/receive30seo.py receive
-          if sudo python3 -I -B ops/receive30seo.py receive; then exit 1; fi
-          sudo sha256sum "$d/delta.age" "$d/release.json"
-          sudo stat -c '%a %s' "$d/delta.age" "$d/release.json"
-          printf X | dd of=web.zip bs=1 seek=0 conv=notrunc
-          if python3 -I -B ops/receive30seo.py verify web.zip; then exit 1; fi
-          echo RECEIPT-PASS
+          sha256sum ops/pilot559.py
+          docker run --rm --read-only --network none --tmpfs /opt:rw,size=2m -v "$PWD/ops:/test/ops:ro" -w /test python:3.12-slim python -B ops/test559.py
