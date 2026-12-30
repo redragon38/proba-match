@@ -104,3 +104,21 @@ it('completes other providers in order and still reports the failed batch', asyn
   })).rejects.toThrow('LIVE_SOURCE_FAILED');
   expect(seen).toEqual(['espn', 'statsbomb']);
 });
+
+it('waits for an outstanding renewal and refuses success if the token was lost', async () => {
+  let complete!: (r: { count: number }) => void;
+  mocks.renew.mockReturnValue(new Promise((resolve) => { complete = resolve; }));
+  const result = footballJob('espn', async () => {
+    await new Promise((resolve) => setTimeout(resolve, 31000));
+    return { status: 'success' };
+  });
+  const rejected = expect(result).rejects.toThrow('SYNC_FAILED');
+  await vi.advanceTimersByTimeAsync(32000);
+  expect(mocks.renew).toHaveBeenCalledTimes(1);
+  expect(mocks.release).not.toHaveBeenCalled();
+  expect(mocks.update).not.toHaveBeenCalled();
+  complete({ count: 0 });
+  await rejected;
+  expect(mocks.release).toHaveBeenCalledTimes(1);
+  expect(mocks.update.mock.calls[0][0].data.status).toBe('failed');
+});

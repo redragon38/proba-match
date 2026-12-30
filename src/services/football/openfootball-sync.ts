@@ -1,3 +1,4 @@
+import { checkRoom } from './recovery';
 import { db } from '@/database/client';
 import { log } from '@/lib/logger';
 import { slugify } from '@/lib/format';
@@ -62,6 +63,7 @@ export function mergeOpenMatch(previous: Match | undefined, incoming: Match): Ma
 export async function syncOpenFootball(
   options: {
     history?: boolean;
+    recovery?: boolean;
     scopes?: { league: OpenLeague; season: number }[];
     force?: boolean;
   } = {},
@@ -74,6 +76,7 @@ export async function syncOpenFootball(
     // The relational corpus, rather than a truncated display snapshot, feeds the import/model.
     const historyReadAt = Date.now();
     data.matches = await readLocalHistory();
+    if (options.recovery) checkRoom();
     log('OPENFOOTBALL_HISTORY_READ', {
       durationMs: Date.now() - historyReadAt,
       count: data.matches.length,
@@ -347,8 +350,8 @@ export async function syncOpenFootball(
         : 'Source OpenFootball. Statistiques avancées indisponibles sans enrichissement. Classements calculés sur les résultats disponibles.';
       data.matches.sort((a, b) => b.kickoff.localeCompare(a.kickoff));
       await persistDataset(data, new Set(), { profiles: false });
-      if (imported) await rebuildElo(data.matches);
-      await persistPredictions(data);
+      if (imported && !options.recovery) await rebuildElo(data.matches);
+      if (!options.recovery) await persistPredictions(data);
     }
     log('OPENFOOTBALL_IMPORT_FINISHED', { count: imported });
     return {

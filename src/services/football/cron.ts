@@ -17,6 +17,23 @@ export function cronHandler(
     try {
       return Response.json(await work(request));
     } catch (error) {
+      if (
+        error instanceof Error &&
+        ['INVALID_SCOPE', 'MEMORY_PRESSURE', 'SYNC_ALREADY_RUNNING', 'RECOVERY_DISABLED'].includes(
+          error.message,
+        )
+      )
+        return Response.json(
+          { error: error.message },
+          {
+            status:
+              error.message === 'INVALID_SCOPE'
+                ? 400
+                : error.message === 'SYNC_ALREADY_RUNNING'
+                  ? 409
+                  : 503,
+          },
+        );
       if (error instanceof Error && error.message === 'FOTMOB_ACCESS_PAUSED')
         return Response.json(
           { error: 'Accès FotMob refusé, synchronisation suspendue.' },

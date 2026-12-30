@@ -1,3 +1,4 @@
+import { joined } from './drain';
 import { db } from '@/database/client';
 import { eloHistory } from '@/prediction-engine/elo';
 import type { Match } from '@/types/football';
@@ -31,7 +32,7 @@ export async function rebuildElo(matches?: Match[]) {
       skipDuplicates: true,
     });
   for (let offset = 0; offset < corrections.length; offset += 12)
-    await Promise.all(
+    await joined(
       corrections.slice(offset, offset + 12).map((e) =>
         db.eloHistory.update({
           where: { teamId_matchId: { teamId: e.teamId, matchId: e.matchId } },

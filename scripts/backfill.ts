@@ -1,3 +1,4 @@
+import { beforeNextCommand } from './command-stop';
 const [from, to] = process.argv.slice(2);
 if (
   !from ||
@@ -12,6 +13,7 @@ const start = new Date(`${from}T12:00:00Z`),
 if (end < start || (end.getTime() - start.getTime()) / 86400_000 > 365)
   throw new Error('Choose an ordered range of at most 366 days');
 for (const date = new Date(start); date <= end; date.setUTCDate(date.getUTCDate() + 1)) {
+  beforeNextCommand();
   const key = date.toISOString().slice(0, 10);
   const response = await fetch(
     `${process.env.SYNC_URL ?? 'http://localhost:3000'}/api/cron/sync?date=${key}`,

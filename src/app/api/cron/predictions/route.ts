@@ -1,3 +1,4 @@
+import { joined } from '@/services/football/drain';
 import { db } from '@/database/client';
 import { cronHandler } from '@/services/football/cron';
 import { observeResult, validResult } from '@/prediction-engine/availability';
@@ -12,7 +13,7 @@ const json = (value: unknown) => JSON.parse(JSON.stringify(value));
 
 async function repairPredictionInputs() {
   const observedAt = new Date().toISOString();
-  const [entry, rows] = await Promise.all([
+  const [entry, rows] = await joined([
     db.cacheEntry.findUnique({ where: { key: 'football:dataset' } }),
     db.match.findMany({
       where: { status: 'finished' },

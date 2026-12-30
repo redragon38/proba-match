@@ -1,3 +1,5 @@
+import { beforeNextCommand } from './command-stop';
+import { joined } from '../src/services/football/drain';
 import { db } from '../src/database/client';
 import { readLocalDataset } from '../src/services/football/local-store';
 import { syncExpandedFootball, syncExpandedPlayers } from '../src/services/football/espn-sync';
@@ -14,7 +16,8 @@ try {
     },
     {
       state: async () => {
-        const [data, sources] = await Promise.all([
+        beforeNextCommand();
+        const [data, sources] = await joined([
           readLocalDataset(),
           db.dataSource.findMany({
             where: { id: { startsWith: 'espn:' }, lastSyncedAt: { not: null } },

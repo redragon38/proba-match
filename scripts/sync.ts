@@ -1,3 +1,4 @@
+import './command-stop';
 // Call the protected endpoint; keep the API key exclusively in the server environment.
 const url = process.env.SYNC_URL ?? 'http://localhost:3000';
 const secret = process.env.CRON_SECRET;

@@ -37,8 +37,9 @@ export async function footballJob<T>(provider: string, work: () => Promise<T>) {
   >`INSERT INTO "SyncLock" ("key","token","expiresAt") VALUES ('football',${token},${expiresAt}::timestamptz AT TIME ZONE 'UTC') ON CONFLICT ("key") DO UPDATE SET "token"=${token},"expiresAt"=${expiresAt}::timestamptz AT TIME ZONE 'UTC' WHERE "SyncLock"."expiresAt"<(NOW() AT TIME ZONE 'UTC') OR "SyncLock"."expiresAt">${obsoleteLease}::timestamptz AT TIME ZONE 'UTC' RETURNING "key"`;
   if (!acquired.length) throw new Error('SYNC_ALREADY_RUNNING');
   const lease = { token, lost: false };
+  const pending = new Set<Promise<void>>();
   const heartbeat = setInterval(() => {
-    void heartbeatDb.syncLock
+    const renewal = heartbeatDb.syncLock
       .updateMany({
         where: { key: 'football', token },
         data: { expiresAt: new Date(Date.now() + 2 * 60_000) },
@@ -49,12 +50,16 @@ export async function footballJob<T>(provider: string, work: () => Promise<T>) {
       .catch(() => {
         lease.lost = true;
       });
+    pending.add(renewal);
+    void renewal.then(() => pending.delete(renewal));
   }, 30_000);
   let run: { id: string } | undefined;
   try {
     run = await db.syncRun.create({ data: { provider, status: 'running' } });
     const result = await footballLease.run(lease, async () => {
       const value = await work();
+      clearInterval(heartbeat);
+      await Promise.allSettled(pending);
       assertJobActive();
       return value;
     });
@@ -97,6 +102,7 @@ export async function footballJob<T>(provider: string, work: () => Promise<T>) {
     throw new Error('SYNC_FAILED');
   } finally {
     clearInterval(heartbeat);
+    await Promise.allSettled(pending);
     await db.syncLock.deleteMany({ where: { key: 'football', token } });
     if (heartbeatDb !== db) await heartbeatDb.$disconnect();
   }
