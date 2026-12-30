@@ -4,6 +4,8 @@ from pilot559 import WEB_DELTA as PROFILE
 from public404 import Monitor
 import pilot559 as p
 rev,pin,build,name=PROFILE
+if not Path('/.dockerenv').exists() or not any(line.startswith('tmpfs /opt tmpfs ') for line in Path('/proc/mounts').read_text().splitlines()):
+    raise SystemExit('Docker tmpfs required')
 root=Path(name)
 payload=root/'payload/.next'
 payload.mkdir(parents=True)
