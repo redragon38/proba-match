@@ -371,11 +371,13 @@ async function persistDatasetTransaction(
     ...(options.profileIds?.size ? { players: observedAt } : {}),
   };
   await fencePublication(db);
+  // One detached JSON value per upsert. Neither branch modifies the snapshot.
+  const payload = json(data);
   await db.cacheEntry.upsert({
     where: { key: 'football:dataset' },
     create: {
       key: 'football:dataset',
-      payload: json(data),
+      payload,
       expiresAt: new Date(
         Date.now() +
           (data.source !== 'api-football' && data.source !== 'demo' ? 7 * 3600_000 : 120_000),
@@ -383,7 +385,7 @@ async function persistDatasetTransaction(
       staleUntil: new Date(Date.now() + 7 * 86400_000),
     },
     update: {
-      payload: json(data),
+      payload,
       expiresAt: new Date(
         Date.now() +
           (data.source !== 'api-football' && data.source !== 'demo' ? 7 * 3600_000 : 120_000),
@@ -483,17 +485,18 @@ export async function persistPlayerProfiles(data: Dataset, profileIds: Set<strin
 
       working.verifiedAt = { ...working.verifiedAt, players: observedAt };
       await fencePublication(tx);
+      const payload = json(working);
       await tx.cacheEntry.upsert({
         where: { key: 'football:dataset' },
         create: {
           key: 'football:dataset',
-          payload: json(working),
+          payload,
           expiresAt: new Date(Date.now() + 7 * 3600_000),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
           // Enrichment verifies only this subset. Keep the calendar expiry.
-          payload: json(working),
+          payload,
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });
@@ -603,17 +606,18 @@ export async function persistMatchDetails(
       }
       working.verifiedAt = { ...working.verifiedAt, details: new Date().toISOString() };
       await fencePublication(tx);
+      const payload = json(working);
       await tx.cacheEntry.upsert({
         where: { key: 'football:dataset' },
         create: {
           key: 'football:dataset',
-          payload: json(working),
+          payload,
           expiresAt: new Date(Date.now() + 7 * 3600_000),
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
         update: {
           // Enrichment verifies only this subset. Keep the calendar expiry.
-          payload: json(working),
+          payload,
           staleUntil: new Date(Date.now() + 7 * 86400_000),
         },
       });
