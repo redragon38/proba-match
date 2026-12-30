@@ -52,3 +52,32 @@ export function entityContentModifiedAt(path: string, data: Dataset) {
   }
   return undefined;
 }
+
+/** Request-local. The original path list remains the sole authority on order and eligibility. */
+export function indexContentDates(data: Dataset): ReadonlyMap<string, string | undefined> {
+  const dates = new Map<string, string | undefined>();
+  if (data.source === 'demo') return dates;
+  const teams = new Map<string, string>();
+  const competitions = new Map<string, string>();
+  function latestFor(index: Map<string, string>, id: string, value: string, time: number) {
+    const previous = index.get(id);
+    // Stable sort used to retain the first spelling of equal instants.
+    if (previous === undefined || time > Date.parse(previous)) index.set(id, value);
+  }
+  function first(path: string, value: string | undefined) {
+    // Even an undated first occurrence must shadow later duplicate slugs.
+    if (!dates.has(path)) dates.set(path, value);
+  }
+  for (const match of data.matches) {
+    const value = matchContentModifiedAt(match);
+    first('/match/' + match.slug, value);
+    if (value === undefined) continue;
+    const time = Date.parse(value);
+    latestFor(teams, match.homeId, value, time);
+    latestFor(teams, match.awayId, value, time);
+    latestFor(competitions, match.competitionId, value, time);
+  }
+  for (const team of data.teams) first('/equipe/' + team.slug, teams.get(team.id));
+  for (const c of data.competitions) first('/competition/' + c.slug, competitions.get(c.id));
+  return dates;
+}

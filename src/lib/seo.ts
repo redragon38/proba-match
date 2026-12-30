@@ -256,8 +256,11 @@ export function indexablePaths(data: Dataset): string[] {
   const counts = new Map<string, number>();
   const documented = documentedResultIds(data);
   const teamIds = new Set(data.teams.map((t) => t.id));
-  for (const match of data.matches)
+  const competitionIds = new Set<string>();
+  for (const match of data.matches) {
+    competitionIds.add(match.competitionId);
     for (const id of [match.homeId, match.awayId]) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
   const paths = Object.keys(publicPages).filter(
     (path) => path !== '/joueurs' || data.players.length > 0,
   );
@@ -280,7 +283,7 @@ export function indexablePaths(data: Dataset): string[] {
       .filter((p) => playerIndexable(p.stats.appearances) && teamIds.has(p.teamId))
       .map((p) => `/joueur/${p.slug}`),
     ...data.competitions
-      .filter((c) => data.matches.some((m) => m.competitionId === c.id))
+      .filter((c) => competitionIds.has(c.id))
       .map((c) => `/competition/${c.slug}`),
     ...data.matches.filter((m) => matchIndexable(m, documented)).map((m) => `/match/${m.slug}`),
   );
