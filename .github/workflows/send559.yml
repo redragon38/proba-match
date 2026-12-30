@@ -1,0 +1,61 @@
+on:
+  push:
+    branches: [ops/transfer-559ff47]
+    paths: ['.github/workflows/send559.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      repo: redragon38/proba-match
+      tag: tmp-seo-559ff478b1a9-18227933428
+      rev: 559ff478b1a9c227a01120800f688f339a3ad36a
+      zip: 7e91a00dce819043d61265a19777856c1d1cb1a883465afd36ede470c4207abe
+    steps:
+      - name: Verify exact encrypted transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          api=repos/$repo
+          artifact(){
+            gh api "$api/actions/artifacts/18227933428" | jq -e --arg h "$zip" --arg r "$rev" '.id==18227933428 and .workflow_run.id==52721503142 and .workflow_run.head_sha=="c02ac8182a857a02a4e6eab866c2b85f9edc5326" and .expired==false and .size_in_bytes==2387584 and .digest==("sha256:"+$h)'
+          }
+          refcheck(){
+            gh api "$api/git/ref/tags/$tag" | jq -e --arg r "$rev" --arg t "$tag" '.ref==("refs/tags/"+$t) and .object.type=="commit" and .object.sha==$r'
+          }
+          verify(){
+            gh api "$api/releases/$1" | jq -e --argjson id "$1" --arg h "$zip" --arg r "$rev" --arg t "$tag" '.id==$id and .tag_name==$t and .target_commitish==$r and .prerelease and (.draft|not) and (.assets|length)==1 and .assets[0].name=="web.zip" and .assets[0].size==2387584 and .assets[0].digest==("sha256:"+$h)'
+          }
+          absent(){
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/$api/$1")
+            echo "$1 HTTP $code"
+            test "$code" = 404
+          }
+          artifact
+          gh api "$api/actions/runs/52717517380" | jq -e --arg r "$rev" '.head_sha==$r and .conclusion=="success"'
+          gh api "$api/actions/runs/52721503142" | jq -e '.head_sha=="c02ac8182a857a02a4e6eab866c2b85f9edc5326" and .conclusion=="success"'
+          gh api "$api/actions/runs/52722347050" | jq -e '.head_sha=="ee20949bb0d46cc96d2ce66ce85819b69909dbb1" and .conclusion=="success"'
+          absent "git/ref/tags/$tag"
+          absent "releases/tags/$tag"
+          gh api "$api/actions/artifacts/18227933428/zip" > web.zip
+          echo "$zip  web.zip" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,zipfile,os
+          assert os.stat('web.zip').st_size==2387584
+          with zipfile.ZipFile('web.zip') as z:
+              assert sorted(z.namelist())==['delta.age','release.json']
+              assert z.getinfo('delta.age').file_size==2386866 and z.getinfo('release.json').file_size==470
+              with z.open('delta.age') as f: assert f.readline(40)==b'age-encryption.org/v1\n'
+              with z.open('delta.age') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='5cce383ee09317d988dc5da82f66e1169e94cd7c781653aae9fb16006ffc0b60'
+              with z.open('release.json') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a4ed2dae8ebc677b5b501d4e652ced7962827a626e02bb468926e0f3700af7f'
+          PY
+          gh api --method POST "$api/git/refs" -f ref="refs/tags/$tag" -f sha="$rev" >/dev/null
+          refcheck
+          gh release create "$tag" web.zip --repo "$repo" --target "$rev" --verify-tag --prerelease --latest=false --title 'Temporary encrypted SEO transfer' --notes 'Ciphertext only'
+          id=$(gh api "$api/releases/tags/$tag" --jq .id)
+          verify "$id"
+          echo "VERIFIED_RELEASE_ID=$id"
