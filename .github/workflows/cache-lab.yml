@@ -1,34 +1,156 @@
-name: Pilot isolated loopback
+name: Editorial 30 - CI and encrypted delta
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  pilot:
+  quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: integration-only
+          POSTGRES_DB: proba_match_ci_e2e
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:integration-only@localhost:5432/proba_match_ci_e2e
+      CRON_SECRET: ci-test-cron-secret-not-a-production-secret
+      ADMIN_SECRET: ci-test-admin-secret-not-a-production-secret
+      NEXT_PUBLIC_SITE_URL: https://proba-match.com
+      APP_ENV: production
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 351200093e50f40f3f3ebf1dccbd955ffb32c6ff
           persist-credentials: false
-          ref: 40a5b50b2ad44601adc2039ccd631fabb2194d4a
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - run: 'python -m pip install --only-binary=:all: aiohttp==3.14.5'
-      - name: Offline Docker inspect templates, never start fixtures
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: node scripts/check-editorial-scores.mjs
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
+      - run: npm run test:seed
+      - run: npm run test:e2e
+      - run: node scripts/verify-empty-states.mjs
+      - name: Audit SEO du build de production
+        shell: bash
         run: |
-          mkdir empty
-          tar -C empty -cf - . | docker import - local-pilot:fixture
-          docker create --pull=never --name pilot-empty --label unrelated=yes local-pilot:fixture /none >/dev/null
-          docker create --pull=never --name pilot-compose --label com.docker.compose.project=app --label com.docker.compose.service=app local-pilot:fixture /none >/dev/null
-          cd ops
-          python -B - <<'PY'
-          import pilot_permit as p
-          for key,label in [('pilot-empty','|'),('pilot-compose','app|app')]:
-              row=p.docker('container','inspect','-f',p.ROW_FORMAT,key).split()
-              assert len(row)==10 and row[-2:]==['none',label]
-              p.web(key)
+          npm run start > /tmp/matchscore-seo.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://localhost:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:seo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-audit
+          path: artifacts/seo-audit.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+  database-ui:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: integration-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:integration-only@localhost:5432/postgres
+      FOOTBALL_VERIFY_UI: 'true'
+      NEXT_PUBLIC_SITE_URL: http://localhost:3001
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 351200093e50f40f3f3ebf1dccbd955ffb32c6ff
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:football-db
+
+  delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: isolated
+          POSTGRES_DB: proba_match_ci_delta
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d18ad6c424210f30ce94c18b1128816950314a54
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          test "$(git rev-parse HEAD)" = d18ad6c424210f30ce94c18b1128816950314a54
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('ops/build-next30.sh').read_text()
+          assert src.count('docker start "$old"')==1
+          Path('verify.sh').write_text(src.replace('docker start "$old"', '''(
+            cd "$dir/$target"
+            export DATABASE_URL=postgresql://postgres:isolated@127.0.0.1:5432/proba_match_ci_delta
+            npm ci
+            npm run db:generate
+            npm run db:migrate
+            npm run test:seed
+            test -n "$(grep '5db9065c .*fc24e65d 301' Caddyfile)"
+            testid=$(docker run -d --network host -e DATABASE_URL -e PORT=18792 -e HOSTNAME=127.0.0.1 --mount "type=bind,source=$dir/stage/.next,target=/app/.next,readonly" "local:$base")
+            curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:18792/healthz.txt
+            python3 - <<'CHECK'
+          import html,re,urllib.request
+          for key,score in [('95dcf9d3-f994-881a-9a31-d9d99aa1c80b','1–3'),('34618661-bf7f-8e64-8440-d4495cf3517b','2–0'),('0337d793-633d-81ac-8e57-b240d63d2bb1','1–1')]:
+              body=urllib.request.urlopen('http://127.0.0.1:18792/match/'+key,timeout=25).read().decode()
+              h=html.unescape(re.sub('<[^>]*>','',re.search('<h1[^>]*>(.*?)</h1>',body,re.S).group(1)))
+              assert score in h and score in re.search('<title>(.*?)</title>',body,re.S).group(1),h
+              print('SSR',score)
+          CHECK
+            docker stop "$testid"
+          )
+          docker start "$old"'''))
           PY
-      - run: python -B -m unittest discover -s ops -p 'test_pilot*.py' -v
+          bash verify.sh 351200093e50f40f3f3ebf1dccbd955ffb32c6ff
+          cd release-private
+          test "$(ls -1 | wc -l)" = 2
+          cat release.json
+          sha256sum release.json delta.age
+          stat -c '%n %s' release.json delta.age
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-delta-351200093e50f40f3f3ebf1dccbd955ffb32c6ff
+          path: |
+            release-private/delta.age
+            release-private/release.json
+          retention-days: 7
+          compression-level: 0
