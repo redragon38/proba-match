@@ -71,8 +71,9 @@ export async function runWorkerLoop(deps: Dependencies) {
     }
   };
   // Catch-up imports can exceed two minutes; publish liveness while they run too.
+  let inFlight: Promise<void> | undefined;
   const pulse = setInterval(() => {
-    void publish();
+    if (!publishing && !deps.stopped()) inFlight = publish();
   }, 60000);
   try {
     while (!deps.stopped()) {
@@ -96,7 +97,7 @@ export async function runWorkerLoop(deps: Dependencies) {
         }
       }
       try {
-        if (deps.secondaryEnabled()) secondaryStatus = (await deps.secondary()).status;
+        if (!deps.stopped() && deps.secondaryEnabled()) secondaryStatus = (await deps.secondary()).status;
       } catch {
         secondaryStatus = 'failed';
         deps.log('SECONDARY_WORKER_FAILED', cycle);
@@ -107,5 +108,6 @@ export async function runWorkerLoop(deps: Dependencies) {
     }
   } finally {
     clearInterval(pulse);
+    await inFlight;
   }
 }

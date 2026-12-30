@@ -1,3 +1,4 @@
+import { joined } from './drain';
 import { db as database } from '@/database/client';
 import type { Prisma } from '@prisma/client';
 import { fencePublication, assertJobActive } from './lease-context';
@@ -10,7 +11,7 @@ async function inBatches<T>(rows: T[], write: (row: T) => Promise<unknown>) {
   // Bound concurrent writes so remote PostgreSQL latency does not turn an import
   // into hours of serial round trips or exhaust the connection pool.
   for (let offset = 0; offset < rows.length; offset += 12)
-    await Promise.all(rows.slice(offset, offset + 12).map(write));
+    await joined(rows.slice(offset, offset + 12).map(write));
 }
 async function persistDatasetTransaction(
   db: Prisma.TransactionClient,

@@ -1,3 +1,4 @@
+import './command-stop';
 // Node's --env-file-if-exists loads credentials before the Prisma singleton is imported.
 import { syncOpenFootball, openScopes } from '../src/services/football/openfootball-sync';
 import { rebuildElo } from '../src/services/football/rebuild-elo';

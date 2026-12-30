@@ -1,3 +1,4 @@
+import { joined } from './drain';
 import { cronHealth } from './recovery';
 import { db } from '@/database/client';
 import { expandedScopes } from './providers/espn';
@@ -14,7 +15,7 @@ export async function footballHealth(now = Date.now()) {
     return { status: 'fail' as const, issues: ['DATABASE_NOT_CONFIGURED'] };
   const cron = process.env.FOOTBALL_SCHEDULER === 'cron';
   const [snapshot, heartbeat, sources, latest, quota] = await timed('db:health', () =>
-    Promise.all([
+    joined([
       healthSnapshot(now),
       db.cacheEntry.findUnique({
         where: { key: cron ? 'football:cron-heartbeat' : 'football:worker' },

@@ -1,3 +1,4 @@
+import { joined } from './drain';
 import { db } from '@/database/client';
 import { slugify } from '@/lib/format';
 import { log } from '@/lib/logger';
@@ -203,7 +204,7 @@ export async function syncSportsDbPlayers(limit = 30) {
         if (newPlayerIdentities.length)
           await db.footballIdentity.createMany({ data: newPlayerIdentities, skipDuplicates: true });
         for (let offset = 0; offset < next.length; offset += 12)
-          await Promise.all(
+          await joined(
             next.slice(offset, offset + 12).map((player) =>
               db.player.upsert({
                 where: { id: player.id },
@@ -231,7 +232,7 @@ export async function syncSportsDbPlayers(limit = 30) {
             ),
           );
         for (let offset = 0; offset < next.length; offset += 12)
-          await Promise.all(
+          await joined(
             next.slice(offset, offset + 12).map((player) =>
               db.searchIndex.upsert({
                 where: { id: `player:${player.id}` },
