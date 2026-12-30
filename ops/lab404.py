@@ -64,7 +64,7 @@ proxy_cache_valid 200 60s;
 add_header X-Test $upstream_cache_status always;
 }
 }
-}"""%(bool(conf),conf,'access_log /tmp/classes safe if=$miss;' if conf else ''))
+}"""%(time.monotonic_ns(),conf,'access_log /tmp/classes safe if=$miss;' if conf else ''))
     p=subprocess.Popen(['nginx','-c',str(cfg)])
     try:
         time.sleep(.25)
