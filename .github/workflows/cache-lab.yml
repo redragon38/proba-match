@@ -1,29 +1,84 @@
-name: Docker 559 offline
+name: RSC local comparison
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  fixtures:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [d9ffdfe85d6c20bd7de0db23619edd28a4e8e696, 2fdc68f0824e2f2018089fd495d2657ec104a5af]
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: integration-only
+          POSTGRES_DB: proba_match_ci_e2e
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:integration-only@localhost:5432/proba_match_ci_e2e
+      CRON_SECRET: ci-test-cron-secret-not-a-production-secret
+      ADMIN_SECRET: ci-test-admin-secret-not-a-production-secret
+      NEXT_PUBLIC_SITE_URL: https://proba-match.com
+      APP_ENV: production
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c3f8f6ae975640155c118c07e9cf1c4001a205bd
-          persist-credentials: false
-      - run: |
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = c3f8f6ae975640155c118c07e9cf1c4001a205bd
-          docker run --rm --read-only --network none --tmpfs /opt:rw,size=2m -v "$PWD/ops:/test/ops:ro" -w /test python:3.12-slim python -B ops/test559.py
-      - uses: actions/checkout@v4
+          ref: ${{ matrix.revision }}
+      - uses: actions/setup-node@v4
         with:
-          ref: dfc1566b0a002428ecbae805f29d40d6098d1fbe
-          persist-credentials: false
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:migrate
+      - run: npm run test:seed
       - run: |
-          git rev-parse HEAD
-          docker build -t fixture - <<'EOF'
-          FROM debian:bookworm-slim
-          RUN apt-get update -qq && apt-get install -y --no-install-recommends nginx python3-aiohttp
-          EOF
-          docker run --rm --read-only --network none --tmpfs /tmp:rw,size=32m -e FIXTURE=yes -v "$PWD/ops:/test/ops:ro" -w /test fixture python3 -B ops/lab404.py
+          npm run start >/tmp/app.log 2>&1 &
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 http://localhost:3000/healthz.txt
+          python3 scripts/check-guides.py http://localhost:3000 --all >/tmp/guides
+          wc -l /tmp/guides
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test'
+          import {createHash} from 'node:crypto'
+          const browser=await chromium.launch(), base='http://localhost:3000'
+          for(const width of [1366,390]) for(const path of ['/','/guides-football','/matchs','/equipes','/a-propos']){
+            const page=await browser.newPage({viewport:{width,height:850},isMobile:width===390,hasTouch:width===390})
+            await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort())
+            let rs=[],pref=0
+            page.on('response',r=>{
+              const u=new URL(r.url())
+              if(u.searchParams.has('_rsc')){
+                if(r.request().headers()['next-router-prefetch'])pref++
+                rs.push(r.body().then(b=>b.length).catch(()=>-1))
+              }
+            })
+            let res=await page.goto(base+path)
+            if(res.status()!=200)throw Error(path)
+            const hash=createHash('sha256').update((await res.text()).match(/<a [^>]*href="[^"]*"/g)?.map(x=>x.split('href="').pop()).sort().join('|')||'').digest('hex').slice(0,16)
+            await page.waitForTimeout(4000)
+            const top=rs.length
+            await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
+            await page.waitForTimeout(3000)
+            const bytes=await Promise.all(rs)
+            console.log('RSC',width,path,hash,top,bytes.length,pref,bytes.reduce((a,b)=>a+b,0),bytes.filter(b=>b<0).length)
+            if(path==='/guides-football'){
+              let a=page.locator('a[href^="/guides-football/"]').first(),url=base+await a.getAttribute('href')
+              if(width===390)await a.tap()
+              else {await a.focus();await page.keyboard.press('Enter')}
+              await page.waitForURL(url)
+              await page.goBack();await page.waitForURL(base+path)
+              await page.goForward();await page.waitForURL(url)
+              console.log('NAV PASS',width)
+            }
+            await page.close()
+          }
+          await browser.close()
+          JS
