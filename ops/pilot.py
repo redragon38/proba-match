@@ -50,6 +50,35 @@ def locks(path):
         for handle in (guard,f):fcntl.flock(handle,fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
+def family(url):
+    u=urlsplit(url)
+    if re.fullmatch(r'page=[1-9][0-9]*',u.query):return 'pagination'
+    head=u.path.split('/')[1]
+    return head if head in ('joueur','equipe','competition','match') else 'other' if u.query else 'static'
+
+def fair(db,queue):
+    """Preserve every priority slot. Rotate each discovery tier by last journal use."""
+    from collections import deque
+    groups={4:{},5:{}}
+    for row in queue:
+        u,p=row
+        if p in groups:groups[p].setdefault(family(u),deque()).append(row)
+    last={}
+    for url,p,n in db.execute("""SELECT pages.url,priority,max(journal.rowid)
+        FROM pages JOIN journal USING(url) WHERE priority IN (4,5) GROUP BY pages.url"""):
+        key=(p,family(url))
+        last[key]=max(n,last.get(key,0))
+    rings={p:deque(sorted(g,key=lambda f:(last.get((p,f),0),f))) for p,g in groups.items()}
+    for row in queue:
+        p=row[1]
+        if p not in groups:
+            yield row
+            continue
+        f=rings[p].popleft()
+        q=groups[p][f]
+        yield q.popleft()
+        if q:rings[p].append(f)
+
 def permitted(path):
     try:
         p = json.loads(path.read_text())
@@ -245,7 +274,7 @@ class Pilot:
                     WHERE status IS NULL AND priority<=5
                     ORDER BY CASE WHEN priority=3 THEN -2 WHEN priority=2 THEN -1 WHEN priority=4 AND rowid>? THEN 2 ELSE priority END,rowid""",(previous,)).fetchall()
                 scheduled=self.sent
-                for u,p in queue:
+                for u,p in fair(self.db,queue):
                     self.check()
                     if scheduled>=self.limit:break
                     if not eligible(self.site,u) or u==self.robots:continue
