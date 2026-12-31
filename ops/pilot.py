@@ -56,13 +56,16 @@ def family(url):
     head=u.path.split('/')[1]
     return head if head in ('joueur','equipe','competition','match') else 'other' if u.query else 'static'
 
-def fair(db,queue):
+def fair(db,queue,previous=None):
     """Preserve every priority slot. Rotate each discovery tier by last journal use."""
     from collections import deque
+    # Pin newly inserted sitemap rows to their exact SQL slots for this run.
+    promoted=set() if previous is None else {u for (u,) in db.execute(
+        'SELECT url FROM pages WHERE rowid>? AND priority=4 AND status IS NULL',(previous,))}
     groups={4:{},5:{}}
     for row in queue:
         u,p=row
-        if p in groups:groups[p].setdefault(family(u),deque()).append(row)
+        if p in groups and u not in promoted:groups[p].setdefault(family(u),deque()).append(row)
     last={}
     for url,p,n in db.execute("""SELECT pages.url,priority,max(journal.rowid)
         FROM pages JOIN journal USING(url) WHERE priority IN (4,5) GROUP BY pages.url"""):
@@ -71,7 +74,7 @@ def fair(db,queue):
     rings={p:deque(sorted(g,key=lambda f:(last.get((p,f),0),f))) for p,g in groups.items()}
     for row in queue:
         p=row[1]
-        if p not in groups:
+        if p not in groups or row[0] in promoted:
             yield row
             continue
         f=rings[p].popleft()
@@ -274,7 +277,7 @@ class Pilot:
                     WHERE status IS NULL AND priority<=5
                     ORDER BY CASE WHEN priority=3 THEN -2 WHEN priority=2 THEN -1 WHEN priority=4 AND rowid>? THEN 2 ELSE priority END,rowid""",(previous,)).fetchall()
                 scheduled=self.sent
-                for u,p in fair(self.db,queue):
+                for u,p in fair(self.db,queue,previous):
                     self.check()
                     if scheduled>=self.limit:break
                     if not eligible(self.site,u) or u==self.robots:continue
