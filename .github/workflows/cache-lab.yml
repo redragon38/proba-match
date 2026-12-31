@@ -1,15 +1,38 @@
-name: Isolated snapshot RSS
+name: Validate encrypted receipt only
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
+  actions: read
 jobs:
-  rss:
+  receipt:
     runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 833466d19cd3caa427e7aae7221b61d251c0d9b0
+          ref: 6821e7ba643d06bb78728a27ace6cbd04219af45
           persist-credentials: false
-      - run: docker run --rm --network none --read-only --memory=512m -v "$PWD/scripts/bench-snapshot.mjs:/bench.mjs:ro" node:24-bookworm-slim node /bench.mjs
+      - name: Obtain pinned ciphertext inside runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api repos/redragon38/proba-match/actions/artifacts/18330111076/zip > web.zip
+      - run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sha256sum ops/receive31.py ops/next30.py web.zip
+          python3 -I -B ops/receive31.py verify web.zip
+          d=/opt/proba-match/web-20261231-rsc
+          sudo mkdir -m 700 -p "$d"
+          sudo install -m 600 web.zip "$d/web.zip"
+          sudo python3 -I -B ops/receive31.py receive
+          if sudo python3 -I -B ops/receive31.py receive; then exit 1; fi
+          sudo sha256sum "$d/delta.age" "$d/release.json"
+          sudo stat -c '%a %s' "$d/delta.age" "$d/release.json"
+          printf X | dd of=web.zip bs=1 seek=0 conv=notrunc
+          if python3 -I -B ops/receive31.py verify web.zip; then exit 1; fi
+          echo RECEIPT-PASS
