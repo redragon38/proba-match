@@ -1,101 +1,15 @@
-name: Editorial 31 - CI and encrypted delta
+name: Isolated snapshot RSS
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
 jobs:
-  delta:
+  rss:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: isolated
-          POSTGRES_DB: proba_match_ci_delta
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fe16ee5b75af7b1b83892431bfe4e33c552444a7
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y age
-          test "$(git rev-parse HEAD)" = fe16ee5b75af7b1b83892431bfe4e33c552444a7
-          python3 - <<'PY'
-          from pathlib import Path
-          src=Path('ops/build-next30.sh').read_text()
-          src=src.replace('git fetch --depth=1 origin "$base" "$target" "$approved"', '''editorial=d9ffdfe85d6c20bd7de0db23619edd28a4e8e696
-          test "$target" = 2fdc68f0824e2f2018089fd495d2657ec104a5af
-          git fetch --depth=2 origin "$base" "$target" "$approved" "$editorial"
-          test "$(git rev-parse "$target^")" = "$editorial"
-          test "$(git diff --name-only "$editorial" "$target" | paste -sd,)" = src/components/shell.tsx,src/features/matches/dashboard.tsx,src/features/matches/match-card.tsx,src/features/matches/match-list.tsx,src/features/profiles/catalog.tsx
-          git diff --exit-code "$editorial" "$target" -- content''')
-          src=src.replace('git diff --name-only "$approved" "$target"', 'git diff --name-only "$approved" "$editorial"')
-          src=src.replace('85b2bf1beb68e6636e5cdf399a08ce07dd541822','559ff478b1a9c227a01120800f688f339a3ad36a')
-          src=src.replace('python3 - "$base" "$target"', 'python3 - "$approved" "$target"').replace('==161','==166').replace('==156','==161')
-          src=src.replace('assert all(g in new for g in old)','''slug="gambardella-fc-bondues-losc-tirage-novembre-2026"
-          assert [g["slug"] for g in old if g not in new]==[slug]
-          assert next(g for g in new if g["slug"]==slug)["updatedAt"]=="2026-12-31"''').replace('if g not in old)','if g not in old and g["slug"]!=slug)').replace('2026-12-30','2026-12-31')
-          src=src.replace('for ref in "$base" "$target"', 'for ref in "$base" "$approved" "$target"')
-          src=src.replace('old=$(docker run -d -p', '''cmp "$dir/$approved.files" "$dir/$base.files"
-          prev=$(docker create "local:$approved")
-          mkdir "$dir/prior"
-          docker cp "$prev:/app/.next" "$dir/prior/"
-          old=$(docker run -d --mount "type=bind,source=$dir/prior/.next,target=/app/.next,readonly" -p''').replace('check "$base"','check "$approved"')
-          assert src.count('docker start "$old"')==1
-          Path('verify.sh').write_text(src.replace('docker start "$old"', '''(
-            cd "$dir/$target"
-            export DATABASE_URL=postgresql://postgres:isolated@127.0.0.1:5432/proba_match_ci_delta
-            npm ci
-            npm run db:generate
-            NEXT_PUBLIC_SITE_URL=https://proba-match.com ./node_modules/.bin/vitest run tests/sitemap-index.test.ts tests/sitemap-lastmod.test.ts
-            npm run db:migrate
-            npm run test:seed
-            test -n "$(grep '5db9065c .*fc24e65d 301' Caddyfile)"
-            testid=$(docker run -d --network host -e NEXT_PUBLIC_SITE_URL=https://proba-match.com -e DATABASE_URL -e PORT=18792 -e HOSTNAME=127.0.0.1 --mount "type=bind,source=$dir/stage/.next,target=/app/.next,readonly" "local:$base")
-            curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:18792/healthz.txt
-            python3 - <<'CHECK'
-          import html,re,urllib.request
-          import json,urllib.parse,xml.etree.ElementTree as ET
-          rows=ET.fromstring(urllib.request.urlopen('http://127.0.0.1:18792/sitemap.xml',timeout=45).read()).findall('{*}url')
-          dates={urllib.parse.urlsplit(n.findtext('{*}loc')).path:n.findtext('{*}lastmod') for n in rows}
-          guides=json.load(open('content/guides-football.json'))
-          assert len(guides)==166 and dates['/guides-football'] is None
-          for g in guides:
-              path='/guides-football/'+g['slug']
-              assert path in dates
-              v=g.get('updatedAt') or g.get('publishedAt')
-              if not v or re.fullmatch('[0-9]{4}-[0-9]{2}-[0-9]{2}',v): assert dates[path]==v,(path,v,dates[path])
-          assert sum(g.get('publishedAt','').startswith('2026-12-31') for g in guides)==5
-          print('XML PASS',len(rows),len(guides))
-          for key,score in [('95dcf9d3-f994-881a-9a31-d9d99aa1c80b','1–3'),('34618661-bf7f-8e64-8440-d4495cf3517b','2–0'),('0337d793-633d-81ac-8e57-b240d63d2bb1','1–1')]:
-              body=urllib.request.urlopen('http://127.0.0.1:18792/match/'+key,timeout=25).read().decode()
-              h=html.unescape(re.sub('<[^>]*>','',re.search('<h1[^>]*>(.*?)</h1>',body,re.S).group(1)))
-              assert score in h and score in re.search('<title>(.*?)</title>',body,re.S).group(1),h
-              print('SSR',score)
-          CHECK
-            docker stop "$testid"
-          )
-          docker start "$old"'''))
-          PY
-          bash verify.sh 2fdc68f0824e2f2018089fd495d2657ec104a5af
-          cd release-private
-          test "$(ls -1 | wc -l)" = 2
-          cat release.json
-          sha256sum release.json delta.age
-          stat -c '%n %s' release.json delta.age
-      - uses: actions/upload-artifact@v4
-        with:
-          name: encrypted-delta-2fdc68f0824e2f2018089fd495d2657ec104a5af
-          path: |
-            release-private/delta.age
-            release-private/release.json
-          retention-days: 7
-          compression-level: 0
-
+          ref: 833466d19cd3caa427e7aae7221b61d251c0d9b0
+          persist-credentials: false
+      - run: docker run --rm --network none --read-only --memory=512m -v "$PWD/scripts/bench-snapshot.mjs:/bench.mjs:ro" node:24-bookworm-slim node /bench.mjs
