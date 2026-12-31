@@ -3618,20 +3618,26 @@
   {
     "slug": "gambardella-fc-bondues-losc-tirage-novembre-2026",
     "topic": "competitions",
-    "title": "Gambardella 2026–2027 : le LOSC ira à Bondues au premier tour fédéral",
-    "description": "Le tirage du 26 novembre a opposé les U19 du LOSC au FC Bondues. Lille débutera sa Coupe Gambardella chez son voisin.",
-    "intro": "Le tirage du premier tour fédéral de la Coupe Gambardella, effectué le 26 novembre 2026 au siège de la FFF, a désigné le FC Bondues comme adversaire des U19 du LOSC.",
+    "title": "Gambardella : Bondues 0–2 LOSC, Lille ira au Red Star en 32es",
+    "description": "Le LOSC a battu le FC Bondues 2–0 en 64es de Coupe Gambardella. Retour sur le tirage du 26 novembre et le déplacement prévu le 10 janvier au Red Star.",
+    "intro": "Le LOSC s’est imposé 2–0 chez le FC Bondues en 64es de finale de la Coupe Gambardella 2026–2027, le week-end du 12 décembre. Les U19 lillois ont désormais rendez-vous au Red Star en 32es.",
     "sections": [
       {
         "heading": "Un déplacement dans la métropole lilloise",
         "paragraphs": [
-          "Le FC Bondues reçoit les Dogues. Ce match marque le début de la campagne de Gambardella 2026–2027 pour Lille, qui est également engagé en UEFA Youth League."
+          "Le tirage du premier tour fédéral, effectué le 26 novembre 2026 au siège de la FFF, avait réservé aux U19 du LOSC une entrée en lice dans la métropole lilloise. Le FC Bondues recevait son voisin pour ce premier tour fédéral, qui correspondait aux 64es de finale."
         ]
       },
       {
         "heading": "Le précédent de la saison passée",
         "paragraphs": [
-          "Lors de l’édition précédente, le LOSC avait été éliminé par le CERFA FC, venu de Guadeloupe. Cette saison, le premier obstacle est un club voisin. Les deux compétitions de jeunes, Gambardella et Youth League, ont des tableaux distincts."
+          "Lors de l’édition précédente, le LOSC avait été éliminé par le CERFA FC, venu de Guadeloupe. Les deux compétitions de jeunes, Gambardella et Youth League, ont des tableaux distincts."
+        ]
+      },
+      {
+        "heading": "Un deuxième déplacement le 10 janvier",
+        "paragraphs": [
+          "Le LOSC a publié le résultat de Bondues le 14 décembre, puis annoncé le 17 décembre son prochain adversaire. Le dimanche 10 janvier 2027, Lille se déplacera sur le terrain du Red Star pour une place en seizièmes de finale."
         ]
       }
     ],
@@ -3641,6 +3647,17 @@
     },
     "related": [
       "coupe-france-entree-ligue-1-decembre-2026"
+    ],
+    "updatedAt": "2026-12-31",
+    "additionalSources": [
+      {
+        "label": "LOSC, résultats du 14 décembre 2026",
+        "url": "https://www.losc.fr/actualites/2026-12-14/les-resultats-du-week-end"
+      },
+      {
+        "label": "LOSC, tirage du 17 décembre 2026",
+        "url": "https://www.losc.fr/actualites/2026-12-17/red-star-losc-en-coupe-gambardella"
+      }
     ]
   },
   {
@@ -5473,6 +5490,217 @@
     "related": [
       "barcelone-atletico-madrid-2-1-yamal-raphinha-decembre-2026",
       "real-madrid-psv-mbappe-bellingham-cinq-victoires"
+    ]
+  },
+  {
+    "slug": "aston-villa-liverpool-2-5-30-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2026-12-31",
+    "title": "Aston Villa 2–5 Liverpool : le tournant avant la pause",
+    "description": "Liverpool a mis fin à treize matchs sans défaite de Villa. Du but de Nyoni aux entrées de Chiesa et Koumas, comment les Reds ont remonté deux buts.",
+    "intro": "Aston Villa menait 2–0 à domicile le 30 décembre 2026. Liverpool a pourtant quitté Villa Park avec une victoire 5–2 et la quatrième place de Premier League. Une partie de l’écart final s’est creusée dans les cinq dernières minutes.",
+    "sections": [
+      {
+        "heading": "Deux événements à distinguer avant la mi-temps",
+        "paragraphs": [
+          "Pau Torres a ouvert le score et John McGinn a transformé un penalty. À la 40e minute, l’expulsion de Tyrone Mings a réduit Villa à dix, sans rien changer à ses deux buts d’avance.",
+          "C’est dans le temps additionnel que Trey Nyoni a changé le problème posé aux Reds. Servi par Florian Wirtz, il a inscrit son premier but en Premier League. À la reprise, une seule occasion convertie pouvait désormais ramener Liverpool à égalité."
+        ]
+      },
+      {
+        "heading": "Deux remplaçants pour deux buts différents",
+        "paragraphs": [
+          "Alexis Mac Allister a égalisé de la tête. Entré à la 69e minute, Federico Chiesa a donné l’avantage aux visiteurs deux minutes plus tard. Son but est celui qui a fait passer Liverpool devant pour la première fois.",
+          "Lewis Koumas, entré à la 85e, a ensuite repris un centre de Wirtz. L’Allemand a conclu la rencontre avec un but et deux passes décisives. Le score large masque donc une période où Villa, à dix, est resté à un seul but du nul."
+        ]
+      },
+      {
+        "heading": "Où s’arrête la série de Villa ?",
+        "paragraphs": [
+          "La victoire contre Leeds au Boxing Day reste le treizième match consécutif sans défaite en championnat. La réception de Liverpool clôt cette série. Les rencontres européennes ne rentrent pas dans ce décompte."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Aston Villa, compte rendu du 30 décembre 2026",
+      "url": "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league"
+    },
+    "additionalSources": [
+      {
+        "label": "Liverpool FC, feuille de match du 30 décembre 2026",
+        "url": "https://lfcbeta.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report"
+      },
+      {
+        "label": "Premier League, bilan du 30 décembre 2026",
+        "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/"
+      }
+    ],
+    "related": [
+      "aston-villa-13-matchs-invaincu-leeds-boxing-day-2026",
+      "aston-villa-crystal-palace-3-3-remontada-premier-league-decembre-2026"
+    ]
+  },
+  {
+    "slug": "arsenal-fulham-six-points-avance-30-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2026-12-31",
+    "title": "Arsenal termine 2026 avec six points d’avance après Fulham",
+    "description": "À Fulham, Arsenal a renversé le match grâce à Hincapié et Tzolis. Le bilan de la 18e journée révèle aussi huit rencontres de championnat sans garder sa cage inviolée.",
+    "intro": "Arsenal aborde janvier avec six points d’avance en tête de la Premier League. Pour comprendre cet écart au soir du 30 décembre, il faut remonter aux deux matchs nuls de ses poursuivants la veille.",
+    "sections": [
+      {
+        "heading": "Deux points gagnés sur chacun des poursuivants",
+        "paragraphs": [
+          "Manchester City, deuxième, et Brighton, troisième, ont chacun pris un point le 29 décembre. En gagnant à Fulham, Arsenal en a pris trois. Sur cette journée, le leader a donc accru de deux points son avance sur chaque rival. Les six points représentent l’écart total avec le deuxième."
+        ]
+      },
+      {
+        "heading": "Une relance de Raya après une alerte sur la barre",
+        "paragraphs": [
+          "Calvin Bassey a ouvert le score avant l’égalisation de Piero Hincapié. À égalité, Fulham a encore menacé Arsenal sur une tête de Timothy Castagne qui a touché la barre.",
+          "Le but décisif de Christos Tzolis est venu d’une transition rapide lancée à la main par David Raya. Dans la même rencontre, le gardien a ainsi encaissé un but et amorcé l’action qui a rapporté la victoire."
+        ]
+      },
+      {
+        "heading": "Huit matchs de suite avec un but encaissé",
+        "paragraphs": [
+          "La Premier League relève huit journées consécutives sans match à zéro pour Arsenal. Cette série mesure la fréquence des rencontres où l’adversaire marque, sans préciser combien de buts il inscrit. Pour apprécier la solidité du leader après la 18e journée, il faut aussi regarder les marges de victoire et les points abandonnés, comme lors du nul à Crystal Palace."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Premier League, bilan du 30 décembre 2026",
+      "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/"
+    },
+    "related": [
+      "crystal-palace-arsenal-disasi-27-decembre-2026",
+      "tottenham-arsenal-1-1-derby-nord-londres-decembre-2026"
+    ]
+  },
+  {
+    "slug": "ipswich-chelsea-0-4-caicedo-30-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2026-12-31",
+    "title": "Ipswich 0–4 Chelsea : deux corners, deux buts de Caicedo",
+    "description": "Moises Caicedo a marqué de la tête puis de volée à Ipswich. Les quatre buts de Chelsea, les tirs cadrés et l’horaire français de la réception de Newcastle.",
+    "intro": "Chelsea a gagné 4–0 à Ipswich le 30 décembre 2026. Les deux premiers buts de Moises Caicedo illustrent deux façons de jouer un corner, en visant tour à tour les six mètres et l’entrée de la surface.",
+    "sections": [
+      {
+        "heading": "37e et 50e minutes : deux zones à défendre",
+        "paragraphs": [
+          "Sur le premier but, Malo Gusto a envoyé un ballon qui a rebondi près du but. La tête de Caicedo a été déviée. Après la pause, le corner a été joué court. Morgan Rogers a trouvé Caicedo en retrait pour une reprise de volée sans contrôle.",
+          "Le même finisseur a donc posé deux problèmes différents à Ipswich. Sur le premier corner, il fallait suivre un joueur près du gardien. Sur le second, le danger venait de la limite de la surface."
+        ]
+      },
+      {
+        "heading": "Treize tirs cadrés et trois buteurs",
+        "paragraphs": [
+          "La Premier League recense 22 tirs de Chelsea, dont 13 cadrés. Rogers a marqué à la 79e minute, puis João Pedro, entré à la 80e, a conclu de la tête à la 83e. Après son triplé à Coventry, le Brésilien a donc inscrit quatre buts sur ces deux déplacements."
+        ]
+      },
+      {
+        "heading": "Quand Chelsea reçoit-il Newcastle ?",
+        "paragraphs": [
+          "Septième à un point de la cinquième place après cette victoire, Chelsea annonce la réception de Newcastle à Stamford Bridge le dimanche 3 janvier 2027 à 14 h à Londres, soit 15 h en France métropolitaine."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Chelsea FC, compte rendu du 30 décembre 2026",
+      "url": "https://www.chelseafc.com/en/news/article/match-report-ipswich-town-0-4-chelsea"
+    },
+    "additionalSources": [
+      {
+        "label": "Premier League, bilan du 30 décembre 2026",
+        "url": "https://www.premierleague.com/en/news/4811134/key-talking-points-from-wednesdays-matches/"
+      }
+    ],
+    "related": [
+      "coventry-chelsea-triple-joao-pedro-27-decembre-2026",
+      "chelsea-palestra-james-hato-point-29-decembre-2026"
+    ]
+  },
+  {
+    "slug": "juventus-calendrier-janvier-2027-serie-a-europa-league",
+    "topic": "competitions",
+    "publishedAt": "2026-12-31",
+    "title": "Juventus en janvier 2027 : dates du derby, de l’Inter et de l’Europe",
+    "description": "Les horaires français des rencontres de la Juventus en janvier, de Bologne à la Real Sociedad, et la date encore attendue pour le déplacement à Milan.",
+    "intro": "La Juventus commencera 2027 par trois rencontres de Serie A en huit jours. Le programme publié par le club distingue sept coups d’envoi fixés et un déplacement encore à programmer. Tous les horaires ci-dessous sont ceux de France métropolitaine, identiques à ceux de Turin en janvier.",
+    "sections": [
+      {
+        "heading": "Du 3 au 10 janvier : le derby à l’heure du déjeuner",
+        "paragraphs": [
+          "Dimanche 3 janvier à 20 h 45, la Juventus se rendra à Bologne. Le derby face au Torino aura lieu à domicile mercredi 6 janvier à 12 h 30. Entre ces deux coups d’envoi, il ne s’écoulera que 63 heures et 45 minutes.",
+          "Dimanche 10 janvier à 20 h 45, l’Inter recevra la Juve à San Siro pour la fin de la phase aller. Le premier match de la phase retour se jouera à Turin face au Genoa dimanche 17 janvier à 20 h 45."
+        ]
+      },
+      {
+        "heading": "Deux jeudis européens autour de Cagliari",
+        "paragraphs": [
+          "Jeudi 21 janvier à 18 h 45, les Turinois joueront à Budapest contre Ferencváros. Ils retrouveront ensuite leur stade pour deux matchs consécutifs, contre Cagliari en championnat dimanche 24 à 20 h 45 puis contre la Real Sociedad jeudi 28 à 21 h. Cette dernière rencontre clôt la phase de ligue de la Ligue Europa."
+        ]
+      },
+      {
+        "heading": "Deux passages à San Siro, une seule date fixée",
+        "paragraphs": [
+          "Le déplacement chez l’AC Milan appartient à la 22e journée. Le club laisse encore sa date et son horaire à confirmer dans son programme de fin décembre. Le créneau du 10 janvier concerne uniquement le match chez l’Inter."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Juventus, programme de janvier 2027",
+      "url": "https://www.juventus.com/en/news/articles/what-s-coming-up-for-the-bianconeri-in-january-2027"
+    },
+    "related": [
+      "juventus-udinese-4-0-woltemade-alajbegovic-boga-decembre-2026",
+      "bologne-roma-1-0-pobega-serie-a-decembre-2026"
+    ]
+  },
+  {
+    "slug": "endoume-lyon-martigues-8-janvier-2027",
+    "topic": "competitions",
+    "publishedAt": "2026-12-31",
+    "title": "Endoume–Lyon en Coupe de France : rendez-vous à Martigues le 8 janvier",
+    "description": "Le 16e de finale entre Endoume Marseille et l’OL est programmé vendredi à 21 h. Retour sur les trois qualifications du club de Régional 1 et le calendrier annoncé.",
+    "intro": "L’US Endoume Marseille doit recevoir l’Olympique lyonnais à Martigues le vendredi 8 janvier 2027 à 21 h. La Ligue Méditerranée place ce 16e de finale de Coupe de France en ouverture du week-end pour le club marseillais de Régional 1.",
+    "sections": [
+      {
+        "heading": "Pourquoi retenir le vendredi 8 janvier ?",
+        "paragraphs": [
+          "Le premier récapitulatif du tirage indiquait le week-end des 9 et 10 janvier pour les 16es. Le programme détaillé publié ensuite par la Ligue précise le vendredi 8 à Martigues pour cette affiche. Son agenda de reprise ajoute le coup d’envoi à 21 h. Pour préparer le déplacement, c’est cette ligne propre à la rencontre qu’il faut consulter à nouveau avant le départ."
+        ]
+      },
+      {
+        "heading": "De Toulon à Bourg-Péronnas",
+        "paragraphs": [
+          "Endoume a éliminé Toulon puis Fréjus Saint-Raphaël avant de battre Bourg-Péronnas 1–0. Ces trois qualifications consécutives contre des équipes évoluant plus haut expliquent la place du club dans le tableau. Lyon sera son adversaire de Ligue 1 en 16es."
+        ]
+      },
+      {
+        "heading": "Une remise de maillots deux jours avant le match",
+        "paragraphs": [
+          "La cérémonie de remise des maillots figure au programme du mercredi 6 janvier à Marseille. L’adresse exacte reste à préciser selon la Ligue. Cette annonce concerne la cérémonie, tandis que la rencontre est prévue à Martigues, sous réserve de modification du calendrier."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Méditerranée, agenda de reprise",
+      "url": "https://mediterranee.fff.fr/simple/reprise-du-2-au-10-janvier-2027/"
+    },
+    "additionalSources": [
+      {
+        "label": "Ligue Méditerranée, programme des coupes",
+        "url": "https://mediterranee.fff.fr/simple/programme-des-coupes-nationales-et-regionales-2/"
+      },
+      {
+        "label": "Ligue Méditerranée, parcours d’Endoume",
+        "url": "https://mediterranee.fff.fr/simple/de-jolis-cadeaux-de-noel/"
+      }
+    ],
+    "related": [
+      "endoume-marseille-frejus-2-1-coupe-france-2026",
+      "coupe-france-entree-ligue-1-decembre-2026"
     ]
   }
 ]
