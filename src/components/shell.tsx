@@ -120,7 +120,7 @@ export function Shell({
         Aller au contenu
       </a>
       <header className="topbar">
-        <Link href="/" className="brand" aria-label="Proba Match — Accueil">
+        <Link prefetch={false} href="/" className="brand" aria-label="Proba Match — Accueil">
           <Image
             className="brand-logo brand-dark"
             src="/brand/proba-match-logo-dark.webp"
@@ -150,16 +150,16 @@ export function Shell({
           />
         </Link>
         <nav className="top-nav" aria-label="Navigation principale">
-          <Link href="/matchs" aria-current={matchesActive ? 'page' : undefined}>
+          <Link prefetch={false} href="/matchs" aria-current={matchesActive ? 'page' : undefined}>
             Matchs
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/competitions"
             aria-current={pathname.startsWith('/competition') ? 'page' : undefined}
           >
             Compétitions
           </Link>
-          <Link href="/analyses" aria-current={pathname === '/analyses' ? 'page' : undefined}>
+          <Link prefetch={false} href="/analyses" aria-current={pathname === '/analyses' ? 'page' : undefined}>
             Analyses & prédictions
           </Link>
         </nav>
@@ -169,7 +169,7 @@ export function Shell({
             <Sun size={19} className="theme-sun" />
             <Moon size={19} className="theme-moon" />
           </button>
-          <Link href="/favoris" className="icon-button" aria-label="Mes favoris">
+          <Link prefetch={false} href="/favoris" className="icon-button" aria-label="Mes favoris">
             <Star size={19} />
           </Link>
           <button
@@ -196,7 +196,7 @@ export function Shell({
           <div className="sidebar-label">LE TERRAIN DE JEU</div>
           <nav aria-label="Navigation secondaire">
             {navigation.map((item) => (
-              <Link
+              <Link prefetch={false}
                 key={item.href}
                 onClick={() => setMenu(false)}
                 className={`side-link ${pathname === item.href ? 'active' : ''}`}
@@ -213,13 +213,13 @@ export function Shell({
           </nav>
           <div className="sidebar-label leagues-label">
             À EXPLORER{' '}
-            <Link href="/competitions" aria-label="Voir toutes les compétitions">
+            <Link prefetch={false} href="/competitions" aria-label="Voir toutes les compétitions">
               +
             </Link>
           </div>
           <nav aria-label="Compétitions">
             {leagues.map((league) => (
-              <Link
+              <Link prefetch={false}
                 key={league.slug}
                 className="league-link"
                 href={`/competition/${league.slug}`}
@@ -232,11 +232,11 @@ export function Shell({
             ))}
           </nav>
           <div className="sidebar-label">LE LABORATOIRE</div>
-          <Link className="side-link" href="/methodologie" onClick={() => setMenu(false)}>
+          <Link prefetch={false} className="side-link" href="/methodologie" onClick={() => setMenu(false)}>
             <CircleHelp size={18} />
             Notre méthodologie
           </Link>
-          <Link className="side-link" href="/parametres" onClick={() => setMenu(false)}>
+          <Link prefetch={false} className="side-link" href="/parametres" onClick={() => setMenu(false)}>
             <CircleHelp size={18} />
             Paramètres
           </Link>
@@ -252,7 +252,7 @@ export function Shell({
               <br />
               Et un peu d’avance.
             </p>
-            <Link href="/methodologie" onClick={() => setMenu(false)}>
+            <Link prefetch={false} href="/methodologie" onClick={() => setMenu(false)}>
               Découvrez notre approche <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -263,18 +263,18 @@ export function Shell({
           <footer>
             <span>© {year} Proba Match · Le football, éclairé par les données.</span>
             <nav>
-              <Link href="/a-propos">À propos</Link>
-              <Link href="/guides-football">Guides du football</Link>
-              <Link href="/methodologie">Méthodologie</Link>
-              <Link href="/analyses">Analyses</Link>
-              <Link href="/bilan-predictions">Bilan des prédictions</Link>
-              <Link href="/comprendre-probabilites">Comprendre les probabilités</Link>
-              <Link href="/lexique-football">Lexique football</Link>
-              <Link href="/sources-donnees">Sources des données</Link>
-              <Link href="/confidentialite">Confidentialité</Link>
-              <Link href="/cookies">Cookies</Link>
-              <Link href="/mentions-legales">Mentions légales</Link>
-              <Link href="/contact">Contact</Link>
+              <Link prefetch={false} href="/a-propos">À propos</Link>
+              <Link prefetch={false} href="/guides-football">Guides du football</Link>
+              <Link prefetch={false} href="/methodologie">Méthodologie</Link>
+              <Link prefetch={false} href="/analyses">Analyses</Link>
+              <Link prefetch={false} href="/bilan-predictions">Bilan des prédictions</Link>
+              <Link prefetch={false} href="/comprendre-probabilites">Comprendre les probabilités</Link>
+              <Link prefetch={false} href="/lexique-football">Lexique football</Link>
+              <Link prefetch={false} href="/sources-donnees">Sources des données</Link>
+              <Link prefetch={false} href="/confidentialite">Confidentialité</Link>
+              <Link prefetch={false} href="/cookies">Cookies</Link>
+              <Link prefetch={false} href="/mentions-legales">Mentions légales</Link>
+              <Link prefetch={false} href="/contact">Contact</Link>
             </nav>
             <p>
               Les projections présentées sont des estimations statistiques et ne garantissent aucun
@@ -284,7 +284,7 @@ export function Shell({
         </main>
       </div>
       <nav className="mobile-bottom" aria-label="Navigation mobile">
-        <Link
+        <Link prefetch={false}
           href="/"
           onClick={() => setMenu(false)}
           aria-current={pathname === '/' ? 'page' : undefined}
@@ -292,7 +292,7 @@ export function Shell({
           <Globe2 size={20} />
           Accueil
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/matchs"
           onClick={() => setMenu(false)}
           aria-current={matchesActive ? 'page' : undefined}
@@ -300,7 +300,7 @@ export function Shell({
           <CircleDot size={20} />
           Matchs
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/live"
           onClick={() => setMenu(false)}
           aria-current={pathname === '/live' ? 'page' : undefined}
@@ -308,7 +308,7 @@ export function Shell({
           <Activity size={20} />
           Direct {liveCount > 0 && <span className="mobile-live-count">{liveCount}</span>}
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/recherche"
           onClick={() => setMenu(false)}
           aria-current={pathname === '/recherche' ? 'page' : undefined}

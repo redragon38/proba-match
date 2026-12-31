@@ -36,7 +36,7 @@ export function MatchCard({
         </span>
         <FavoriteButton id={`match:${m.id}`} label={`${home.short} – ${away.short}`} />
       </div>
-      <Link href={`/match/${m.slug}`} className="sport-card-body">
+      <Link prefetch={false} href={`/match/${m.slug}`} className="sport-card-body">
         <span className={`match-state ${live ? 'is-live' : ''}`}>
           {live ? (
             <>

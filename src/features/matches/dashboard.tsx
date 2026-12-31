@@ -452,7 +452,7 @@ export function Dashboard({
           />
           <div className="popular-teams">
             {data.teams.slice(0, 6).map((t) => (
-              <Link className="card" key={t.id} href={`/equipe/${t.slug}`}>
+              <Link prefetch={false} className="card" key={t.id} href={`/equipe/${t.slug}`}>
                 <TeamBadge team={t} size={36} />
                 <strong>{t.name}</strong>
                 <small>{countryLabel(t.country)}</small>
@@ -525,7 +525,7 @@ export function Dashboard({
               {starPlayers.map((p, i) => {
                 const t = data.teams.find((t) => t.id === p.teamId)!;
                 return (
-                  <Link key={p.id} href={`/joueur/${p.slug}`} className="player-ranking">
+                  <Link prefetch={false} key={p.id} href={`/joueur/${p.slug}`} className="player-ranking">
                     <span className="rank-index">0{i + 1}</span>
                     <span
                       className="player-avatar"

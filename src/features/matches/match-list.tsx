@@ -48,7 +48,7 @@ export function MatchList({
             <section className="card match-group" key={comp.id}>
               <div className="competition-heading">
                 <CompetitionBadge competition={comp} size={28} />
-                <Link href={`/competition/${comp.slug}`}>
+                <Link prefetch={false} href={`/competition/${comp.slug}`}>
                   <strong>{comp.name}</strong>
                   <span>
                     {countryLabel(comp.country)} <span className="divider-dot">·</span>{' '}
@@ -130,7 +130,7 @@ export function MatchList({
                             <LocalTime iso={m.kickoff} known={m.kickoffKnown} />
                           )}
                         </div>
-                        <Link href={`/match/${m.slug}`} className="match-teams">
+                        <Link prefetch={false} href={`/match/${m.slug}`} className="match-teams">
                           <span>
                             <TeamBadge team={home} size={23} />
                             {home.name}
@@ -146,7 +146,7 @@ export function MatchList({
                             )}
                           </span>
                         </Link>
-                        <Link
+                        <Link prefetch={false}
                           href={`/match/${m.slug}`}
                           className={`match-score ${m.status === 'live' ? 'is-live' : ''}`}
                           aria-label={`Score ${home.short} ${m.homeScore ?? 'à venir'} ${away.short} ${m.awayScore ?? ''}`}
@@ -165,7 +165,7 @@ export function MatchList({
                           id={`match:${m.id}`}
                           label={`${home.short} – ${away.short}`}
                         />
-                        <Link
+                        <Link prefetch={false}
                           href={`/match/${m.slug}`}
                           className="row-arrow"
                           aria-label={`Voir ${home.short} – ${away.short}`}

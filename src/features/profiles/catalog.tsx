@@ -121,7 +121,7 @@ export function Catalog({
                 : null;
             return (
               <div className="card catalog-item" key={r.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/${kind === 'players' ? 'joueur' : kind === 'teams' ? 'equipe' : 'competition'}/${r.slug}`}
                 >
                   {team ? (
