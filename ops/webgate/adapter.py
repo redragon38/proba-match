@@ -24,7 +24,7 @@ def obj(p):return json.loads(secure(p,True).read_bytes())
 def verify_install():
     secure(ROOT,True)
     pins=obj(CONF/'pins')
-    for p in [HERE/x for x in ('adapter.py','receiver.py','pilot559.py','next30.py')]+FILES+[AGE,CONF/'publisher.pem']:
+    for p in [HERE/x for x in ('adapter.py','receiver.py','pilot559.py','next30.py')]+FILES+[AGE,CONF/'publisher.pem',CONF/'installation']:
         need(sha(p)==pins[str(p)])
     need(sha(HERE/'next30.py')=='e9bb5746c43c5cdf6eac8b1e8596aca96905249cbc889df3554af2d0c9b1b15d')
     secure(BASE/'web-20261228/recipient.key',True)
@@ -100,8 +100,6 @@ def peers():
     need(len(s.splitlines())==5)
     return r.digest(s.encode())
 def clear():
-    proof=obj(CONF/'ovh-clear')
-    need(proof['maintenance'] is False and 0<=time.time()-proof['utc']<=45)
     need(not os.path.lexists(CONF/'hold'))
 def probe(t):
     clear()
@@ -138,7 +136,18 @@ def stage(t):
         src.rename(d)
     refs[rev]=[t['manifest'],fingerprint(d/'payload/.next')]
     r.write(ROOT,'revisions',refs)
-def compose(rev):
+def context():
+    return dict(cwd=BASE/'app',env={'PATH':'/usr/bin:/bin','HOME':'/root'},stderr=subprocess.DEVNULL)
+
+def normalized(cfg,labels,source):
+    app=cfg['services']['app']
+    for k,v in labels.items():need(app['labels'].pop(k)==v)
+    binds=[b for b in app['volumes'] if b['target']=='/app/.next']
+    need(len(binds)==1 and binds[0]['type']=='bind' and binds[0]['read_only'] is True)
+    need(binds[0].pop('source')==source)
+    return json.dumps(cfg,sort_keys=True)
+
+def plan(rev):
     d,m=identity(rev)
     override=d/'web.json'
     labels={'com.proba.web.revision':rev,'com.proba.web.manifest':sha(d/'release.json'),'com.proba.web.build':m['build']}
@@ -147,16 +156,32 @@ def compose(rev):
     pilot.verify_web(list(labels.values()),[dict(Type='bind',Source=mount['source'],Destination='/app/.next',RW=False)])
     cmd=['/usr/bin/docker','--host=unix:///var/run/docker.sock','compose','-p','app']
     for p in FILES+[override]:cmd.extend(['-f',str(secure(p))])
-    selected=pilot.docker(*cmd[2:],'config','--images','app')
+    cfg=json.loads(subprocess.check_output(cmd+['config','--format','json'],timeout=20,**context()))
+    selected=cfg['services']['app']['image']
     need(pilot.docker('image','inspect','-f','{{.Id}}',selected)==r.BASE)
+    return cmd,normalized(cfg,labels,mount['source'])
+
+def compose(rev):
+    state=obj(ROOT/'state')
+    prior=state['current']
+    cmd,new=plan(rev)
+    if rev!=prior:
+        need(plan(prior)[1]==new and state['pending']==rev)
+        t=r.authorize(ROOT,CONF/'publisher.pem',dict(current=prior,seq=state['seq']-1))
+        need(t['target']==rev and t['manifest']==sha(folder(rev)/'release.json'))
+        r.gate(probe(t),t,prior)
+        clear()
+        r.fresh(t)
     cmd+=['up','-d','--no-build','--pull','never','--no-deps','--force-recreate','--wait','--wait-timeout','120','app']
-    subprocess.run(cmd,check=True,timeout=180,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
-                   cwd=BASE/'app',env={'PATH':'/usr/bin:/bin','HOME':'/root'})
+    subprocess.run(cmd,check=True,timeout=180,stdout=subprocess.DEVNULL,**context())
 def activate(rev,reverting=False):
     if not reverting:
         clear()
         need(peers()==obj(ROOT/'transaction')['peers'])
-    compose(rev)
+    if reverting:
+        try:moment(rev)
+        except Exception:compose(rev)
+    else:compose(rev)
     moment(rev)
     pilot.docker('exec','app-app-1','node','-e',
         "fetch('http://127.0.0.1:3000/guides-football',{redirect:'error'}).then(async x=>{if(x.status!==200||!(await x.text()).includes('<h1'))process.exit(1)}).catch(()=>process.exit(1))")
@@ -168,14 +193,27 @@ def local(k,t):
     if k=='rollback':return activate(t['current'],True)
     raise ValueError()
 
+def distribution(url):
+    need(len(url)<=8192 and re.fullmatch(r'https://release-assets[.]githubusercontent[.]com/github-production-release-asset/[0-9]+/[a-zA-Z0-9-]+[?][a-zA-Z0-9%_.~=&+:/-]+',url))
+    return url
+
 def fetch(name,limit):
     # Separate unprivileged process, no token or implicit configuration.
     url='https://github.com/redragon38/proba-match/releases/download/pm-web-approved/'+name
     need(name in ('ticket','ticket.sig','release.json','delta.age'))
     with tempfile.TemporaryFile(dir=ROOT) as f:
-        subprocess.run(['/usr/bin/curl','-q','--silent','--fail','--proto','=https','--proto-redir','=https',
-          '--location','--max-redirs','2','--max-time','25','--max-filesize',str(limit),url],
-          user=65534,group=65534,extra_groups=[],cwd='/',env={},timeout=30,stdout=f,stderr=subprocess.DEVNULL,check=True)
+        for hop in range(2):
+            f.seek(0)
+            f.truncate()
+            result=subprocess.run(['/usr/bin/curl','-q','--silent','--fail','--proto','=https',
+                '--max-time','15','--max-filesize',str(limit),'--write-out','%{stderr}%{http_code} %{redirect_url}',
+                '--config','-'],input=('url = "'+url+'"'+chr(10)).encode(),
+                user=65534,group=65534,extra_groups=[],cwd='/',env={},timeout=18,stdout=f,stderr=subprocess.PIPE)
+            need(result.returncode==0)
+            code,_,redirect=result.stderr.decode('ascii').partition(' ')
+            if code=='200':break
+            need(hop==0 and code in ('301','302','303','307','308'))
+            url=distribution(redirect)
         f.seek(0)
         data=f.read(limit+1)
         need(0<len(data)<=limit)
@@ -185,14 +223,19 @@ def receive():
         state=obj(ROOT/'state')
         if 'pending' not in state:
             clear()
-            stability(obj(ROOT/'history'),moment(state['current']))
+            need(len(obj(ROOT/'revisions'))<6 and not any(ROOT.glob('tmp*')))
+            need(shutil.disk_usage(ROOT).free>=2350*1048576)
             with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
                 files={'ticket':2048,'ticket.sig':64,'release.json':4096,'delta.age':13*1048576}
                 for name,limit in files.items():
                     (Path(tmp)/name).write_bytes(fetch(name,limit))
                     if name=='ticket.sig':
-                        # Reject identical last ticket before fetching large files.
+                        r.ticket(Path(tmp),CONF/'publisher.pem',state)
                         need(not (ROOT/'last').exists() or obj(ROOT/'last')['sha']!=sha(Path(tmp)/'ticket'))
+                    if name=='release.json':
+                        stability(obj(ROOT/'history'),moment(state['current']))
+                        r.metadata(Path(tmp),CONF/'publisher.pem',state)
+                        clear()
                 r.authorize(Path(tmp),CONF/'publisher.pem',state)
                 for name in files:os.replace(Path(tmp)/name,ROOT/name)
         result=r.cycle(ROOT,CONF/'publisher.pem',local)

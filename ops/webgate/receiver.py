@@ -24,7 +24,12 @@ def read(p,limit):
     check(len(data)<=limit)
     return data
 
-def authorize(root,key,state):
+def fresh(t):
+    now=time.time()
+    check(t['ovh']=='clear' and type(t['observed']) is int)
+    check(t['observed']<=t['issued']<=now<t['expires'] and now-t['observed']<=45)
+
+def ticket(root,key,state):
     # Only locally provisioned Ed25519 public key. Signature covers exact bytes.
     raw=read(root/'ticket',2048)
     sig=read(root/'ticket.sig',64)
@@ -36,16 +41,29 @@ def authorize(root,key,state):
         subprocess.run(['/usr/bin/openssl','pkeyutl','-verify','-rawin','-pubin','-inkey',str(key),
             '-sigfile',str(p/'sig'),'-in',str(p/'msg')],timeout=5,check=True,capture_output=True)
     t=json.loads(raw)
-    check(set(t)==set('scope base runtime seq prior target issued expires cipher manifest'.split()))
+    check(set(t)==set('scope base runtime seq prior target issued expires cipher manifest ovh observed installation'.split()))
     check(t['scope']=='proba-match/web/v1' and t['base']==BASE and t['runtime']==RUNTIME)
     for k in ('seq','issued','expires'):check(type(t[k]) is int)
     check(t['issued']<=time.time()<t['expires']<=t['issued']+900)
     check(t['seq']==state['seq']+1 and t['prior']==state['current'] and t['target']!=t['prior'])
     check(re.fullmatch('[a-f0-9]{40}',t['target']))
+    check(re.fullmatch('[a-f0-9]{64}',t['installation']))
+    check(read(key.parent/'installation',64)==t['installation'].encode())
+    for k in ('manifest','cipher'):check(re.fullmatch('[a-f0-9]{64}',t[k]))
+    fresh(t)
+    return t
+
+def metadata(root,key,state):
+    t=ticket(root,key,state)
     manifest=read(root/'release.json',4096)
     check(digest(manifest)==t['manifest'])
     m=json.loads(manifest)
     for k in ('base','runtime','target','cipher'):check(m[k]==t[k])
+    check(type(m['cipherBytes']) is int and 0<m['cipherBytes']<=13*1048576)
+    return t,m
+
+def authorize(root,key,state):
+    t,m=metadata(root,key,state)
     cipher=read(root/'delta.age',13*1048576)
     check(cipher and len(cipher)==m['cipherBytes'] and digest(cipher)==t['cipher'])
     return t
@@ -56,7 +74,7 @@ def gate(p,t,current):
     check(p['oom_delta']==p['restarts_delta']==0 and p['samples']==11)
     check(600<=p['window_s']<=605 and 0<=time.time()-p['utc']<=45 and p['ovh_checked'] is True)
     check(p['ram_mib']>=1536 and p['free_mib']>=2324 and 0<=p['cpu_pct']<50)
-    check(t['issued']<=time.time()<t['expires'])
+    fresh(t)
 
 def cycle(root,key,local):
     with (root/'lock').open('a') as lock:

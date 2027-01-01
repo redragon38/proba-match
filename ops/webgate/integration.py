@@ -21,6 +21,7 @@ run('age-keygen','-o',key)
 pub=run('age-keygen','-y',key)
 run('openssl','genpkey','-algorithm','ED25519','-out',R/'private')
 run('openssl','pkey','-in',R/'private','-pubout','-out',a.CONF/'publisher.pem')
+(a.CONF/'installation').write_bytes(b'a'*64)
 for p in a.FILES:
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text('services: {}\n')
@@ -48,7 +49,7 @@ def bundle(rev,prior,seq):
     m=n.manifest(tmp/'pack',tmp/'delta.age',rev)
     r.write(tmp,'release.json',m)
     now=int(time.time())
-    t=dict(seq=seq,scope='proba-match/web/v1',issued=now,expires=now+800,base=image,runtime=r.RUNTIME,
+    t=dict(seq=seq,scope='proba-match/web/v1',installation='a'*64,observed=now,ovh='clear',issued=now,expires=now+800,base=image,runtime=r.RUNTIME,
         target=rev,prior=prior,cipher=m['cipher'],manifest=a.sha(tmp/'release.json'))
     r.write(tmp,'ticket',t)
     run('openssl','pkeyutl','-sign','-rawin','-inkey',R/'private','-in',tmp/'ticket','-out',tmp/'ticket.sig')
@@ -78,8 +79,9 @@ def history():
     a.moment=moment
     return h
 h=history()
+(a.CONF/'hold').touch()
 reject(a.receive)
-r.write(a.CONF,'ovh-clear',dict(utc=int(time.time()),maintenance=False))
+(a.CONF/'hold').unlink()
 for i,v in [(2,'oom'),(4,1535),(5,2323)]:
     old=h[3][i];h[3][i]=v;reject(lambda:a.stability(h,h[-1]));h[3][i]=old
 with a.lock('gate.lock'):reject(a.receive)
