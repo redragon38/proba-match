@@ -5,7 +5,7 @@ import adapter as a, receiver as r, next30 as n
 assert os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted'
 os.umask(0o077)
 R=a.ROOT
-for d in [R,a.CONF,a.BASE]:d.mkdir()
+for d in [R,a.CONF,a.BASE]:d.mkdir(mode=0o700)
 def run(*args):
     return subprocess.check_output(args,stderr=subprocess.DEVNULL,text=True).strip()
 def reject(fn):
@@ -14,6 +14,8 @@ def reject(fn):
     raise AssertionError()
 key=a.BASE/'web-20261228/recipient.key'
 a.AGE.parent.mkdir(parents=True)
+for x in [a.AGE.parent,*a.AGE.parent.parents]:
+    if x.is_relative_to(a.BASE):x.chmod(0o700)
 shutil.copy('/usr/bin/age',a.AGE)
 run('age-keygen','-o',key)
 pub=run('age-keygen','-y',key)
@@ -22,6 +24,7 @@ run('openssl','pkey','-in',R/'private','-pubout','-out',a.CONF/'publisher.pem')
 for p in a.FILES:
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text('services: {}\n')
+    p.chmod(0o600)
 a.FILES[0].write_text('services:\n'+''.join('  '+s+''':
     image: node:24-alpine
     command: ["node","-e","require('http').createServer((q,s)=>s.end('<h1>'+require('fs').readFileSync('/app/.next/BUILD_ID')+'</h1>')).listen(3000)"]
@@ -55,8 +58,9 @@ first=a.INITIAL
 second='c5baf77ba3bb8d60d0330b94b798158aeaf343c8'
 third='d'*40
 tmp,t=bundle(first,'0'*40,0)
-a.FIRST.mkdir()
+a.FIRST.mkdir(mode=0o700)
 for name in ['release.json','delta.age']:shutil.copy(tmp/name,a.FIRST/name)
+for f in [a.FIRST/'release.json',a.FIRST/'delta.age',key]:f.chmod(0o600)
 n.stage(a.FIRST,first,t['manifest'])
 a.ORIGINAL=(first,t['manifest'],'build0',str(a.FIRST))
 r.write(R,'revisions',{first:[t['manifest'],a.fingerprint(a.FIRST/'payload/.next')]})
