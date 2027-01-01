@@ -1,44 +1,123 @@
-name: Validate encrypted receipt only
+name: Editorial January 1 - CI and encrypted delta
 on:
   push:
     branches: [ops/cache-lab-30]
 permissions:
   contents: read
-  actions: read
 jobs:
-  receipt:
+  delta:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: isolated
+          POSTGRES_DB: proba_match_ci_delta
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6821e7ba643d06bb78728a27ace6cbd04219af45
-          persist-credentials: false
-      - uses: actions/checkout@v4
+          ref: fe16ee5b75af7b1b83892431bfe4e33c552444a7
+      - uses: actions/setup-node@v4
         with:
-          path: fixture
-          ref: 5d0b8653464449fb23391fc4ffa7f64abff08a95
-          persist-credentials: false
-      - run: cp fixture/ops/receive01.py ops/receive01.py
-      - name: Obtain pinned ciphertext inside runner
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          umask 077
-          gh api repos/redragon38/proba-match/actions/artifacts/18391162369/zip > web.zip
+          node-version: 24
       - run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          sha256sum ops/receive01.py ops/next30.py web.zip
-          python3 -I -B ops/receive01.py verify web.zip
-          d=/opt/proba-match/web-20270101
-          sudo mkdir -m 700 -p "$d"
-          sudo install -m 600 web.zip "$d/web.zip"
-          sudo python3 -I -B ops/receive01.py receive
-          if sudo python3 -I -B ops/receive01.py receive; then exit 1; fi
-          sudo sha256sum "$d/delta.age" "$d/release.json"
-          sudo stat -c '%a %s' "$d/delta.age" "$d/release.json"
-          printf X | dd of=web.zip bs=1 seek=0 conv=notrunc
-          if python3 -I -B ops/receive01.py verify web.zip; then exit 1; fi
-          echo RECEIPT-PASS
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          test "$(git rev-parse HEAD)" = fe16ee5b75af7b1b83892431bfe4e33c552444a7
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('ops/build-next30.sh').read_text()
+          src=src.replace('git fetch --depth=1 origin "$base" "$target" "$approved"', '''editorial=d9ffdfe85d6c20bd7de0db23619edd28a4e8e696
+          test "$target" = c5baf77ba3bb8d60d0330b94b798158aeaf343c8
+          prior=2fdc68f0824e2f2018089fd495d2657ec104a5af
+          held=50652883f563183ae0746dfe339e23ea54db869f
+          git fetch --depth=4 origin "$base" "$target" "$approved" "$editorial" "$prior" "$held"
+          test "$(git rev-parse "$target^")" = "$held"
+          test "$(git rev-parse "$held^")" = "$prior"
+          test "$(git diff --name-only "$prior" "$target")" = content/guides-football.json
+          test "$(git rev-parse "$prior^")" = "$editorial"
+          test "$(git diff --name-only "$editorial" "$prior" | paste -sd,)" = src/components/shell.tsx,src/features/matches/dashboard.tsx,src/features/matches/match-card.tsx,src/features/matches/match-list.tsx,src/features/profiles/catalog.tsx
+          git diff --exit-code "$editorial" "$prior" -- content''')
+          src=src.replace('git diff --name-only "$approved" "$target"', 'git diff --name-only "$approved" "$editorial"')
+          src=src.replace('85b2bf1beb68e6636e5cdf399a08ce07dd541822','559ff478b1a9c227a01120800f688f339a3ad36a')
+          src=src.replace('python3 - "$base" "$target"', 'python3 - "$approved" "$target"').replace('==161','==181').replace('==156','==161')
+          src=src.replace('assert all(g in new for g in old)','''slug="gambardella-fc-bondues-losc-tirage-novembre-2026"
+          changed={"ligue-champions-j6-decembre-2026","treve-hivernale-ligue-1-decembre-2026-reprise-janvier","france-maroc-feminines-sochaux-decembre-2026","troyes-rennes-entrainement-31-decembre-2026",slug,"bayern-slavia-5-3-ligue-champions-8-decembre-2026"}
+          held=guides("50652883f563183ae0746dfe339e23ea54db869f")
+          assert [g["slug"] for g in new]==[g["slug"] for g in held]
+          assert [g["slug"] for g,h in zip(new,held) if g!=h]==["ligue-champions-j6-decembre-2026","treve-hivernale-ligue-1-decembre-2026-reprise-janvier","france-maroc-feminines-sochaux-decembre-2026","troyes-rennes-entrainement-31-decembre-2026","vancouver-new-england-finale-mls-cup-18-decembre-2026"]
+          assert all(g.get("publishedAt")==h.get("publishedAt") for g,h in zip(new,held))
+          assert {g["slug"] for g in old if g not in new}==changed
+          assert len({g["slug"] for g in new}-{g["slug"] for g in old})==20
+          assert all(g["updatedAt"]=="2027-01-01" for g in new if g["slug"] in changed)
+          assert next(g for g in new if g["slug"].startswith("bayern-slavia-"))["publishedAt"]=="2026-12-09"
+          assert next(g for g in new if g["slug"]==slug)["updatedAt"]=="2027-01-01"''').replace('if g not in old)','if g not in old and g["slug"] not in changed)').replace('2026-12-30','2027-01-01')
+          src=src.replace('for ref in "$base" "$target"', 'for ref in "$base" "$approved" "$target"')
+          src=src.replace('old=$(docker run -d -p', '''cmp "$dir/$approved.files" "$dir/$base.files"
+          prev=$(docker create "local:$approved")
+          mkdir "$dir/prior"
+          docker cp "$prev:/app/.next" "$dir/prior/"
+          old=$(docker run -d --mount "type=bind,source=$dir/prior/.next,target=/app/.next,readonly" -p''').replace('check "$base"','check "$approved"')
+          assert src.count('docker start "$old"')==1
+          Path('verify.sh').write_text(src.replace('docker start "$old"', '''(
+            cd "$dir/$target"
+            export DATABASE_URL=postgresql://postgres:isolated@127.0.0.1:5432/proba_match_ci_delta
+            npm ci
+            npm run db:generate
+            NEXT_PUBLIC_SITE_URL=https://proba-match.com ./node_modules/.bin/vitest run tests/sitemap-index.test.ts tests/sitemap-lastmod.test.ts
+            npm run db:migrate
+            npm run test:seed
+            test -n "$(grep '5db9065c .*fc24e65d 301' Caddyfile)"
+            testid=$(docker run -d --network host -e NEXT_PUBLIC_SITE_URL=https://proba-match.com -e DATABASE_URL -e PORT=18792 -e HOSTNAME=127.0.0.1 --mount "type=bind,source=$dir/stage/.next,target=/app/.next,readonly" "local:$base")
+            curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:18792/healthz.txt
+            python3 - <<'CHECK'
+          import html,re,urllib.request
+          import json,urllib.parse,xml.etree.ElementTree as ET
+          rows=ET.fromstring(urllib.request.urlopen('http://127.0.0.1:18792/sitemap.xml',timeout=45).read()).findall('{*}url')
+          dates={urllib.parse.urlsplit(n.findtext('{*}loc')).path:n.findtext('{*}lastmod') for n in rows}
+          guides=json.load(open('content/guides-football.json'))
+          assert len(guides)==181 and dates['/guides-football'] is None
+          for g in guides:
+              path='/guides-football/'+g['slug']
+              assert path in dates
+              v=g.get('updatedAt') or g.get('publishedAt')
+              if not v or re.fullmatch('[0-9]{4}-[0-9]{2}-[0-9]{2}',v): assert dates[path]==v,(path,v,dates[path])
+          assert sum(g.get('publishedAt','').startswith('2027-01-01') for g in guides)==20
+          for i in (12,41,44,150,179):
+              g=guides[i]
+              path='/guides-football/'+g['slug']
+              raw=html.unescape(urllib.request.urlopen('http://127.0.0.1:18792'+path,timeout=20).read().decode())
+              assert '<h1>'+g['title']+'</h1>' in raw and g['description'] in raw,path
+              assert dates[path]=='2027-01-01'
+              assert all('href="'+s['url']+'"' in raw for s in [g['source']]+g.get('additionalSources',[])),path
+              assert all('href="/guides-football/'+s+'"' in raw for s in g['related']),path
+              print('SSR guide',i,'PASS')
+          print('XML PASS',len(rows),len(guides))
+          for key,score in [('95dcf9d3-f994-881a-9a31-d9d99aa1c80b','1–3'),('34618661-bf7f-8e64-8440-d4495cf3517b','2–0'),('0337d793-633d-81ac-8e57-b240d63d2bb1','1–1')]:
+              body=urllib.request.urlopen('http://127.0.0.1:18792/match/'+key,timeout=25).read().decode()
+              h=html.unescape(re.sub('<[^>]*>','',re.search('<h1[^>]*>(.*?)</h1>',body,re.S).group(1)))
+              assert score in h and score in re.search('<title>(.*?)</title>',body,re.S).group(1),h
+              print('SSR',score)
+          CHECK
+            docker stop "$testid"
+          )
+          docker start "$old"'''))
+          PY
+          bash verify.sh c5baf77ba3bb8d60d0330b94b798158aeaf343c8
+          cd release-private
+          test "$(ls -1 | wc -l)" = 2
+          cat release.json
+          sha256sum release.json delta.age
+          stat -c '%n %s' release.json delta.age
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-delta-c5baf77ba3bb8d60d0330b94b798158aeaf343c8
+          path: |
+            release-private/delta.age
+            release-private/release.json
+          retention-days: 7
+          compression-level: 0
+
