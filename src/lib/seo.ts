@@ -225,9 +225,10 @@ export function matchIndexable(match: Match, data?: Dataset | ReadonlySet<string
 export function documentedResultIds(data: Dataset): Set<string> {
   const counts = new Map<string, number>();
   const ids = new Set<string>();
-  const sorted = [...data.matches].sort(
-    (a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff) || a.id.localeCompare(b.id),
-  );
+  const sorted = data.matches
+    .map((match) => ({ match, at: Date.parse(match.kickoff) }))
+    .sort((a, b) => a.at - b.at || a.match.id.localeCompare(b.match.id))
+    .map(({ match }) => match);
   for (let start = 0; start < sorted.length;) {
     let end = start + 1;
     while (

@@ -217,3 +217,40 @@ export function dashboardDataset(data: Dataset, date: string, relatedMatches: Ma
     injuries: [],
   };
 }
+
+/**
+ * Client display history only. MatchDetail receives the complete active match
+ * separately for live updates, lineups and performances. Never use this view
+ * for prediction replay (which requires the original result revisions).
+ */
+export function profileHistory(data: Dataset, ids: string[]): Dataset {
+  const view = teamDataset(data, ids);
+  const teamIds = new Set(ids);
+  const competitions = new Set<string>();
+  const matches = view.matches.map((match) => {
+    teamIds.add(match.homeId);
+    teamIds.add(match.awayId);
+    competitions.add(match.competitionId);
+    const row = { ...match, lineups: [] };
+    delete row.performances;
+    delete row.resultRevisions;
+    return row;
+  });
+  // Keep all lookup tables for the live match (including event/lineup team IDs).
+  if (ids.length !== 1) return { ...view, matches, standings: {} };
+  const teams = data.teams.filter((team) => teamIds.has(team.id));
+  const standings: Dataset['standings'] = {};
+  for (const team of teams) {
+    if (team.id !== ids[0]) continue;
+    competitions.add(team.competitionId);
+    const table = data.standings[team.competitionId];
+    if (table) standings[team.competitionId] = table.filter((r) => r.teamId === team.id);
+  }
+  return {
+    ...view,
+    matches,
+    teams,
+    standings,
+    competitions: data.competitions.filter((c) => competitions.has(c.id)),
+  };
+}

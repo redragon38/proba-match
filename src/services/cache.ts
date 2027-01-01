@@ -81,7 +81,13 @@ export class MemoryCache {
 }
 export const cache = new MemoryCache();
 // The previous full snapshot is unreachable once the revision advances.
-export const datasetCache = new MemoryCache(1);
+// Next compiles pages and metadata routes separately in the same Node process.
+// Share only the public, revision-keyed snapshot. Keep request and marker caches local.
+const processCache = globalThis as typeof globalThis & { probaPublicSnapshotV1?: MemoryCache };
+export const datasetCache =
+  process.env.NODE_ENV === 'production' && typeof window === 'undefined'
+    ? (processCache.probaPublicSnapshotV1 ??= new MemoryCache(1))
+    : new MemoryCache(1);
 export const CACHE_TTL = {
   live: 30_000,
   scheduled: 300_000,

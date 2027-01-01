@@ -1,18 +1,29 @@
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function formatter(locale: string, options: Intl.DateTimeFormatOptions) {
+  // Only reuse the fixed Paris formats. Never retain caller-provided time zones.
+  if (options.timeZone !== 'Europe/Paris') return new Intl.DateTimeFormat(locale, options);
+  const key = JSON.stringify([locale, options]);
+  const hit = formatters.get(key);
+  if (hit) return hit;
+  const value = new Intl.DateTimeFormat(locale, options);
+  formatters.set(key, value);
+  return value;
+}
 export const dateKey = (date: Date = new Date(), timeZone = 'Europe/Paris') =>
-  new Intl.DateTimeFormat('en-CA', {
+  formatter('en-CA', {
     timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
   }).format(date);
 export const time = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', {
+  formatter('fr-FR', {
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'Europe/Paris',
   }).format(new Date(iso));
 export const dayLabel = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', {
+  formatter('fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

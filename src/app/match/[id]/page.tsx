@@ -2,7 +2,7 @@ import { displayResult } from '@/lib/display-results';
 import { matchStructuredData } from '@/lib/sports-structured-data';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { seoMetadata, matchIndexable } from '@/lib/seo';
-import { teamDataset } from '@/services/football/read-model';
+import { profileHistory } from '@/services/football/read-model';
 import { getDataset } from '@/services/football';
 import {
   computeDisplayPrediction,
@@ -71,7 +71,7 @@ export default async function Page({
     <>
       {structured && <JsonLd value={structured} />}
       <MatchDetail
-        data={teamDataset(data, [m.homeId, m.awayId])}
+        data={profileHistory(data, [m.homeId, m.awayId])}
         match={m}
         history={history}
         prediction={prediction}
