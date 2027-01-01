@@ -162,3 +162,19 @@ describe('Operational readiness', () => {
     expect(await response.text()).not.toContain('secret');
   });
 });
+
+it('does not count missing or future end times as successful live cycles', async () => {
+  mocks.runs.mockResolvedValue(
+    [null, now + 1, now - 1, now - 2].map((time) => ({
+      provider: 'fotmob-live',
+      status: 'success',
+      startedAt: new Date(now - 1000),
+      finishedAt: time === null ? null : new Date(time),
+    })),
+  );
+  expect(await footballHealth(now)).toMatchObject({
+    providerStatus: {
+      'fotmob-live': { completedSuccesses: 2, lastSuccessfulSync: new Date(now - 1) },
+    },
+  });
+});

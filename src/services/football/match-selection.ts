@@ -91,6 +91,7 @@ export function matchSelection(data: Dataset, query: MatchQuery = {}, now = Date
 export function isUpcoming(m: Match, now = Date.now(), today?: string) {
   return (
     m.status === 'scheduled' &&
+    !m.liveUnconfirmed &&
     (m.kickoffKnown === false && m.sourceDate
       ? m.sourceDate >= (today ?? dateKey(new Date(now)))
       : Date.parse(m.kickoff) >= now)
@@ -99,6 +100,7 @@ export function isUpcoming(m: Match, now = Date.now(), today?: string) {
 /** A scheduled fixture whose expected playing window has passed without a confirmed result. */
 export function isAwaitingResult(m: Match, now = Date.now(), today?: string) {
   if (m.status !== 'scheduled') return false;
+  if (m.liveUnconfirmed) return true;
   if (m.kickoffKnown === false)
     return Boolean(m.sourceDate && m.sourceDate < (today ?? dateKey(new Date(now))));
   const kickoff = Date.parse(m.kickoff);

@@ -19,6 +19,10 @@ async function get(request: Request) {
       total: selection.total,
       matches: selection.matches.map((m) => ({
         id: m.id,
+        liveObservedAt: m.liveObservedAt ?? null,
+        liveUnconfirmed: m.liveUnconfirmed === true,
+        kickoff: m.kickoff,
+        kickoffKnown: m.kickoffKnown,
         homeId: m.homeId,
         awayId: m.awayId,
         competitionId: m.competitionId,

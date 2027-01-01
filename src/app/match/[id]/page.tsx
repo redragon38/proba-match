@@ -56,12 +56,19 @@ export default async function Page({
   // Most match tabs only need the latest forecast. Loading an entire prediction
   // history (whose DB records contain immutable model inputs) made unrelated tabs
   // compete for CPU and memory during concurrent SSR requests.
-  const [latest, history] = await Promise.all([
+  const [latest, rawHistory] = await Promise.all([
     getPredictions(data, new Set([m.id]), false),
     tab === 'prediction' ? getPredictionHistory(m.id, data.source) : Promise.resolve([]),
   ]);
+  const timely = (p: import('@/types/football').Prediction) =>
+    p.matchId === m.id &&
+    m.kickoffKnown !== false &&
+    Date.parse(p.cutoff) <= Date.parse(p.createdAt) &&
+    Date.parse(p.createdAt) < Date.parse(m.kickoff);
+  const history = rawHistory.filter(timely);
   const archivedPrediction = history.at(-1);
-  const storedPrediction = archivedPrediction ?? latest[m.id];
+  const storedPrediction =
+    archivedPrediction ?? (latest[m.id] && timely(latest[m.id]) ? latest[m.id] : undefined);
   // Production forecasts are prepared by the isolated prediction job. Computing
   // one synchronously scans the historical corpus and can block all public SSR
   // requests when several uncached match pages arrive together.

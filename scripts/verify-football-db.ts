@@ -28,6 +28,11 @@ try {
   const { db } = await import('../src/database/client');
   client = db;
   const { healthSnapshot } = await import('../src/services/football/health-snapshot');
+  const {archiveReport}=await import('../src/services/archive-report');
+  const {createDemoDataset}=await import('../src/services/football/providers/mock');
+  const blank=await archiveReport({...createDemoDataset(),source:'openfootball'});
+  assert.equal(blank.state,'available','initial archive query runs on migrated PostgreSQL');
+  if(blank.state==='available')assert.equal(blank.counts.total,0);
   const healthNow = Date.now();
   assert.equal(await healthSnapshot(healthNow), null, 'Missing dataset is not reported healthy');
   const healthCases = [

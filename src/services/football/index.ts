@@ -1,4 +1,5 @@
 import 'server-only';
+import { publicLiveDataset } from '@/lib/live-observation';
 import { cache as requestCache } from 'react';
 import { cache, datasetCache } from '@/services/cache';
 import { createDemoDataset } from './providers/mock';
@@ -9,7 +10,8 @@ import { db } from '@/database/client';
 import { timed } from '@/services/telemetry';
 import { withSnapshotExpiry, withSourceFreshness } from './freshness';
 const datasets = datasetCache;
-export const getDataset = requestCache(async function getDataset(): Promise<Dataset> {
+export const getDataset = requestCache(async () => publicLiveDataset(await readDataset()));
+async function readDataset(): Promise<Dataset> {
   if (!process.env.DATABASE_URL) {
     if (process.env.NODE_ENV !== 'production' && process.env.MATCHSCORE_DEMO === 'true')
       return cache.get('demo', async () => createDemoDataset(), 30000, 0);
@@ -69,5 +71,5 @@ export const getDataset = requestCache(async function getDataset(): Promise<Data
         })
       : emptyDataset(unavailableWarning);
   }
-});
+}
 let lastDataset: Dataset | undefined;

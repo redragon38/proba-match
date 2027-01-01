@@ -1,7 +1,8 @@
 import { reportProps } from '@/features/performance/report';
 import { cache } from '@/services/cache';
 import { getDataset } from '@/services/football';
-import { getEvaluations } from '@/services/predictions';
+import { archiveReport } from '@/services/archive-report';
+import { ArchivePanel } from '@/features/performance/archive-panel';
 import { walkForwardBacktest } from '@/prediction-engine/backtest';
 import { MODEL_VERSION } from '@/prediction-engine';
 import { Performance } from '@/features/performance/performance';
@@ -20,12 +21,11 @@ export async function generateMetadata() {
 export default async function PredictionReportPage() {
   const data = await getDataset();
   const demo = data.source === 'demo';
-  const rows = demo
-    ? await cache.get(
-        `public-backtest:${MODEL_VERSION}:${data.updatedAt.slice(0, 10)}`,
-        async () => walkForwardBacktest(data.matches),
-        3_600_000,
-      )
-    : await getEvaluations();
+  if (!demo) return <ArchivePanel data={data} report={await archiveReport(data)} publicReport />;
+  const rows = await cache.get(
+    `public-backtest:${MODEL_VERSION}:${data.updatedAt.slice(0, 10)}`,
+    async () => walkForwardBacktest(data.matches),
+    3_600_000,
+  );
   return <Performance {...reportProps(data, rows)} demo={demo} publicReport />;
 }

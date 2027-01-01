@@ -262,8 +262,8 @@ export function MatchDetail({
                     homeSummary.played < 5 || awaySummary.played < 5
                       ? 'Une projection exige au moins cinq résultats antérieurs pour chaque équipe.'
                       : match.status === 'scheduled'
-                        ? 'Aucune projection pré-match archivée pour cette rencontre. Les calculs sont publiés automatiquement dans les 21 jours avant le match.'
-                        : 'Aucune projection enregistrée avant cette rencontre.'
+                        ? 'Projection pré-match indisponible. Les archives peuvent être absentes ou temporairement inaccessibles.'
+                        : 'Aucune projection pré-match vérifiable à afficher.'
                   }
                 />
               </div>

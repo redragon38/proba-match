@@ -84,7 +84,14 @@ export async function footballHealth(now = Date.now()) {
     issues.push('ESPN_STALE');
   if (!process.env.VERCEL && worker.state !== 'active') issues.push('WORKER_INACTIVE');
   if (!process.env.VERCEL && worker.status === 'DEGRADED') warnings.push('WORKER_DEGRADED');
-  const providers = ['openfootball', 'api-football', 'espn', 'espn-players', 'thesportsdb'];
+  const providers = [
+    'openfootball',
+    'api-football',
+    'espn',
+    'espn-players',
+    'thesportsdb',
+    'fotmob-live',
+  ];
   const providerStatus = Object.fromEntries(
     providers.map((provider) => {
       const runs = latest.filter((r) => r.provider === provider && r.status !== 'running');
@@ -95,7 +102,13 @@ export async function footballHealth(now = Date.now()) {
       }
       if (consecutiveFailures >= 3) issues.push(`${provider}:REPEATED_SYNC_FAILURE`);
       const last = runs[0];
-      const success = runs.find((r) => r.status === 'success');
+      const success = runs.find(
+        (r) =>
+          r.status === 'success' &&
+          r.finishedAt &&
+          r.finishedAt >= r.startedAt &&
+          r.finishedAt.getTime() <= now,
+      );
       const failure = runs.find((r) => ['partial', 'failed'].includes(r.status));
       return [
         provider,
@@ -114,6 +127,13 @@ export async function footballHealth(now = Date.now()) {
           importedElements: last?.matches ?? null,
           requests: last?.requests ?? null,
           consecutiveFailures,
+          completedSuccesses: runs.filter(
+            (r) =>
+              r.status === 'success' &&
+              r.finishedAt &&
+              r.finishedAt >= r.startedAt &&
+              r.finishedAt.getTime() <= now,
+          ).length,
           historyScope: 'latest_50_jobs_all_providers',
         },
       ];

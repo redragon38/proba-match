@@ -1,4 +1,5 @@
 'use client';
+import { publicLive } from '@/lib/live-observation';
 import { useEffect, useState } from 'react';
 import type { Match } from '@/types/football';
 
@@ -50,6 +51,16 @@ export function useLive(initial: Match[], detail = false) {
   const [error, setError] = useState(false);
   const [degraded, setDegraded] = useState(false);
   const [checkedAt, setCheckedAt] = useState<string>();
+  const [clock, setClock] = useState<number>();
+  useEffect(() => {
+    const tick = () => setClock(Date.now());
+    const timer = setInterval(tick, 10000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, []);
   const [subscriptionTime] = useState(Date.now);
   const ids = initial
     .toSorted(
@@ -147,11 +158,14 @@ export function useLive(initial: Match[], detail = false) {
     // The subscription is keyed by match IDs, not by each refreshed score.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ids, detail]);
+  const matches = mergeLiveMatches(initial, updates).map((m) =>
+    clock === undefined ? m : publicLive(m, clock),
+  );
   return {
-    matches: mergeLiveMatches(initial, updates),
+    matches,
     changed,
     error,
-    degraded,
+    degraded: degraded || matches.some((m) => m.liveUnconfirmed),
     checkedAt,
   };
 }

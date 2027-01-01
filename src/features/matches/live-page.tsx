@@ -50,12 +50,14 @@ export function LivePage({ data }: { data: Dataset }) {
           <i className="live-dot" aria-hidden="true" />
         )}
         {live.error
-          ? 'Connexion interrompue · derniers scores conservés'
+          ? 'Connexion interrompue · direct à confirmer'
           : live.degraded || data.degraded
-            ? 'Données du fournisseur en retard · derniers scores conservés'
+            ? 'Données en retard ou incomplètes · direct à confirmer'
             : `${matches.length} rencontre(s) en cours · actualisation toutes les 10 secondes`}
         {live.checkedAt && (
-          <span>Vérifié à {new Date(live.checkedAt).toLocaleTimeString('fr-FR')}</span>
+          <span>
+            Dernière lecture locale à {new Date(live.checkedAt).toLocaleTimeString('fr-FR')}
+          </span>
         )}
       </div>
       <div className="filter-panel">

@@ -124,7 +124,7 @@ export const publicPages: Record<string, [string, string]> = {
   ],
   '/bilan-predictions': [
     'Bilan public des prédictions football',
-    'Consultez l’évaluation transparente des prédictions publiées avant les matchs : Brier Score, Log Loss, calibration, précision et limites statistiques.',
+    'Consultez l’évaluation transparente des prédictions archivées avant les matchs : Brier Score, Log Loss, calibration, précision et limites statistiques.',
   ],
   '/a-propos': [
     'À propos de Proba Match',

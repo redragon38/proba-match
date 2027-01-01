@@ -14,12 +14,14 @@ export function Performance({
   demo,
   publicReport = false,
   nonEvaluable = 0,
+  archiveNote,
 }: {
   data: Report['data'] | import('@/types/football').Dataset;
   rows: Report['rows'];
   demo: boolean;
   publicReport?: boolean;
   nonEvaluable?: number;
+  archiveNote?: string;
 }) {
   const [comp, setComp] = useState('all'),
     [month, setMonth] = useState('all'),
@@ -67,10 +69,11 @@ export function Performance({
       <p className="intro-text">
         Les bonnes lectures. Les erreurs. Et tout ce qu’on apprend entre les deux.
       </p>
+      {archiveNote && <p className="data-note">{archiveNote}</p>}
       {publicReport && (
         <div className="detail-columns">
           <section className="card padded">
-            <h2>Prédictions réellement publiées</h2>
+            <h2>Prédictions initiales évaluées</h2>
             <p>
               {demo
                 ? 'Aucune mesure réelle dans cet environnement de démonstration.'
@@ -88,7 +91,8 @@ export function Performance({
           <section className="card padded">
             <h2>Matchs non évaluables</h2>
             <p>
-              {nonEvaluable} rencontre(s) terminée(s) sans prédiction initiale archivée exploitable.
+              {nonEvaluable} rencontre(s) terminée(s) du catalogue sans évaluation retenue. Une
+              archive peut exister sans résultat exploitable.
             </p>
           </section>
         </div>
@@ -484,7 +488,7 @@ export function Performance({
         <div className="card">
           <Empty
             title="L’historique se construit sur le terrain"
-            text="Aucune prédiction initiale évaluée pour cette sélection. Les résultats apparaissent après des rencontres réellement précédées d’une prédiction sauvegardée."
+            text="Aucune prédiction initiale évaluée pour cette sélection. Seules les archives vérifiables reliées à un résultat réglementaire confirmé sont retenues."
           />
         </div>
       )}
