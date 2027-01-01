@@ -1,3 +1,4 @@
+import { fixtureFields, secondaryScope } from './fixture-integrity';
 import { db } from '@/database/client';
 import { log } from '@/lib/logger';
 import { ApiFootballProvider } from './providers/apiFootball';
@@ -157,13 +158,21 @@ export async function syncSecondary(
         for (const external of batch.matches) {
           const ht = batch.teams.find((t) => t.id === external.homeId),
             at = batch.teams.find((t) => t.id === external.awayId);
-          if (!ht || !at) continue;
+          if (
+            !ht ||
+            !at ||
+            !secondaryScope(m, external, league.externalId) ||
+            new Date(external.kickoff).toISOString().slice(0, 10) !== date ||
+            batch.matches.filter((row) => row.id === external.id).length !== 1
+          )
+            continue;
           const homeId = await mapTeam(data, ht.id, ht.name, m.competitionId);
           const awayId = await mapTeam(data, at.id, at.name, m.competitionId);
           if (!homeId || !awayId) continue;
           const candidates = data.matches.filter(
             (local) =>
               local.competitionId === m.competitionId &&
+              local.kickoff.slice(0, 10) === date &&
               local.homeId === homeId &&
               local.awayId === awayId &&
               (local.season ?? 0) === (m.season ?? 0),
@@ -235,9 +244,31 @@ export async function syncSecondary(
           };
           detailCache = { externalId: detailedId, key, fields };
         }
+        const leagues = new Map(
+          (
+            await db.footballIdentity.findMany({
+              where: {
+                provider: 'api-football',
+                kind: 'competition',
+                externalId: { in: [...new Set(batch.matches.map((row) => row.competitionId))] },
+              },
+              select: { externalId: true, entityId: true },
+            })
+          ).map((row) => [row.externalId, row.entityId]),
+        );
         for (const ext of batch.matches) {
           const local = data.matches.find((m) => m.id === matched.get(ext.id));
-          if (!local) continue;
+          if (!local || !chunk.includes(ext.id)) continue;
+          const league = leagues.get(ext.competitionId);
+          if (
+            league !== local.competitionId ||
+            !secondaryScope(local, ext, ext.competitionId) ||
+            batch.matches.filter((row) => row.id === ext.id).length !== 1
+          ) {
+            log('SYNC_MATCH_FAILED', { code: 'FIXTURE_IDENTITY_CONFLICT' });
+            failures++;
+            continue;
+          }
           const home = await identity('api-football', 'team', ext.homeId),
             away = await identity('api-football', 'team', ext.awayId);
           if (home?.entityId !== local.homeId || away?.entityId !== local.awayId) {
@@ -267,7 +298,8 @@ export async function syncSecondary(
             awayId: local.awayId,
             season: local.season,
             scoreBreakdown: ext.scoreBreakdown ?? local.scoreBreakdown,
-            kickoffKnown: true,
+            kickoffKnown: ext.kickoffKnown ?? true,
+            sourceDate: ext.sourceDate,
             events: ext.events.length
               ? ext.events
                   .filter((e) => team(e.teamId))
@@ -289,10 +321,11 @@ export async function syncSecondary(
                 teamId: team(p.teamId)!,
               })),
             provenance: {
-              schedule: local.provenance?.schedule ?? local.source,
+              schedule: 'api-football',
               details: 'api-football',
             },
           };
+          Object.assign(merged, fixtureFields(local, merged));
           Object.assign(merged, mergeDetailRevisions(local, merged));
           addObservedPlayerProfiles(data, merged);
           for (const player of [

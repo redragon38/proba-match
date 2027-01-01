@@ -77,3 +77,26 @@ it('counts missing, uncertain and duplicate results separately from future or po
   m.season = undefined;
   expect(tableCoverage(d, c, c.season, now).blocked).toBe(true);
 });
+it('labels even a consistent five-round extract as indicative, not official', () => {
+  const { d, c } = setup();
+  const clubs = Array.from({ length: 18 }, (_, i) => 't' + i);
+  d.matches = Array.from({ length: 5 }, (_, r) => {
+    const round = Array.from({ length: 9 }, (_, i) => ({
+      ...d.matches[0],
+      id: r + '-' + i,
+      homeId: clubs[i],
+      awayId: clubs[17 - i],
+      kickoff: new Date(now - (100 - r * 7) * 86400000).toISOString(),
+    }));
+    clubs.splice(1, 0, clubs.pop()!);
+    return round;
+  }).flat();
+  const rows = derivedStandings(d.matches, c.id, 'general');
+  expect(rows).toHaveLength(18);
+  expect(rows.every((r) => r.played === 5)).toBe(true);
+  d.standings[c.id] = rows;
+  const check = tableCoverage(d, c, c.season, now);
+  expect(check.blocked).toBe(false);
+  expect(check.note).toContain('45 résultats sur 45');
+  expect(check.note).toContain('classement non officiel');
+});

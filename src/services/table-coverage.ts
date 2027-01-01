@@ -74,6 +74,6 @@ export function tableCoverage(
         ' rencontres répertoriées, calendrier à venir inclus. ' +
         (blocked
           ? 'Rang non confirmé : ' + reasons.join(', ') + '.'
-          : 'Couverture officielle non garantie.');
+          : 'Rang indicatif sur les seuls matchs disponibles. Couverture du calendrier non vérifiée, classement non officiel.');
   return { blocked, note, results, missing, ambiguous, mismatch };
 }

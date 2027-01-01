@@ -1,3 +1,4 @@
+import { assertFixture, fixtureFields } from './fixture-integrity';
 import { db } from '@/database/client';
 import { slugify } from '@/lib/format';
 import { log } from '@/lib/logger';
@@ -119,6 +120,7 @@ export async function syncExpandedFootball(
           });
         }
         const matches: Match[] = [];
+        const seenFixtures = new Set<string>();
         const knownMatches = new Map(
           (
             await db.footballIdentity.findMany({
@@ -150,8 +152,15 @@ export async function syncExpandedFootball(
               externalName: `${row.home.displayName} / ${row.away.displayName}`,
             });
           const previous = data.matches.find((m) => m.id === id);
-          const secondary = previous?.source === 'api-football';
-          matches.push({
+          const secondary =
+            previous?.source === 'api-football' &&
+            (previous.status === 'live' ||
+              previous.status === 'finished' ||
+              (previous.status === 'scheduled' &&
+                row.status === 'scheduled' &&
+                previous.kickoffKnown === true &&
+                !row.kickoffKnown));
+          const candidate: Match = {
             ...previous,
             id,
             slug: previous?.slug ?? id,
@@ -161,6 +170,8 @@ export async function syncExpandedFootball(
             awayId: ids.get(row.away.id)!,
             kickoff: row.kickoff,
             kickoffKnown: row.kickoffKnown,
+            sourceDate: undefined,
+            referee: undefined,
             status: row.status,
             resultPeriod: row.resultPeriod,
             homeScore: row.homeScore,
@@ -182,13 +193,16 @@ export async function syncExpandedFootball(
                   status: previous.status,
                   homeScore: previous.homeScore,
                   awayScore: previous.awayScore,
-                  kickoff: previous.kickoff,
+                  venue: undefined,
+                  resultPeriod: previous.resultPeriod,
                   source: previous.source,
                   statistics: previous.statistics,
                   provenance: { schedule: 'espn', details: previous.provenance?.details },
                 }
               : {}),
-          });
+          };
+          assertFixture(previous, candidate, seenFixtures);
+          matches.push({ ...candidate, ...fixtureFields(previous, candidate, secondary) });
         }
         if (newIdentities.length)
           await db.footballIdentity.createMany({ data: newIdentities, skipDuplicates: true });
