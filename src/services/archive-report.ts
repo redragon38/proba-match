@@ -36,7 +36,7 @@ export interface ArchiveRow {
 }
 async function readInitial() {
   return db.$queryRaw<ArchiveRow[]>`
- SELECT p."id",p."matchId",p."versionId",p."createdAt",p."cutoff",
+ SELECT p."id",p."matchId",p."versionId", p."createdAt" AT TIME ZONE 'UTC' AS "createdAt", p."cutoff" AT TIME ZONE 'UTC' AS "cutoff",
    p.payload - 'inputArchive' AS prediction,
    r.id IS NOT NULL AS linked,
    jsonb_build_object('id',m.id,'homeId',m."homeId",'awayId',m."awayId",'kickoff',m."kickoff" AT TIME ZONE 'UTC',
