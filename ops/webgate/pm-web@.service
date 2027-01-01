@@ -1,0 +1,16 @@
+[Unit]
+Description=Local signed web gate %i
+After=docker.service
+ConditionPathExists=/etc/pm-web/enabled
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/pm-web/adapter.py %i
+TimeoutStartSec=600
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pm-web
+PrivateTmp=yes
+StandardOutput=null
+StandardError=null

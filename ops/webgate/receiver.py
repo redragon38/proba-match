@@ -86,28 +86,3 @@ def cycle(root,key,local):
             return 'rolled-back'
         write(root,'state',dict(seq=t['seq'],current=t['target'],previous=t['prior']))
         return 'accepted'
-
-def local(action,data):
-    # Fixed root-installed adapter only. It receives no command strings from the feed.
-    check(action in ('stage','probe','switch','rollback'))
-    r=subprocess.run(['/usr/local/libexec/pm-web-'+action],input=json.dumps(data).encode(),
-        capture_output=True,timeout=690 if action=='probe' else 240,check=True)
-    return json.loads(r.stdout)
-
-if __name__=='__main__':
-    os.umask(0o077)
-    try:
-        check(os.getuid()==0)
-        for p in (ROOT,KEY):
-            check(p.resolve()==p and p.stat().st_uid==0 and not p.stat().st_mode&0o022)
-        check(not ROOT.stat().st_mode&0o077)
-        result=cycle(ROOT,KEY,local)
-    except Exception:result='refused-or-recovery-required'
-    try:
-        check(ROOT.resolve()==ROOT and ROOT.stat().st_uid==0 and not ROOT.stat().st_mode&0o077)
-        with (ROOT/'audit').open('a+') as f:
-            if f.tell()>65536:f.truncate(0)
-            f.write(str(int(time.time()))+' '+result+'\n')
-    except Exception:pass
-    print(result)
-    if result!='accepted':raise SystemExit(1)

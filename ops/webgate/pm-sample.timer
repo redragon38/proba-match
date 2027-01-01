@@ -1,0 +1,8 @@
+[Unit]
+Description=Web gate sample
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Unit=pm-web@sample.service
+[Install]
+WantedBy=timers.target
