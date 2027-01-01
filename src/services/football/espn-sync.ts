@@ -190,6 +190,7 @@ export async function syncExpandedFootball(
             },
             ...(secondary
               ? {
+                  updatedAt: previous.updatedAt,
                   status: previous.status,
                   homeScore: previous.homeScore,
                   awayScore: previous.awayScore,

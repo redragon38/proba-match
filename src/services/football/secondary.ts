@@ -291,6 +291,7 @@ export async function syncSecondary(
           const merged: Match = {
             ...local,
             ...ext,
+            liveObservedAt: ext.status === 'live' ? ext.updatedAt : undefined,
             id: local.id,
             slug: local.slug,
             competitionId: local.competitionId,

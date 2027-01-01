@@ -103,6 +103,7 @@ export async function syncFotmobLive(now = new Date()) {
           minute: nextStatus === 'live' ? liveMinute(row) : null,
           phase: nextStatus === 'live' ? livePhase(row) : undefined,
           updatedAt: observedAt,
+          liveObservedAt: nextStatus === 'live' ? observedAt : undefined,
         },
         match,
         observedAt,

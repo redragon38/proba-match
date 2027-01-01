@@ -41,6 +41,7 @@ export function mergeOpenMatch(previous: Match | undefined, incoming: Match): Ma
     ...incoming,
     ...(confirmed
       ? {
+          updatedAt: previous.updatedAt,
           kickoff: previous.kickoff,
           kickoffKnown: previous.kickoffKnown,
           status: previous.status,
