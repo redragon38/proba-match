@@ -1,3 +1,4 @@
+import { tableCoverage } from '@/services/table-coverage';
 import { notFound } from 'next/navigation';
 import { getDataset } from '@/services/football';
 import { TeamProfile } from '@/features/profiles/team-profile';
@@ -32,6 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       {data.source !== 'demo' && <JsonLd value={teamStructuredData(team, competition)} />}
       <TeamProfile
+        coverage={competition ? tableCoverage(data, competition) : undefined}
         data={profileHistory(data, [team.id])}
         team={team}
         summary={data.source !== 'demo' ? teamFactSummary(team, data) : undefined}

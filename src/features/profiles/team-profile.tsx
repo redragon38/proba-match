@@ -21,11 +21,13 @@ const documentedMatches = (sample: number) =>
 export function TeamProfile({
   data,
   team,
+  coverage,
   summary,
   predictions = {},
 }: {
   data: Dataset;
   team: Team;
+  coverage?: { blocked: boolean; note: string };
   summary?: string;
   predictions?: Record<string, Prediction>;
 }) {
@@ -110,7 +112,14 @@ export function TeamProfile({
       <div className="metrics">
         <Metric
           label="Position au classement"
-          value={standing ? `${standing.position}e` : 'Non disponible'}
+          note={
+            comp && coverage
+              ? competitionSeason(comp, comp.season) + ' · ' + coverage.note
+              : undefined
+          }
+          value={
+            standing && coverage && !coverage.blocked ? `${standing.position}e` : 'Non disponible'
+          }
         />
         <Metric
           label="Buts marqués"

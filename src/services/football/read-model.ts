@@ -1,3 +1,4 @@
+import { tableCoverage } from '@/services/table-coverage';
 import type { Dataset, Match } from '@/types/football';
 import { validResult } from '@/prediction-engine/availability';
 import { playerWatch } from '@/prediction-engine/player';
@@ -88,6 +89,19 @@ export function comparisonView(data: Dataset) {
   );
 }
 export function standingsView(data: Dataset) {
+  const coverage: Record<string, ReturnType<typeof tableCoverage>> = {};
+  const grouped = new Map<string, Match[]>();
+  for (const m of data.matches) {
+    const key = m.competitionId;
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key)!.push(m);
+  }
+  const now = Date.now();
+  for (const c of data.competitions) {
+    const rows = grouped.get(c.id) ?? [];
+    for (const y of new Set([c.season, ...rows.map((m) => m.season ?? c.season)]))
+      coverage[c.id + ':' + y] = tableCoverage(data, c, y, now, rows);
+  }
   const cached = standingsCache.get(data.matches);
   if (
     data.source !== 'demo' &&
@@ -97,13 +111,14 @@ export function standingsView(data: Dataset) {
   )
     return {
       data: { ...catalogDataset(data), players: [] },
+      coverage,
       seasons: cached.seasons,
       tables: cached.tables,
     };
   const seasons: Record<string, number[]> = {};
   const tables: Record<string, Standing[]> = {};
   for (const competition of data.competitions) {
-    const matches = data.matches.filter((m) => m.competitionId === competition.id);
+    const matches = grouped.get(competition.id) ?? [];
     seasons[competition.id] = [
       ...new Set([competition.season, ...matches.map((m) => m.season ?? competition.season)]),
     ].sort((a, b) => b - a);
@@ -124,7 +139,7 @@ export function standingsView(data: Dataset) {
       seasons,
       tables,
     });
-  return { data: { ...catalogDataset(data), players: [] }, seasons, tables };
+  return { data: { ...catalogDataset(data), players: [] }, coverage, seasons, tables };
 }
 const standingsCache = new WeakMap<
   Dataset['matches'],
@@ -183,7 +198,11 @@ export function competitionDataset(data: Dataset, id: string): Dataset {
   };
 }
 /** Do not serialize the historical corpus or a complete roster into the match dashboard. */
-export function dashboardDataset(data: Dataset, date: string, relatedMatches: Match[] = []): Dataset {
+export function dashboardDataset(
+  data: Dataset,
+  date: string,
+  relatedMatches: Match[] = [],
+): Dataset {
   const start = new Date(`${date}T00:00:00Z`).getTime() - 86400_000;
   const matches = data.matches
     .filter((m) => {

@@ -7,13 +7,14 @@ import { StandingTable } from './standing-table';
 import type { standingsView } from '@/services/football/read-model';
 import { countryLabel } from '@/lib/format';
 import { SportPageIntro } from '@/components/sport-page-intro';
-export function Standings({ data, seasons, tables }: ReturnType<typeof standingsView>) {
+export function Standings({ data, seasons, tables, coverage }: ReturnType<typeof standingsView>) {
   const [scope, setScope] = useState<'all' | 'home' | 'away' | 'last5'>('all');
   const [country, setCountry] = useState('all'),
     [competition, setCompetition] = useState(data.competitions[0]?.id ?? ''),
     [season, setSeason] = useState(String(data.competitions[0]?.season ?? ''));
   const comps = data.competitions.filter((c) => country === 'all' || c.country === country);
   const selected = comps.find((c) => c.id === competition);
+  const check = coverage[competition + ':' + season];
   return (
     <div className="page">
       <SportPageIntro
@@ -97,8 +98,10 @@ export function Standings({ data, seasons, tables }: ReturnType<typeof standings
             : 'Classement calculé à partir des résultats disponibles ; peut différer du classement officiel. La couverture peut être partielle ; sanctions administratives et départages officiels ne sont pas garantis.'}
         </p>
       }
+      <p className="data-note">{check?.note}</p>
       {selected ? (
         <StandingTable
+          hideRank={check?.blocked}
           rows={tables[`${selected.id}:${season}:${scope === 'all' ? 'general' : scope}`] ?? []}
           teams={data.teams}
         />

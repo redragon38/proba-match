@@ -1,3 +1,4 @@
+import { tableCoverage } from '@/services/table-coverage';
 import { validResult } from '@/prediction-engine/availability';
 import type { Competition, Dataset, Match } from '@/types/football';
 import { derivedStandings } from '@/services/derived-standings';
@@ -73,6 +74,8 @@ export function competitionView(
         ? finished.reduce((total, match) => total + match.homeScore! + match.awayScore!, 0)
         : null,
     },
+    current,
+    coverage: tableCoverage(data, competition, season, Date.now(), matches),
     table,
     passers: rank('assists', 5),
     scorers: rank('goals', 10),

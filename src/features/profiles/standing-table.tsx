@@ -1,7 +1,15 @@
 import Link from 'next/link';
 import type { Standing, Team } from '@/types/football';
 import { Empty, Form, TeamBadge } from '@/components/ui';
-export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[] }) {
+export function StandingTable({
+  rows,
+  teams,
+  hideRank = false,
+}: {
+  hideRank?: boolean;
+  rows: Standing[];
+  teams: Team[];
+}) {
   if (!rows.length)
     return <Empty text="Le classement n’est pas disponible pour cette compétition ou ce format." />;
   return (
@@ -34,8 +42,10 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
               return (
                 <tr key={r.teamId}>
                   <td>
-                    <span className={r.position <= 3 ? 'table-rank top' : 'table-rank'}>
-                      {r.position}
+                    <span
+                      className={!hideRank && r.position <= 3 ? 'table-rank top' : 'table-rank'}
+                    >
+                      {hideRank ? '—' : r.position}
                     </span>
                   </td>
                   <th>
@@ -82,7 +92,7 @@ export function StandingTable({ rows, teams }: { rows: Standing[]; teams: Team[]
           return (
             <details className="standing-disclosure" key={r.teamId}>
               <summary aria-label={'Détails du classement de ' + (team?.name ?? r.teamId)}>
-                <span className="table-rank">{r.position}</span>
+                <span className="table-rank">{hideRank ? '—' : r.position}</span>
                 <span className="table-team">
                   {team && <TeamBadge team={team} size={24} />}
                   <strong>{team?.name ?? 'Équipe non disponible'}</strong>

@@ -144,12 +144,13 @@ export function CompetitionProfile({
           note={passers[0] ? `${passers[0].stats.assists} passes décisives` : undefined}
         />
       </div>
-      <StandingTable rows={table} teams={teams} />
+      <p className="data-note">{view.coverage.note}</p>
+      <StandingTable hideRank={view.coverage.blocked} rows={table} teams={teams} />
       <p className="data-note">
         {data.source === 'demo'
           ? 'Classement fictif calculé à partir du calendrier de démonstration.'
-          : data.source === 'openfootball'
-            ? 'Classement Proba Match calculé sur les résultats disponibles (OpenFootball / ESPN), sans sanctions administratives ni règles spécifiques de départage. En MLS : saison régulière uniquement, tableau global hors conférences.'
+          : data.source !== 'api-football' || !view.current
+            ? 'Classement Proba Match calculé sur les résultats disponibles, sans sanctions administratives ni règles spécifiques de départage. En MLS : saison régulière uniquement, tableau global hors conférences.'
             : 'Classement transmis par API-Football. Les formats à plusieurs groupes peuvent ne pas être disponibles.'}
       </p>
       <div className="detail-columns">
