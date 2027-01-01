@@ -513,39 +513,48 @@
   },
   {
     "slug": "ligue-champions-j6-decembre-2026",
-    "title": "Ligue des champions, J6 : ce qui se joue les 8 et 9 décembre",
-    "description": "Dates de la sixième journée de Ligue des champions et méthode pour lire ce que chaque résultat change avant la dernière ligne droite.",
-    "intro": "La sixième journée de Ligue des champions se joue les 8 et 9 décembre 2026. Elle ouvre les trois dernières journées de la phase de ligue. À son terme, chaque club aura disputé six de ses huit matchs.",
+    "title": "Ligue des champions, J6 : résultats du PSG, de Lens et de Lille",
+    "description": "Les résultats des 8 et 9 décembre 2026, les six points encore en jeu et les adversaires des clubs français en janvier pour la fin de la phase de ligue.",
+    "intro": "Le PSG a fait match nul 1–1 à Aston Villa le mardi 8 décembre 2026. Le mercredi 9 décembre, Lens a battu Bodø/Glimt 4–0 et Lille a gagné 1–0 à Stuttgart. Après cette sixième journée, chaque club a joué six de ses huit matchs de phase de ligue.",
     "sections": [
       {
-        "heading": "Le match de Paris et les dates qui suivent",
+        "heading": "Quel total peut encore atteindre chaque équipe ?",
         "paragraphs": [
-          "Le PSG joue à Aston Villa le mardi 8 décembre. Après la sixième journée, la phase de ligue reprend les 19 et 20 janvier puis se termine le 27 janvier. Le calendrier de l’UEFA indique les horaires des affiches."
+          "Avant cette journée, trois victoires pouvaient rapporter neuf points. Il en reste désormais six à prendre. Pour un club qui aurait dix points après la J6, deux victoires porteraient le total à seize, une victoire et un nul à quatorze."
         ]
       },
       {
-        "heading": "Combien de points peut-on encore prendre ?",
+        "heading": "Pourquoi comparer les places 8 et 24 ?",
         "paragraphs": [
-          "Avant la J6, chaque club peut encore ajouter jusqu’à neuf points à son total. Après son sixième match, le maximum restant tombe à six. Un club à 10 points à la fin de la J6 peut donc finir avec 16 au maximum."
+          "Les huit premiers accèdent directement aux huitièmes de finale. Du 9e au 24e rang, il faut passer par les barrages. Pour évaluer la marge d’un club, comparez son total à celui de la huitième puis de la vingt-quatrième équipe après les matchs du mercredi.",
+          "À égalité de points, la différence de buts générale est le premier critère de départage. Sur la seule J6, Lens a amélioré la sienne de quatre buts et Lille d’un but, pour un gain identique de trois points."
         ]
       },
       {
-        "heading": "Quel classement regarder mercredi soir ?",
+        "heading": "Quand se jouent les deux dernières journées ?",
         "paragraphs": [
-          "Regardez la distance avec les rangs 8 et 24, puis la différence de buts si plusieurs clubs partagent le même total. Les matchs du mardi et du mercredi couvrent la même journée. Une place affichée mardi soir reste provisoire."
+          "Lille recevra le Slovan Bratislava le mardi 19 janvier 2027. Le mercredi 20 janvier, le PSG se déplacera à Côme et Lens accueillera Manchester City. La huitième et dernière journée est programmée le mercredi 27 janvier."
         ]
       }
     ],
     "source": {
-      "label": "UEFA, source officielle 2026/27",
-      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+      "label": "UEFA, résultats de la J6 et calendrier des J7 et J8",
+      "url": "https://fr.uefa.com/uefachampionsleague/news/02a8-217680c70b8d-878c5efa7b92-1000--ligue-des-champions-2026-27-tout-le-calendrier-de-la-phas/"
     },
     "related": [
-      "aston-villa-psg-enjeu-decembre-2026",
+      "lens-lille-victoires-ligue-champions-9-decembre-2026",
+      "aston-villa-psg-1-1-ligue-champions-8-decembre-2026",
       "ligue-champions-top-8-top-24-2026",
       "ligue-champions-departage-egalite-2026"
     ],
-    "topic": "competitions"
+    "topic": "competitions",
+    "updatedAt": "2027-01-01",
+    "additionalSources": [
+      {
+        "label": "UEFA, source officielle 2026/27",
+        "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+      }
+    ]
   },
   {
     "slug": "ligue-champions-top-8-top-24-2026",
@@ -1536,37 +1545,46 @@
   },
   {
     "slug": "treve-hivernale-ligue-1-decembre-2026-reprise-janvier",
-    "title": "Trêve hivernale de Ligue 1 : dernière journée et reprise en janvier 2027",
-    "description": "La Ligue 1 s’arrête après la 14e journée de décembre et reprend lors du week-end du 2 janvier. Retrouvez les affiches qui encadrent la coupure.",
-    "intro": "La 14e journée de Ligue 1, prévue le week-end du 12 décembre 2026, est la dernière avant la trêve. Le championnat reprend le week-end du 2 janvier 2027 avec la 15e journée. La coupure porte sur le calendrier de Ligue 1.",
+    "title": "Fin de la trêve de Ligue 1 : reprise les 2 et 3 janvier 2027",
+    "description": "Aucun match de Ligue 1 le 1er janvier. Brest–OM ouvre la 15e journée samedi à 17 h et Lens–PSG la clôt dimanche à 20 h 45. Les neuf horaires de reprise.",
+    "intro": "La Ligue 1 reprend le samedi 2 janvier 2027 à 17 h avec Brest–Marseille. Aucun match de championnat n’est programmé le vendredi 1er janvier. La 15e journée se termine le dimanche 3 janvier à Lens. Les horaires ci-dessous sont ceux de France métropolitaine.",
     "topic": "competitions",
     "sections": [
       {
-        "heading": "Les affiches avant la pause",
+        "heading": "Samedi 2 janvier : quatre matchs en même temps après Brest–OM",
         "paragraphs": [
-          "La 14e journée comprend le derby entre le PSG et le Paris FC, ainsi que Rennes–Monaco. Le calendrier de la Ligue place aussi Lyon–Marseille le dimanche 13 décembre à 20 h 45. Pour une rencontre annoncée au niveau d’un week-end, vérifiez la programmation détaillée avant de retenir une heure."
+          "À 17 h, Brest reçoit Marseille sur Ligue 1+ 2. À 21 h, quatre rencontres débutent simultanément sur Ligue 1+ : Monaco–Nice sur le canal 3, Troyes–Rennes sur le 4, Toulouse–Angers sur le 5 et Lorient–Auxerre sur le 6."
         ]
       },
       {
-        "heading": "Ce qu’on retrouvera dès la reprise",
+        "heading": "Dimanche 3 janvier : du Mans à Lens",
         "paragraphs": [
-          "Lille–Strasbourg figure parmi les affiches de la 15e journée. La journée suivante est prévue le week-end du 16 janvier, avec Marseille–Lille et Rennes–Lens. La reprise du championnat ne signifie donc pas que deux journées se succèdent forcément à sept jours d’intervalle."
+          "Le Mans–Lyon est prévu à 15 h sur Ligue 1+ 3. À 17 h 15, Lille–Strasbourg et Paris FC–Le Havre sont diffusés respectivement sur Ligue 1+ 4 et Ligue 1+ 5. Lens reçoit le PSG à 20 h 45 sur Ligue 1+ 2."
         ]
       },
       {
-        "heading": "Pourquoi certains clubs jouent encore après la dernière journée de Ligue 1",
+        "heading": "Quand la trêve a-t-elle commencé ?",
         "paragraphs": [
-          "Les autres compétitions suivent leur propre calendrier. Monaco doit, par exemple, recevoir Lincoln Red Imps en Conference League le 17 décembre. En consultant le calendrier d’un club plutôt que celui du seul championnat, regardez la compétition indiquée à côté de chaque affiche."
+          "La 14e journée, disputée le week-end du 12 décembre, était la dernière de 2026. La pause concernait uniquement la Ligue 1. Des clubs de l’élite ont encore joué en Coupe de France le week-end suivant, ce qui explique pourquoi leur dernier match de décembre peut être plus récent."
         ]
       }
     ],
     "source": {
-      "label": "Ligue 1, calendrier officiel de la saison 2026/27",
-      "url": "https://ligue1.com/fr/articles/l1_article_5284-ligue-1-mcdonald-s-le-calendrier-de-la-saison-26-27"
+      "label": "Ligue 1, horaires et diffusion de la 15e journée",
+      "url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027"
     },
     "related": [
-      "lyon-monaco-ligue-1-novembre-2026",
-      "brighton-monaco-conference-league-decembre-2026"
+      "troyes-rennes-entrainement-31-decembre-2026",
+      "monaco-nice-derby-2-janvier-2027",
+      "lens-psg-bollaert-3-janvier-2027",
+      "coupe-france-32es-limonest-saint-paul-en-jarez-decembre-2026"
+    ],
+    "updatedAt": "2027-01-01",
+    "additionalSources": [
+      {
+        "label": "Ligue 1, calendrier officiel de la saison 2026/27",
+        "url": "https://ligue1.com/fr/articles/l1_article_5284-ligue-1-mcdonald-s-le-calendrier-de-la-saison-26-27"
+      }
     ]
   },
   {
@@ -1640,35 +1658,51 @@
   {
     "slug": "france-maroc-feminines-sochaux-decembre-2026",
     "topic": "competitions",
-    "title": "France–Maroc féminin à Sochaux : date, heure et enjeu",
-    "description": "Les Bleues affrontent le Maroc le 5 décembre à 21 h 10 au stade Auguste-Bonal. Les repères pour suivre ce match amical.",
-    "intro": "L’équipe de France féminine reçoit le Maroc le samedi 5 décembre 2026 à 21 h 10 au stade Auguste-Bonal. Le stade accueille habituellement le FC Sochaux-Montbéliard. La FFF classe cette rencontre parmi les amicaux.",
+    "title": "France–Maroc féminin à Sochaux : 4–0 devant 13 068 spectateurs",
+    "description": "Les Bleues ont battu le Maroc le 5 décembre 2026 à Bonal. Résultat, affluence et place de cet amical dans le calendrier avant le tirage du Mondial 2027.",
+    "intro": "La France a battu le Maroc 4–0 en match amical féminin le samedi 5 décembre 2026 au stade Auguste-Bonal, à Sochaux. Le district Doubs-Territoire de Belfort a annoncé une affluence de 13 068 spectateurs.",
     "sections": [
       {
-        "heading": "Que regarder dans le premier quart d’heure ?",
+        "heading": "À quelle heure la rencontre était-elle programmée ?",
         "paragraphs": [
-          "Situez le bloc marocain au départ des relances françaises. Si les attaquantes montent sur les premières passes, regardez si les Bleues trouvent une joueuse libre derrière elles. Si le Maroc attend plus bas, observez plutôt les déplacements dans le dos des latérales et les réceptions entre les lignes."
+          "La Ligue Bourgogne-Franche-Comté annonçait le coup d’envoi à 21 h 10 dans le stade habituel du FC Sochaux-Montbéliard. La Fédération royale marocaine de football confirme le score de quatre buts à zéro en faveur de la France."
         ]
       },
       {
-        "heading": "Comment lire les changements pendant un amical ?",
+        "heading": "Pourquoi ce résultat ne figure-t-il pas au classement du Mondial ?",
         "paragraphs": [
-          "Notez le score et le poste de chaque joueuse qui entre. Une attaquante peut remplacer une milieu et modifier la formation. Comparez alors les premières actions suivant le changement avec celles qui précédaient, en tenant compte du score et du rythme."
+          "La rencontre de Bonal était un amical. Elle a précédé de six jours le tirage au sort de la Coupe du monde féminine 2027, organisé le 11 décembre à Rio de Janeiro. Aucun point de phase de groupes n’était en jeu à Sochaux."
         ]
       },
       {
-        "heading": "Le rendez-vous à Bonal",
+        "heading": "La France et le Maroc se retrouveront-ils en poule ?",
         "paragraphs": [
-          "Pour retrouver la rencontre dans un calendrier, cherchez France–Maroc féminin, le 5 décembre. Le match de futsal France–Moldavie figure lui aussi au calendrier fédéral de décembre, mais se joue le 9 à Aix-en-Provence dans une autre compétition."
+          "Les Bleues ont été placées dans le groupe F avec l’Islande, le Cameroun et la Jamaïque. Le Maroc figure dans le groupe B avec l’Angleterre, la Colombie et le Danemark. Les deux équipes ne se rencontreront donc pas au premier tour."
         ]
       }
     ],
     "source": {
-      "label": "FFF, programmation de France–Maroc à Bonal",
-      "url": "https://lbfc.fff.fr/simple/billetterie-france-maroc-feminines-a-bonal-le-5-decembre/"
+      "label": "District Doubs-Territoire de Belfort, résultat et affluence à Bonal",
+      "url": "https://doubs-territoire-de-belfort.fff.fr/simple/france-maroc-une-belle-reussite-au-stade-bonal/"
     },
     "related": [
-      "france-moldavie-futsal-aix-decembre-2026"
+      "mondial-feminin-2027-france-groupe-f-tirage-decembre-2026",
+      "france-feminine-maroc-4-0-joseph-double-decembre-2026"
+    ],
+    "updatedAt": "2027-01-01",
+    "additionalSources": [
+      {
+        "label": "FFF, programmation de France–Maroc à Bonal",
+        "url": "https://lbfc.fff.fr/simple/billetterie-france-maroc-feminines-a-bonal-le-5-decembre/"
+      },
+      {
+        "label": "FRMF, compte rendu de l’amical du 5 décembre",
+        "url": "https://frmf.ma/fr/articles/lequipe-nationale-feminine-a-sincline-face-a-lequipe-de-france"
+      },
+      {
+        "label": "FIFA, tirage du 11 décembre 2026 à Rio de Janeiro",
+        "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/final-draw-results-group-stage"
+      }
     ]
   },
   {
@@ -5171,37 +5205,48 @@
   {
     "slug": "troyes-rennes-entrainement-31-decembre-2026",
     "topic": "competitions",
-    "title": "Troyes–Rennes le 2 janvier, séance publique le 31 décembre",
-    "description": "L’ESTAC reprend le 28 décembre. Retrouvez l’horaire de la séance ouverte au public et celui de Troyes–Rennes au stade de l’Aube le 2 janvier 2027.",
-    "intro": "Troyes recevra Rennes samedi 2 janvier 2027 à 21 h au stade de l’Aube. Avant cette rencontre de Ligue 1, les supporters pourront assister à un entraînement le jeudi 31 décembre à 10 h 30.",
+    "title": "Troyes–Rennes : coup d’envoi le 2 janvier à 21 h au stade de l’Aube",
+    "description": "L’ESTAC reçoit le Stade Rennais samedi pour la 15e journée de Ligue 1. Horaire, chaîne et retour sur le programme annoncé pour la semaine de reprise.",
+    "intro": "Troyes recevra Rennes au stade de l’Aube le samedi 2 janvier 2027 à 21 h. La rencontre sera diffusée sur Ligue 1+ 4. Il s’agit du premier match de championnat de l’année pour les deux équipes.",
     "publishedAt": "2026-12-28",
     "sections": [
       {
-        "heading": "Quand les joueurs reprennent-ils ?",
+        "heading": "Sur quelle chaîne suivre l’ESTAC ?",
         "paragraphs": [
-          "Le programme publié par l’ESTAC le 28 décembre fixe la reprise collective au lundi à 15 h. Les Troyens disposent donc de quatre journées entières entre cette reprise et le jour du match."
+          "Quatre matchs de Ligue 1 commencent samedi à 21 h. Le canal 4 est celui de Troyes–Rennes. Le derby Monaco–Nice, programmé à la même heure, passe sur le canal 3."
         ]
       },
       {
-        "heading": "Quelle séance est ouverte au public ?",
+        "heading": "Qui a été nommé à Rennes en décembre ?",
         "paragraphs": [
-          "Le rendez-vous annoncé pour les supporters est celui du jeudi matin, deux jours avant la rencontre. L’horaire de 15 h communiqué pour le lundi concerne la reprise des joueurs. Pour préparer un déplacement, consultez le programme du club en lien ci-dessous avant de partir."
+          "Le Stade Rennais a annoncé le 14 décembre la nomination de Walid Regragui comme entraîneur général. Le déplacement à Troyes intervient après ce changement et marque la reprise de la Ligue 1 pour les Rennais."
         ]
       },
       {
-        "heading": "Pourquoi parle-t-on de la 15e journée en janvier ?",
+        "heading": "À quoi correspondait le rendez-vous du 31 décembre ?",
         "paragraphs": [
-          "Le changement d’année civile intervient en cours de saison. Pour retrouver ce match dans le calendrier, choisissez la saison 2026–2027 et la 15e journée. Ce sera le premier rendez-vous de championnat de Troyes en 2027."
+          "Dans son programme du 28 décembre, l’ESTAC annonçait la reprise collective le lundi à 15 h et une séance ouverte au public le jeudi 31 décembre à 10 h 30. Ce créneau est passé. L’annonce du club portait sur l’entraînement, deux jours avant la rencontre de championnat."
         ]
       }
     ],
     "source": {
-      "label": "ESTAC",
-      "url": "https://www.estac.fr/28-12-le-programme-de-la-semaine/"
+      "label": "Ligue 1, horaires et diffusion de la 15e journée",
+      "url": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027"
     },
     "related": [
       "treve-hivernale-ligue-1-decembre-2026-reprise-janvier",
-      "nice-troyes-wahi-triple-novembre-2026"
+      "rennes-walid-regragui-nomination-14-decembre-2026"
+    ],
+    "updatedAt": "2027-01-01",
+    "additionalSources": [
+      {
+        "label": "ESTAC",
+        "url": "https://www.estac.fr/28-12-le-programme-de-la-semaine/"
+      },
+      {
+        "label": "Stade Rennais, nomination du 14 décembre 2026",
+        "url": "https://www.staderennais.com/actualites/club/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc"
+      }
     ]
   },
   {
@@ -6219,7 +6264,7 @@
     "publishedAt": "2027-01-01",
     "title": "MLS Cup : Vancouver sacré pour la première fois grâce à Laborda",
     "description": "Les Whitecaps ont battu New England 1–0 le 18 décembre à BC Place. Un défenseur remplaçant a décidé de la finale devant 54 620 spectateurs.",
-    "intro": "Le premier titre de Vancouver en MLS Cup tient à un but de Mathías Laborda à la 62e minute. Les Whitecaps ont dominé le New England Revolution 1–0 à domicile le 18 décembre 2026.",
+    "intro": "Le premier titre de Vancouver en MLS Cup tient à un but de Mathías Laborda. Les Whitecaps ont dominé le New England Revolution 1–0 à domicile le 18 décembre 2026.",
     "sections": [
       {
         "heading": "Un défenseur venu du banc",
