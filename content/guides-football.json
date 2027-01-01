@@ -3648,7 +3648,7 @@
     "related": [
       "coupe-france-entree-ligue-1-decembre-2026"
     ],
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "additionalSources": [
       {
         "label": "LOSC, résultats du 14 décembre 2026",
@@ -4929,15 +4929,49 @@
     "description": "Le Slavia Prague a signé une victoire spectaculaire 5–3 sur la pelouse du Bayern Munich le 8 décembre 2026 en Ligue des champions.",
     "intro": "Le Slavia Prague a réalisé l’une des performances marquantes de la sixième journée de Ligue des champions en s’imposant 5–3 chez le Bayern Munich, mardi 8 décembre 2026. Le club tchèque décroche également sa première victoire à l’extérieur dans la phase principale de la compétition.",
     "sections": [
-      { "heading": "Un succès à huit buts", "paragraphs": ["Le Bayern Munich et le Slavia Prague ont livré une rencontre très offensive conclue sur le score de 5–3. Le Slavia a pris le dessus dans un match où les deux équipes ont trouvé plusieurs fois le chemin des filets."] },
-      { "heading": "David Jurásek désigné meilleur joueur", "paragraphs": ["L’observateur technique de l’UEFA a désigné David Jurásek comme joueur du match. Cette distinction accompagne la victoire historique du Slavia Prague en déplacement."] },
-      { "heading": "Une soirée importante pour le Slavia", "paragraphs": ["Avec ce résultat, le Slavia Prague ajoute une victoire de référence à sa campagne européenne. Le Bayern devra analyser une défaite inhabituelle à domicile après huit buts encaissés dans cette affiche."] }
+      {
+        "heading": "Un succès à huit buts",
+        "paragraphs": [
+          "Le 8 décembre 2026 à Munich, le Bayern a marqué trois fois et le Slavia Prague cinq fois. Les huit buts correspondent au total des deux équipes. Après l’ouverture du score de Hiroki Ito, un doublé de David Jurásek et un but d’Oskar Kubiak ont porté le score à 1–3 à la pause."
+        ]
+      },
+      {
+        "heading": "David Jurásek désigné meilleur joueur",
+        "paragraphs": [
+          "L’observateur technique de l’UEFA a désigné David Jurásek comme joueur du match. Cette distinction accompagne la victoire historique du Slavia Prague en déplacement."
+        ]
+      },
+      {
+        "heading": "Deux retours à un but, deux réponses de Prague",
+        "paragraphs": [
+          "Lennart Karl a ramené le Bayern à 2–3 avant le deuxième but de Kubiak. Michael Olise a ensuite réduit le retard à 3–4. Mubarak Suleiman a fixé le score à 3–5. Le Bayern a ainsi encaissé cinq buts, trois avant la pause et deux après."
+        ]
+      }
     ],
-    "source": { "label": "UEFA, résumé officiel de la sixième journée", "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-highlights-and-round-up-slavia-praha-stun-/" },
-    "additionalSources": [{ "label": "UEFA, résultats de la phase de ligue", "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/" }],
+    "source": {
+      "label": "UEFA, résumé officiel de la sixième journée",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-highlights-and-round-up-slavia-praha-stun-/"
+    },
+    "additionalSources": [
+      {
+        "label": "UEFA, résultats de la phase de ligue",
+        "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
+      },
+      {
+        "label": "FC Bayern, compte rendu du 8 décembre 2026",
+        "url": "https://fcbayern.com/en/news/matchreports/2026/12/match-report-champions-league-fc-bayern-v-slavia-prague-081226"
+      },
+      {
+        "label": "UEFA, feuille de match du 8 décembre 2026",
+        "url": "https://www.uefa.com/newsfiles/UCL/2027/2049643_FR.pdf#page=1"
+      }
+    ],
     "publishedAt": "2026-12-09",
-    "updatedAt": "2026-12-09",
-    "related": ["barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026", "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026"]
+    "updatedAt": "2027-01-01",
+    "related": [
+      "barcelone-manchester-city-2-1-ligue-champions-8-decembre-2026",
+      "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026"
+    ]
   },
   {
     "slug": "aek-athenes-galatasaray-3-3-ligue-champions-8-decembre-2026",
@@ -5495,7 +5529,7 @@
   {
     "slug": "aston-villa-liverpool-2-5-30-decembre-2026",
     "topic": "competitions",
-    "publishedAt": "2026-12-31",
+    "publishedAt": "2027-01-01",
     "title": "Aston Villa 2–5 Liverpool : le tournant avant la pause",
     "description": "Liverpool a mis fin à treize matchs sans défaite de Villa. Du but de Nyoni aux entrées de Chiesa et Koumas, comment les Reds ont remonté deux buts.",
     "intro": "Aston Villa menait 2–0 à domicile le 30 décembre 2026. Liverpool a pourtant quitté Villa Park avec une victoire 5–2 et la quatrième place de Premier League. Une partie de l’écart final s’est creusée dans les cinq dernières minutes.",
@@ -5543,7 +5577,7 @@
   {
     "slug": "arsenal-fulham-six-points-avance-30-decembre-2026",
     "topic": "competitions",
-    "publishedAt": "2026-12-31",
+    "publishedAt": "2027-01-01",
     "title": "Arsenal termine 2026 avec six points d’avance après Fulham",
     "description": "À Fulham, Arsenal a renversé le match grâce à Hincapié et Tzolis. Le bilan de la 18e journée révèle aussi huit rencontres de championnat sans garder sa cage inviolée.",
     "intro": "Arsenal aborde janvier avec six points d’avance en tête de la Premier League. Pour comprendre cet écart au soir du 30 décembre, il faut remonter aux deux matchs nuls de ses poursuivants la veille.",
@@ -5580,7 +5614,7 @@
   {
     "slug": "ipswich-chelsea-0-4-caicedo-30-decembre-2026",
     "topic": "competitions",
-    "publishedAt": "2026-12-31",
+    "publishedAt": "2027-01-01",
     "title": "Ipswich 0–4 Chelsea : deux corners, deux buts de Caicedo",
     "description": "Moises Caicedo a marqué de la tête puis de volée à Ipswich. Les quatre buts de Chelsea, les tirs cadrés et l’horaire français de la réception de Newcastle.",
     "intro": "Chelsea a gagné 4–0 à Ipswich le 30 décembre 2026. Les deux premiers buts de Moises Caicedo illustrent deux façons de jouer un corner, en visant tour à tour les six mètres et l’entrée de la surface.",
@@ -5623,7 +5657,7 @@
   {
     "slug": "juventus-calendrier-janvier-2027-serie-a-europa-league",
     "topic": "competitions",
-    "publishedAt": "2026-12-31",
+    "publishedAt": "2027-01-01",
     "title": "Juventus en janvier 2027 : dates du derby, de l’Inter et de l’Europe",
     "description": "Les horaires français des rencontres de la Juventus en janvier, de Bologne à la Real Sociedad, et la date encore attendue pour le déplacement à Milan.",
     "intro": "La Juventus commencera 2027 par trois rencontres de Serie A en huit jours. Le programme publié par le club distingue sept coups d’envoi fixés et un déplacement encore à programmer. Tous les horaires ci-dessous sont ceux de France métropolitaine, identiques à ceux de Turin en janvier.",
@@ -5660,7 +5694,7 @@
   {
     "slug": "endoume-lyon-martigues-8-janvier-2027",
     "topic": "competitions",
-    "publishedAt": "2026-12-31",
+    "publishedAt": "2027-01-01",
     "title": "Endoume–Lyon en Coupe de France : rendez-vous à Martigues le 8 janvier",
     "description": "Le 16e de finale entre Endoume Marseille et l’OL est programmé vendredi à 21 h. Retour sur les trois qualifications du club de Régional 1 et le calendrier annoncé.",
     "intro": "L’US Endoume Marseille doit recevoir l’Olympique lyonnais à Martigues le vendredi 8 janvier 2027 à 21 h. La Ligue Méditerranée place ce 16e de finale de Coupe de France en ouverture du week-end pour le club marseillais de Régional 1.",
@@ -5701,6 +5735,554 @@
     "related": [
       "endoume-marseille-frejus-2-1-coupe-france-2026",
       "coupe-france-entree-ligue-1-decembre-2026"
+    ]
+  },
+  {
+    "slug": "cagliari-genoa-2-janvier-2027-serie-a",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Cagliari–Genoa : deux équipes à égalité pour la reprise en Serie A",
+    "description": "À égalité de points avant la 17e journée, Cagliari et le Genoa ouvrent 2027 en Sardaigne. Horaire, forme récente et bilan de leurs 41 confrontations sur l’île.",
+    "intro": "Samedi 2 janvier à 12 h 30, heure de Paris, Cagliari reçoit le Genoa pour le premier match de Serie A de 2027. Les deux clubs abordent ce rendez-vous avec le même total de points, mais leurs dernières victoires remontent à des dates différentes.",
+    "sections": [
+      {
+        "heading": "Un point sur quinze pour Cagliari",
+        "paragraphs": [
+          "Le club sarde a pris un seul point lors de ses cinq dernières sorties de championnat. Sa dernière victoire remonte au 7 novembre. Le Genoa attend de son côté un succès depuis celui obtenu contre Sassuolo le 22 novembre."
+        ]
+      },
+      {
+        "heading": "Quel écart au coup de sifflet final ?",
+        "paragraphs": [
+          "Un nul laisserait les deux équipes à égalité de points. Une victoire donnerait trois longueurs d’avance à son auteur sur son adversaire du jour. L’expression « match à six points » décrit la différence entre les deux scénarios de victoire possibles. Le vainqueur en reçoit bien trois."
+        ]
+      },
+      {
+        "heading": "Les précédents en Sardaigne",
+        "paragraphs": [
+          "La Ligue italienne recense 22 succès locaux, 11 nuls et 8 victoires génoises en 41 rencontres sur l’île. Le dernier nul cité est un 3–3. Ce bilan cumule plusieurs générations de joueurs et apporte peu d’information sur la forme actuelle des deux attaques."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Lega Serie A, présentation de la 17e journée",
+      "url": "https://www.legaseriea.it/serie-a/news/cagliari-genoa-inaugura-il-2027-della-serie-a-enilive"
+    },
+    "related": [
+      "inter-genoa-1-0-pavard-provedel-coppa-italia-decembre-2026",
+      "juventus-calendrier-janvier-2027-serie-a-europa-league"
+    ],
+    "additionalSources": [
+      {
+        "label": "Lega Serie A, horaires officiels du 30 décembre",
+        "url": "https://www.legaseriea.it/serie-a/news/le-designazioni-della-17a-giornata"
+      }
+    ]
+  },
+  {
+    "slug": "ligue-1-j20-programmation-tv-fevrier-2027",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Ligue 1, J20 : les quatre matchs déjà programmés en février",
+    "description": "Auxerre, Lorient et le Paris FC joueront en même temps le 13 février. Toulouse recevra Monaco le lendemain. Quand connaîtra-t-on le reste du programme TV ?",
+    "intro": "La programmation publiée le 30 décembre fixe quatre affiches de la 20e journée de Ligue 1. Pour les spectateurs, le détail à retenir est la simultanéité des trois rencontres du samedi soir.",
+    "sections": [
+      {
+        "heading": "Samedi 13 février à 20 h 45 sur Ligue 1+",
+        "paragraphs": [
+          "Auxerre recevra Strasbourg, Lorient accueillera Le Havre et le Paris FC affrontera Troyes. Ces trois coups d’envoi sont annoncés à la même heure française. Un déplacement à Paris pour voir Troyes doit donc être prévu le samedi soir."
+        ]
+      },
+      {
+        "heading": "Dimanche 14 février à 15 h",
+        "paragraphs": [
+          "Toulouse–Monaco est la quatrième rencontre confirmée sur Ligue 1+. C’est la seule affiche du dimanche dans cette première liste. D’autres peuvent encore la rejoindre."
+        ]
+      },
+      {
+        "heading": "Pourquoi deux dates limites différentes ?",
+        "paragraphs": [
+          "Pour la J20, la Ligue attend la programmation des barrages européens et annonce le complément au plus tard le 30 janvier. La date du 12 janvier concerne la J19, dont les horaires dépendent des huitièmes de Coupe de France. Une affiche absente du premier communiqué reste à programmer."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue 1, programmation partielle publiée le 30 décembre 2026",
+      "url": "https://ligue1.com/fr/articles/l1_article_6227-programmation-tv-j20-ligue-1-2026-2027"
+    },
+    "related": [
+      "monaco-nice-derby-2-janvier-2027",
+      "troyes-rennes-entrainement-31-decembre-2026"
+    ]
+  },
+  {
+    "slug": "barcelone-espanyol-koeman-entrainement-derby-janvier-2027",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Barça–Espanyol : qui a participé à la séance avec Koeman ?",
+    "description": "Ronald Koeman a assisté à la dernière séance de 2026 du Barça. Trois joueurs du Barça Atlètic ont travaillé avec les professionnels avant le derby du 2 janvier.",
+    "intro": "À deux jours du déplacement chez l’Espanyol, Ronald Koeman a retrouvé Hansi Flick et les joueurs du FC Barcelone le 31 décembre. L’ancien entraîneur du Barça était présent comme visiteur pour cette séance de fin d’année.",
+    "sections": [
+      {
+        "heading": "Trois renforts du Barça Atlètic",
+        "paragraphs": [
+          "Le club cite Ebrima Tunkara, Jordi Pesquer et Àlex Campos aux côtés des joueurs disponibles de l’équipe première. Cette liste renseigne sur la composition du groupe de travail. Pour connaître les joueurs retenus au RCDE Stadium le 2 janvier, il faut encore consulter la convocation du match."
+        ]
+      },
+      {
+        "heading": "La place de cette séance dans la préparation",
+        "paragraphs": [
+          "Le 31 décembre correspondait à l’avant-dernier entraînement avant le derby. Pour le 1er janvier, le Barça avait prévu une séance à midi, puis la conférence de presse de Flick à 14 h."
+        ]
+      },
+      {
+        "heading": "Deux entraîneurs à distinguer",
+        "paragraphs": [
+          "Koeman a échangé avec Flick lors de sa visite. Le rendez-vous traditionnel des entraîneurs des deux équipes, programmé le lendemain à 15 h 30, devait réunir Flick et Eder Sarabia. Les photos de ces deux moments ont donc des contextes différents."
+        ]
+      }
+    ],
+    "source": {
+      "label": "FC Barcelone, entraînement du 31 décembre 2026",
+      "url": "https://www.fcbarcelona.es/es/futbol/primer-equipo/noticias/4629700/ultimo-entrenamiento-del-ano-con-una-visita-especial"
+    },
+    "related": [
+      "alaves-espanyol-2-2-penalty-var-decembre-2026",
+      "barcelone-celta-vigo-4-1-raphinha-double-decembre-2026"
+    ]
+  },
+  {
+    "slug": "real-madrid-janvier-2027-neuf-matchs-sous-condition",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Real Madrid en janvier : pourquoi un neuvième match reste possible",
+    "description": "Le Real a huit affiches identifiées en janvier 2027. La Coupe du Roi pourrait en ajouter une entre Levante et Málaga, avant deux journées européennes.",
+    "intro": "Le calendrier de janvier du Real Madrid dépend d’un huitième de finale chez le CE Europa. Le club a identifié huit adversaires et réservé une place éventuelle pour les quarts de Coupe du Roi.",
+    "sections": [
+      {
+        "heading": "Trois rendez-vous en sept jours",
+        "paragraphs": [
+          "Le Real reçoit Getafe le 3 janvier à 16 h 15, se déplace chez le CE Europa le 6 à 21 h et retrouve le Bernabéu contre Levante le 9 à 21 h. Les horaires indiqués sont ceux de Madrid et de Paris."
+        ]
+      },
+      {
+        "heading": "La semaine qui peut changer",
+        "paragraphs": [
+          "Une qualification contre le CE Europa ajouterait un quart de finale avant le déplacement à Málaga du 16 janvier à 21 h. C’est cette condition qui porte le maximum à neuf matchs. Le CE Europa a notamment éliminé le Rayo aux tirs au but dans cette édition."
+        ]
+      },
+      {
+        "heading": "Le dernier déplacement européen se joue à Londres",
+        "paragraphs": [
+          "Le LASK est attendu à Madrid le 19 à 21 h. Après la réception du Betis annoncée pour le 23 ou le 24, le Real jouera contre le Shakhtar Donetsk à Londres le 27 à 21 h. Le programme du club prévoit ensuite le Rayo à Vallecas le 30 ou le 31."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Real Madrid, calendrier publié le 22 décembre 2026",
+      "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-en-enero-22-12-2026"
+    },
+    "related": [
+      "ce-europa-rayo-vallecano-copa-del-rey-surprises-decembre-2026",
+      "real-madrid-psv-mbappe-bellingham-cinq-victoires"
+    ]
+  },
+  {
+    "slug": "manchester-city-tottenham-3-janvier-2027-horaire-etihad",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Manchester City–Tottenham : quel horaire retenir le 3 janvier ?",
+    "description": "City retrouve l’Etihad dimanche après deux déplacements. Le club précise le créneau de Tottenham et le délai avant le déplacement à Leeds en milieu de semaine.",
+    "intro": "Manchester City annonce la réception de Tottenham le dimanche 3 janvier 2027 à 17 h 30 sur son site francophone. C’est la première rencontre de City en 2027 et son retour à domicile après deux matchs de championnat à l’extérieur.",
+    "sections": [
+      {
+        "heading": "Un changement de terrain après les fêtes",
+        "paragraphs": [
+          "Le programme de fin décembre plaçait City à Newcastle le 26 puis à Everton le 29. Pour le rendez-vous du 3 janvier, c’est bien l’Etihad Stadium qui accueille les Spurs. Le déplacement à Elland Road appartient à la journée suivante."
+        ]
+      },
+      {
+        "heading": "Combien de temps avant Leeds ?",
+        "paragraphs": [
+          "Leeds–City est annoncé mercredi 6 janvier à 21 h 15 dans le même programme. Les deux coups d’envoi sont espacés de 75 heures et 45 minutes. Il faut en retirer la durée du premier match et le déplacement pour estimer le temps réellement disponible pour récupérer."
+        ]
+      },
+      {
+        "heading": "Deux journées complètes entre les matchs",
+        "paragraphs": [
+          "Seuls le lundi 4 et le mardi 5 séparent entièrement les deux dates. Ce calendrier permet de situer les séances possibles, mais la composition retenue pour Tottenham dépendra de la feuille de match."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Manchester City, horaires des fêtes et du Nouvel An",
+      "url": "https://fr.mancity.com/news/mens/les-dates-des-matchs-de-noel-et-du-nouvel-an-confirmees-63924719"
+    },
+    "related": [
+      "manchester-city-napoli-bouaddi-cherki-novembre-2026",
+      "tottenham-arsenal-1-1-derby-nord-londres-decembre-2026"
+    ]
+  },
+  {
+    "slug": "psg-sundowns-finale-intercontinentale-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "PSG 2–0 Sundowns : comment Paris a conservé son titre mondial",
+    "description": "Ferran Torres et Quentin Ndjantou ont marqué en fin de période le 16 décembre à Al Rayyan. Retour sur les deux actions et l’arrêt de Safonov à 1–0.",
+    "intro": "Le Paris Saint-Germain a remporté sa deuxième Coupe intercontinentale de la FIFA le 16 décembre 2026. Face aux Mamelodi Sundowns, les deux buts parisiens sont venus du côté gauche, mais les deux finisseurs ont choisi des solutions opposées.",
+    "sections": [
+      {
+        "heading": "À la 44e, un ballon devant le but",
+        "paragraphs": [
+          "Après un échange avec Senny Mayulu, Nuno Mendes a centré au sol. Ferran Torres a terminé à quelques mètres du but. Le décalage sur le côté a permis à l’attaquant de conclure dans l’axe, juste avant le repos."
+        ]
+      },
+      {
+        "heading": "Le moment où les Sundowns pouvaient revenir",
+        "paragraphs": [
+          "La première confrontation officielle du PSG avec une équipe africaine est restée ouverte bien après la pause. À la 61e, Matvey Safonov a repoussé une tentative à bout portant de Thabang Matuludi. Paris ne disposait alors que d’un but d’avance."
+        ]
+      },
+      {
+        "heading": "À la 87e, Ndjantou choisit la frappe",
+        "paragraphs": [
+          "Lancé par Mika Godts, Quentin Ndjantou a débordé à gauche et trouvé le chemin du but malgré un angle fermé. Les deux entrants ont ainsi construit le deuxième but, celui qui a mis la finale à l’abri à trois minutes de la fin du temps réglementaire."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Paris Saint-Germain, finale du 16 décembre 2026",
+      "url": "https://www.psg.fr/content/compte-rendu-paris-encore-sur-le-toit-du-monde-paris-saint-germain-mamelodi-sundowns-fc-road-to-the-final-by-visit-qatar-coupe-intercontinentale-de-la-fifa-2026"
+    },
+    "related": [
+      "aston-villa-psg-1-1-ligue-champions-8-decembre-2026",
+      "lens-psg-bollaert-3-janvier-2027"
+    ]
+  },
+  {
+    "slug": "coupe-france-32es-limonest-saint-paul-en-jarez-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Coupe de France : Limonest aux tirs au but, Saint-Paul face à Troyes",
+    "description": "En 32es, Limonest a poussé Annecy aux tirs au but et Saint-Paul-en-Jarez a joué devant 9 700 personnes. Deux parcours amateurs du week-end du 19 décembre.",
+    "intro": "Le week-end des 18 au 20 décembre 2026, deux clubs amateurs d’Auvergne-Rhône-Alpes ont quitté la Coupe de France en 32es. À Limonest, tout s’est décidé après le temps réglementaire. Pour Saint-Paul-en-Jarez, le changement d’échelle se lisait déjà dans les tribunes.",
+    "sections": [
+      {
+        "heading": "Limonest a tenu Annecy en échec",
+        "paragraphs": [
+          "Le FC Limonest Dardilly Saint-Didier, en National 1, a terminé le temps réglementaire à 1–1 contre Annecy, pensionnaire de Ligue 2. Les Haut-Savoyards ont ensuite remporté la séance quatre tirs au but à deux. Pour retrouver le résultat dans une fiche, il faut conserver séparément le nul et le décompte de la séance."
+        ]
+      },
+      {
+        "heading": "Huit divisions à Geoffroy-Guichard",
+        "paragraphs": [
+          "Le FC Saint-Paul-en-Jarez, en Régional 3, affrontait Troyes, en Ligue 1. La Ligue régionale dénombre huit divisions d’écart et 9 700 spectateurs à Geoffroy-Guichard. L’ESTAC a gagné 7–0."
+        ]
+      },
+      {
+        "heading": "Ce que le tableau des 16es laisse de côté",
+        "paragraphs": [
+          "Les deux clubs disparaissent du tableau au même stade. Un seul a pourtant été battu au terme du temps réglementaire. C’est une distinction utile pour comparer les parcours amateurs sans additionner les tirs au but aux buts du match."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Ligue Auvergne-Rhône-Alpes de football, bilan des 32es de décembre",
+      "url": "https://laurafoot.fff.fr/simple/retour-sur-le-32e-de-finale-de-coupe-de-france-ca/"
+    },
+    "related": [
+      "coupe-france-entree-ligue-1-decembre-2026",
+      "endoume-lyon-martigues-8-janvier-2027"
+    ]
+  },
+  {
+    "slug": "tirage-barrages-psg-arsenal-paris-fc-juventus-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Barrages féminins : le PSG face à Arsenal, le Paris FC à la Juve",
+    "description": "Le tirage du 18 décembre a fixé deux affiches parisiennes en Ligue des champions féminine. Dates et horaires des allers à Paris et des retours à Turin et Londres.",
+    "intro": "Les deux clubs parisiens recevront à l’aller et se déplaceront au retour. Le tirage du 18 décembre 2026 a placé le Paris FC face à la Juventus et le Paris Saint-Germain face à Arsenal pour les barrages de Ligue des champions féminine.",
+    "sections": [
+      {
+        "heading": "Le Paris FC ouvre les deux semaines",
+        "paragraphs": [
+          "Le mercredi 3 février 2027 à 18 h 45, le Paris FC accueillera la Juventus. Le retour à Turin est programmé le mercredi 10 février à 21 h. Pour les supporters qui suivent les deux clubs, ce sera la première des deux réponses parisiennes dans la course aux quarts."
+        ]
+      },
+      {
+        "heading": "Le PSG joue les deux jeudis",
+        "paragraphs": [
+          "Le PSG recevra Arsenal le 4 février à 21 h avant de se déplacer à Londres le 11 février à la même heure française. Les horaires de l’UEFA sont donnés en heure d’Europe centrale, soit 20 h sur place pour la rencontre en Angleterre."
+        ]
+      },
+      {
+        "heading": "Quatre places encore en jeu",
+        "paragraphs": [
+          "Benfica–Manchester City et Roma–Real Madrid complètent les barrages. Chacune de ces quatre confrontations attribue une place en quarts. Le tirage de décembre a donc fixé les adversaires des Parisiennes sans encore leur assurer une place parmi les huit dernières équipes."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, tirage et horaires du 18 décembre 2026",
+      "url": "https://www.uefa.com/womenschampionsleague/news/02ac-2252f6d90716-7799b3fe5ed0-1000--women-s-champions-league-knockout-phase-play-offs-roma-rea/"
+    },
+    "related": [
+      "ligue-champions-feminine-top-4-top-12-2026",
+      "barrages-ligue-champions-feminine-tirage-2026-2027"
+    ]
+  },
+  {
+    "slug": "lens-lille-victoires-ligue-champions-9-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Lens et Lille en Ligue des champions : cinq buts, six points",
+    "description": "Le 9 décembre, Lens a battu Bodø/Glimt 4–0 et Lille a gagné 1–0 à Stuttgart. Ce que ces deux victoires ont changé dans les comptes des clubs du Nord.",
+    "intro": "Lens et Lille ont terminé la sixième journée de Ligue des champions sans encaisser de but. Le 9 décembre 2026, les Lensois en ont marqué quatre à domicile et les Lillois un en Allemagne. Le gain de points est identique pour les deux clubs.",
+    "sections": [
+      {
+        "heading": "À Lens, quatre buts de mieux en différence générale",
+        "paragraphs": [
+          "Le 4–0 contre Bodø/Glimt ajoute quatre unités à la différence de buts du Racing. Ce détail compte après une phase de ligue qui avait notamment vu Lens perdre 1–9 face à Côme. Sur ces deux rencontres prises isolément, le solde reste de moins quatre."
+        ]
+      },
+      {
+        "heading": "À Stuttgart, un but suffit au LOSC",
+        "paragraphs": [
+          "Lille a gagné 1–0 chez le VfB. Le LOSC avait déjà battu le Bayern 2–1 dans cette phase de ligue. Contre ces deux équipes allemandes, Lille a donc pris six points avec deux victoires par la plus petite marge."
+        ]
+      },
+      {
+        "heading": "Des comptes à tenir séparément",
+        "paragraphs": [
+          "Les six points du 9 décembre se répartissent à raison de trois par club. La différence de buts sert à départager les équipes à égalité de points. Pour juger de la qualification, il faut la recalculer sur toutes les journées et comparer les positions de chaque club."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, résultats de la phase de ligue du 9 décembre 2026",
+      "url": "https://fr.uefa.com/uefachampionsleague/news/02a8-217680c70b8d-878c5efa7b92-1000--ligue-des-champions-2026-27-tout-le-calendrier-de-la-phas/"
+    },
+    "related": [
+      "lille-bayern-2-1-course-barrages-2026",
+      "lens-bodo-glimt-decembre-2026-enjeu",
+      "ligue-champions-departage-egalite-2026"
+    ]
+  },
+  {
+    "slug": "italie-espagne-finale-mondial-u17-13-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Mondial U17 : les trois buts du premier sacre de l’Italie",
+    "description": "L’Italie a battu l’Espagne 3–1 le 13 décembre au Qatar. De l’ouverture de Landi au dernier but de Casagrande, retour sur la finale et le rôle de Perillo.",
+    "intro": "L’Italie a remporté pour la première fois la Coupe du monde masculine des moins de 17 ans. Le 13 décembre 2026 au stade Ahmad Bin Ali, l’Espagne a effacé une première avance italienne en quatre minutes. La deuxième a tenu jusqu’au bout.",
+    "sections": [
+      {
+        "heading": "Les deux équipes marquent avant la septième minute",
+        "paragraphs": [
+          "Jacopo Landi a ouvert le score dès la deuxième minute. À la sixième, Ebrima Tunkara a égalisé sur penalty. Cette succession rapide explique pourquoi le premier but de Landi et le but de la victoire reviennent à deux joueurs différents."
+        ]
+      },
+      {
+        "heading": "Le but qui fait basculer la finale",
+        "paragraphs": [
+          "Diego Perillo a redonné l’avantage à l’Italie à la 40e minute. Les Italiens ont atteint la pause à 2–1. La FIFA a désigné Perillo joueur du match, une distinction propre à la finale."
+        ]
+      },
+      {
+        "heading": "Quarante-huit minutes entre les deux derniers buts",
+        "paragraphs": [
+          "Tommaso Casagrande a marqué à la 88e. Pendant l’essentiel de la seconde période, une seule réalisation espagnole aurait donc suffi à remettre les équipes à égalité. Le 3–1 final date des dernières minutes."
+        ]
+      }
+    ],
+    "source": {
+      "label": "FIFA, finale du Mondial U17 du 13 décembre 2026",
+      "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title"
+    },
+    "related": [
+      "barcelone-espanyol-koeman-entrainement-derby-janvier-2027",
+      "gambardella-fc-bondues-losc-tirage-novembre-2026"
+    ]
+  },
+  {
+    "slug": "rennes-walid-regragui-nomination-14-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Rennes : le parcours de Walid Regragui avant sa nomination",
+    "description": "Nommé entraîneur général le 14 décembre, Walid Regragui arrive à Rennes après quatre ans avec le Maroc. Ses repères en club et son lien avec Aït Boudlal.",
+    "intro": "Le Stade Rennais a officialisé le 14 décembre 2026 la nomination de Walid Regragui comme entraîneur général. Son parcours avant la sélection marocaine permet de situer sa dernière expérience à la tête d’un club.",
+    "sections": [
+      {
+        "heading": "Du FUS Rabat au doublé du Wydad",
+        "paragraphs": [
+          "Regragui a remporté la Coupe du Maroc en 2014 puis le championnat en 2016 avec le FUS Rabat. Après un titre au Qatar avec Al-Duhail en 2020, il a conduit le Wydad Casablanca au championnat du Maroc et à la Ligue des champions de la CAF en 2022."
+        ]
+      },
+      {
+        "heading": "La quatrième place du Maroc au Qatar",
+        "paragraphs": [
+          "Devenu sélectionneur en août 2022, il a mené le Maroc jusqu’à la quatrième place de la Coupe du monde la même année. Le bilan publié par Rennes couvre 49 rencontres de sélection sur quatre ans, dont cinq défaites. Le rythme des rassemblements internationaux diffère de celui des semaines de championnat à Rennes."
+        ]
+      },
+      {
+        "heading": "Un joueur déjà connu en sélection",
+        "paragraphs": [
+          "Le communiqué rennais relève un lien précis avec Abdelhamid Aït Boudlal. Le défenseur a débuté en sélection sous les ordres de Regragui contre l’Ouganda le 18 novembre 2025. Cette première expérience commune précède de plus d’un an la nomination à Rennes."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Stade Rennais, nomination du 14 décembre 2026",
+      "url": "https://www.staderennais.com/actualites/club/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc"
+    },
+    "related": [
+      "franck-haise-rennes-interim-tambouret-novembre-2026",
+      "troyes-rennes-entrainement-31-decembre-2026"
+    ]
+  },
+  {
+    "slug": "brighton-monaco-double-edan-diop-10-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Brighton 2–2 Monaco : les 86 secondes d’Edan Diop",
+    "description": "Mené de deux buts à Brighton, Monaco a conservé la tête de la Ligue Conférence grâce à un doublé d’Edan Diop. Bilan après la cinquième journée du 10 décembre.",
+    "intro": "Le 10 décembre 2026, Edan Diop a inscrit deux buts en une minute et vingt-six secondes à Brighton. Monaco a ramené un nul 2–2 de ce déplacement et conservé la première place de la phase de ligue à une journée de la fin.",
+    "sections": [
+      {
+        "heading": "Deux buts, un point récupéré",
+        "paragraphs": [
+          "À 2–0 pour Brighton, une première réalisation monégasque réduisait seulement le retard. La seconde a permis à Monaco de passer de zéro à un point sur cette rencontre. Les 86 secondes mesurent l’intervalle entre les deux buts de Diop, pas le temps total passé à courir après le score."
+        ]
+      },
+      {
+        "heading": "Le premier nul après quatre victoires",
+        "paragraphs": [
+          "Avant Brighton, Monaco avait remporté ses quatre premières rencontres, notamment sur le terrain des Hearts. Les douze points de cette série, ajoutés au nul anglais, portent le bilan à treize points sur quinze après cinq journées."
+        ]
+      },
+      {
+        "heading": "À quelle date Monaco était-il premier ?",
+        "paragraphs": [
+          "Le classement évoqué par le club est celui du 10 décembre. Il restait encore une sixième journée à jouer. Pour retrouver la position de Monaco à son retour de Brighton, il faut donc consulter le tableau à cette date et non le classement final."
+        ]
+      }
+    ],
+    "source": {
+      "label": "AS Monaco, compte rendu du 10 décembre 2026",
+      "url": "https://www.asmonaco.com/fr/news/avec-caractere-las-monaco-arrache-le-nul-a-brighton-et-conserve-son-fauteuil-de-leader-en-ligue-conference"
+    },
+    "related": [
+      "brighton-monaco-conference-league-decembre-2026",
+      "hearts-monaco-balogun-double-ligue-conference-novembre-2026"
+    ]
+  },
+  {
+    "slug": "ligue-europa-rennes-lyon-marseille-10-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Ligue Europa : Rennes, Lyon et Marseille prennent cinq points",
+    "description": "Rennes a dominé le Dinamo Zagreb, Lyon a partagé les points avec l’Union SG et Marseille avec le Celta. Les résultats français du 10 décembre en Ligue Europa.",
+    "intro": "Une victoire et deux nuls ont rapporté cinq points aux trois clubs français le 10 décembre 2026. Rennes est le seul à avoir gagné lors de cette sixième journée, même si Lyon a marqué autant de buts que les Rennais.",
+    "sections": [
+      {
+        "heading": "Rennes 2–1 Dinamo Zagreb, Lyon 2–2 Union SG",
+        "paragraphs": [
+          "Rennes a inscrit deux buts pour un seul concédé au Dinamo. À Lyon, les deux réalisations de l’OL ont été compensées par celles de l’Union Saint-Gilloise. Entre les deux équipes françaises, un but encaissé de différence se traduit ici par deux points d’écart sur la journée."
+        ]
+      },
+      {
+        "heading": "Marseille 1–1 Celta",
+        "paragraphs": [
+          "À Marseille, le partage des points a laissé la différence de buts de l’OM inchangée. Même effet pour Lyon malgré deux buts supplémentaires au total dans son match. Les deux clubs ont chacun ajouté un point à leur propre classement."
+        ]
+      },
+      {
+        "heading": "Le bilan collectif et ses limites",
+        "paragraphs": [
+          "À eux trois, les clubs français ont marqué cinq buts et en ont concédé quatre. Leur seule différence positive vient de Rennes. Le total de cinq points sur neuf décrit les trois rencontres, sans permettre de situer chaque équipe par rapport aux places qualificatives."
+        ]
+      }
+    ],
+    "source": {
+      "label": "UEFA, sixième journée de Ligue Europa du 10 décembre 2026",
+      "url": "https://fr.uefa.com/uefaeuropaleague/news/02ac-2246c2edcdbc-e76e966608f5-1000--ligue-europa-journee-6-milan-imperial-face-a-sunderland-benf/"
+    },
+    "related": [
+      "rennes-dinamo-zagreb-ligue-europa-decembre-2026",
+      "marseille-levski-sofia-1-0-deux-victoires-ligue-europa",
+      "lyon-lillestrom-0-0-bilan-novembre-ligue-europa"
+    ]
+  },
+  {
+    "slug": "vancouver-new-england-finale-mls-cup-18-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "MLS Cup : Vancouver sacré pour la première fois grâce à Laborda",
+    "description": "Les Whitecaps ont battu New England 1–0 le 18 décembre à BC Place. Un défenseur remplaçant a décidé de la finale devant 54 620 spectateurs.",
+    "intro": "Le premier titre de Vancouver en MLS Cup tient à un but de Mathías Laborda à la 62e minute. Les Whitecaps ont dominé le New England Revolution 1–0 à domicile le 18 décembre 2026.",
+    "sections": [
+      {
+        "heading": "Un défenseur venu du banc",
+        "paragraphs": [
+          "Entré en jeu en cours de rencontre, Laborda est devenu le quatrième remplaçant de l’histoire de la MLS Cup à inscrire le but de la victoire en finale. La ligue lui a également attribué le trophée de meilleur joueur du match."
+        ]
+      },
+      {
+        "heading": "Le record de BC Place, à quelle échelle ?",
+        "paragraphs": [
+          "Les 54 620 spectateurs représentent la plus forte affluence à domicile des Whitecaps depuis leur entrée en MLS. À l’échelle de toutes les finales de MLS Cup, la ligue situe cette assistance au cinquième rang. Les deux chiffres renvoient donc à deux séries historiques différentes."
+        ]
+      },
+      {
+        "heading": "Une première pour Vancouver",
+        "paragraphs": [
+          "Cette victoire apporte au club son premier trophée Philip F. Anschutz, qui récompense le vainqueur de la MLS Cup. Pour retrouver le match décisif dans le calendrier nord-américain, il faut consulter la finale des séries éliminatoires du 18 décembre."
+        ]
+      }
+    ],
+    "source": {
+      "label": "Major League Soccer, bilan de la finale du 18 décembre 2026",
+      "url": "https://www.mlssoccer.com/news/vancouver-whitecaps-fc-win-2026-mls-cup-presented-by-audi"
+    },
+    "related": [
+      "psg-sundowns-finale-intercontinentale-decembre-2026",
+      "italie-espagne-finale-mondial-u17-13-decembre-2026"
+    ]
+  },
+  {
+    "slug": "mondial-feminin-2027-france-groupe-f-tirage-decembre-2026",
+    "topic": "competitions",
+    "publishedAt": "2027-01-01",
+    "title": "Mondial féminin 2027 : les trois adversaires de la France",
+    "description": "Le tirage du 11 décembre à Rio a placé les Bleues dans le groupe F avec l’Islande, le Cameroun et la Jamaïque. Ce que le tableau indique pour la France.",
+    "intro": "La France connaît ses trois adversaires de la phase de groupes de la Coupe du monde féminine 2027 au Brésil. Le tirage du 11 décembre 2026 a réuni dans le groupe F les Bleues, l’Islande, le Cameroun et la Jamaïque.",
+    "sections": [
+      {
+        "heading": "Deux sélections européennes dans le groupe F",
+        "paragraphs": [
+          "La France et l’Islande représentent l’UEFA dans cette poule. Le Cameroun est issu de la zone africaine et la Jamaïque de la Concacaf. Les quatre sélections appartiennent ainsi à trois confédérations différentes."
+        ]
+      },
+      {
+        "heading": "Pourquoi le Maroc ne figure pas dans le groupe des Bleues",
+        "paragraphs": [
+          "La France a rencontré le Maroc à Sochaux en décembre. Le tirage a placé les Marocaines dans le groupe B, aux côtés de l’Angleterre, de la Colombie et du Danemark. Le dernier face-à-face de décembre relève donc d’un autre calendrier que les trois rencontres de poule au Brésil."
+        ]
+      },
+      {
+        "heading": "Comment lire le tableau du tirage",
+        "paragraphs": [
+          "Les quatre noms de la ligne F correspondent à quatre équipes déjà identifiées. À l’inverse, le tableau initial du groupe A laissait encore une place entre l’Autriche et le Salvador. Pour la France, aucun barrage supplémentaire ne devait départager deux adversaires possibles dans cette liste."
+        ]
+      }
+    ],
+    "source": {
+      "label": "FIFA, tirage du 11 décembre 2026 à Rio de Janeiro",
+      "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/final-draw-results-group-stage"
+    },
+    "related": [
+      "france-maroc-feminines-sochaux-decembre-2026",
+      "france-feminine-maroc-4-0-joseph-double-decembre-2026"
     ]
   }
 ]
