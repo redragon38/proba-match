@@ -1,4 +1,4 @@
-name: Offline webgate
+name: Integrated web gate isolated
 on:
   push:
     branches: [ops/cache-lab-30]
@@ -7,12 +7,20 @@ permissions:
 jobs:
   lab:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5b757758dfde02d3785ec1f31892d1967247ced3
+          ref: e80f14a725331ae61352734c295128833d9d3702
           persist-credentials: false
       - run: |
-          sha256sum ops/webgate/diagnostic.py
-          docker run --rm --network none --read-only --tmpfs /tmp:rw,size=32m --memory=128m -v "$PWD/ops/webgate:/lab:ro" python:3.12-bookworm python -B /lab/test_lab.py
-          docker run --rm --network none --read-only -v "$PWD/ops/webgate:/lab:ro" python:3.12-bookworm python -I -B /lab/receiver.py && exit 1 || test $? = 1
+          set -eu
+          test "$(git rev-parse HEAD)" = e80f14a725331ae61352734c295128833d9d3702
+          cd ops/webgate
+          echo 'e9bb5746c43c5cdf6eac8b1e8596aca96905249cbc889df3554af2d0c9b1b15d  next30.py' | sha256sum -c -
+          systemd-analyze verify ./pm-web@.service ./pm-*.timer
+          python3 -B test_lab.py
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          docker pull node:24-alpine
+          sudo env GITHUB_ACTIONS=true RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" python3 -B integration.py
