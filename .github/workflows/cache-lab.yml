@@ -11,11 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e80f14a725331ae61352734c295128833d9d3702
+          ref: 4d99fc2c0fd395af798803be1abfd8d109f9579a
           persist-credentials: false
       - run: |
           set -eu
-          test "$(git rev-parse HEAD)" = e80f14a725331ae61352734c295128833d9d3702
+          test "$(git rev-parse HEAD)" = 4d99fc2c0fd395af798803be1abfd8d109f9579a
           cd ops/webgate
           echo 'e9bb5746c43c5cdf6eac8b1e8596aca96905249cbc889df3554af2d0c9b1b15d  next30.py' | sha256sum -c -
           systemd-analyze verify ./pm-web@.service ./pm-*.timer
