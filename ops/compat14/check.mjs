@@ -14,10 +14,11 @@ const res = await fetch(base + '/api/live?ids=123');
 assert.equal(res.status, 200);
 const { matches } = await res.json();
 assert.equal(matches.length, 1);
-const expected = reader === 'new' && producer === 'old' ? null : 1;
+const expected = producer === 'old' ? null : 1;
 assert.equal(matches[0].homeScore, expected);
 if (expected === null) assert.equal(matches[0].liveUnconfirmed, true);
 for (const path of [
+  '/', '/matchs',
   '/match/123',
   '/competition/test-league-61',
   '/bilan-predictions',
@@ -26,9 +27,10 @@ for (const path of [
   const r = await fetch(base + path);
   assert.equal(r.status, 200, path);
   const text = await r.text();
+  console.log('BYTES', producer, reader, path, Buffer.byteLength(text));
   if (path === '/sitemap.xml') {
     const n = (text.match(/<loc>[^<]*\/guides-football\//g) || []).length;
-    assert.equal(n, reader === 'new' ? 181 : 161);
+    assert.equal(n, 181);
   } else {
     assert.match(text, /<h1[ >]/);
     if (reader === 'new' && path.startsWith('/competition/'))
