@@ -1,4 +1,5 @@
 import { checkRoom } from './recovery';
+import { assertFixture, fixtureFields } from './fixture-integrity';
 import { db } from '@/database/client';
 import { log } from '@/lib/logger';
 import { slugify } from '@/lib/format';
@@ -32,7 +33,7 @@ export function openScopes(history = false) {
 }
 /** Preserve confirmed secondary fields; a static source must never demote live data. */
 export function mergeOpenMatch(previous: Match | undefined, incoming: Match): Match {
-  if (!previous) return incoming;
+  if (!previous) return { ...incoming, ...fixtureFields(previous, incoming) };
   const confirmed =
     previous.status === 'live' ||
     (previous.status === 'finished' && previous.source === 'api-football');
@@ -41,6 +42,7 @@ export function mergeOpenMatch(previous: Match | undefined, incoming: Match): Ma
     ...incoming,
     ...(confirmed
       ? {
+          updatedAt: previous.updatedAt,
           kickoff: previous.kickoff,
           kickoffKnown: previous.kickoffKnown,
           status: previous.status,
@@ -57,7 +59,14 @@ export function mergeOpenMatch(previous: Match | undefined, incoming: Match): Ma
     statistics: previous.statistics,
     performances: previous.performances,
     detailsUpdatedAt: previous.detailsUpdatedAt,
-    provenance: { schedule: 'openfootball', details: previous.provenance?.details },
+    ...fixtureFields(
+      previous,
+      {
+        ...incoming,
+        provenance: { schedule: 'openfootball', details: previous.provenance?.details },
+      },
+      confirmed,
+    ),
   };
 }
 export async function syncOpenFootball(
@@ -180,6 +189,7 @@ export async function syncOpenFootball(
           );
         }
         const matches: Match[] = [];
+        const seenFixtures = new Set<string>();
         const knownMatchIds = new Map(
           (
             await db.footballIdentity.findMany({
@@ -271,6 +281,7 @@ export async function syncOpenFootball(
             )
               resultsChanged++;
           }
+          assertFixture(previous, merged, seenFixtures);
           matches.push(merged);
         }
         if (newMatchIdentities.length)

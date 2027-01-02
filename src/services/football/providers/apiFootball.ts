@@ -166,6 +166,7 @@ export function mapFixture(input: unknown, now = new Date()): FixtureBatch {
     awayId: teams[1].id,
     competitionId: competition.id,
     kickoff: f.fixture.date,
+    kickoffKnown: short !== 'TBD',
     status,
     season: f.league.season,
     resultPeriod:

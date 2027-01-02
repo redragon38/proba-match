@@ -29,6 +29,11 @@ export interface Match {
   season?: number;
   kickoffKnown?: boolean;
   sourceDate?: string;
+  liveObservedAt?: string;
+  liveUnconfirmed?: boolean;
+  fixtureEvidence?: Partial<
+    Record<'kickoff' | 'venue' | 'referee', { source: FootballSource; observedAt: string }>
+  >;
   provenance?: { schedule: FootballSource; details?: FootballSource };
   performances?: MatchPlayerPerformance[];
   phase?: 'halftime' | 'playing';
