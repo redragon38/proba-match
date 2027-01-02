@@ -3,28 +3,16 @@ set -euo pipefail
 test "${RUNNER_ENVIRONMENT:-}" = github-hosted
 test "${GITHUB_ACTIONS:-}" = true
 base=736f897961b6f2451932c9e5dd0575e3a7446d67
-prior=559ff478b1a9c227a01120800f688f339a3ad36a
+prior=de6238209628a9a93d293483fdbe6069dcfed3ce
 old=db7a9aa370ebe450ae8e0395ad15d0635b9aca58
-worker=7ff67428e1d17be02cf44af39322b6743cd6ff55
-parent=8fbd9d22ae555949895acf2400346b13d275accd
-git fetch --depth=1 https://github.com/redragon38/proba-match.git "$base" "$prior" "$old" "$worker" "$parent"
+worker=4087bcb0ce50b11f0c821b25fddca17c9947bf78
+git fetch --depth=1 https://github.com/redragon38/proba-match.git "$base" "$prior" "$old" "$worker"
 for ref in "$base" "$prior" "$old" "$worker";do
  git diff --exit-code "$ref" HEAD -- prisma package-lock.json >/dev/null
 done
 git diff --exit-code "$base" HEAD -- public Dockerfile ops/server-supervisor.mjs
 tmp=$(mktemp -d)
 for ref in "$base" "$prior" "$old" "$worker";do git worktree add --detach "$tmp/$ref" "$ref";done
-# Apply only fixture changes to an ephemeral worker tree. Preserve recovery guards.
-files=(src/services/football/{openfootball-sync,espn-sync,secondary,fixture-integrity,fotmob-live-sync,providers/apiFootball}.ts src/types/football.ts tests/fixture-integrity.test.ts)
-for path in "${files[@]}"; do git show HEAD:"$path" > "$tmp/$worker/$path";done
-git diff "$parent" "$worker" -- src/services/football/{espn-sync,openfootball-sync}.ts | sed '/^@@ -1,3 +1,4 @@/,+4d' > "$tmp/recovery.diff"
-(
- cd "$tmp/$worker"
- git apply "$tmp/recovery.diff"
- sed -i "1iimport { checkRoom } from './recovery';" src/services/football/{espn-sync,openfootball-sync}.ts
- git add src tests
- test "$(git write-tree)" = deb46cea493b64d2091bdbe9ec4baddef87e6d93
-)
 docker build --target runner -t lab:base "$tmp/$base"
 docker build --target runner -t lab:prior "$tmp/$prior"
 docker build --target runner -t lab:new .
