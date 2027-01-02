@@ -36,7 +36,12 @@ export function CompetitionProfile({
     source: data,
     seasonFallback,
     seasonInferredCount,
+    observed: o,
   } = view;
+  const stamp = (value: number | null) =>
+    value
+      ? new Date(value).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) + ' (Paris)'
+      : 'non datée';
   function setMode(value: string) {
     const query = new URLSearchParams(params.toString());
     query.set('statut', value);
@@ -145,6 +150,29 @@ export function CompetitionProfile({
         />
       </div>
       <p className="data-note">{view.coverage.note}</p>
+      <details className="card padded">
+        <summary>Couverture des données de la saison</summary>
+        <p>
+          {o.listed} fiches de saison explicite. Ce total ne mesure pas la taille officielle du
+          calendrier. {o.undatedSeason} fiche(s) sans saison écartée(s) de ce décompte.
+        </p>
+        <p>
+          Scores valides parmi les fiches terminées : {o.final} sur {o.final + o.missing}. À venir :{' '}
+          {o.future}. En direct : {o.live}. En attente ou horaire incertain : {o.pending}. Reports,
+          annulations ou abandons : {o.other}.
+        </p>
+        <p>
+          Sur les {o.listed} fiches, stade renseigné : {o.venue} (dont {o.stampedVenue} datées),
+          arbitre : {o.referee} (dont {o.stampedReferee} datées).
+        </p>
+        <p>
+          Sources des fiches et métadonnées : {o.sources.join(', ') || 'non renseignées'}. Dernière
+          réception connue d’un résultat : {stamp(o.lastResult)}. Dernière observation du stade ou
+          de l’arbitre : {stamp(o.lastMetadata)}. Ces dates ne valent pas pour toutes les
+          rencontres.
+        </p>
+        <Link href="/bilan-predictions">Archives évaluées par compétition</Link>
+      </details>
       <StandingTable hideRank={view.coverage.blocked} rows={table} teams={teams} />
       <p className="data-note">
         {data.source === 'demo'

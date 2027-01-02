@@ -62,6 +62,9 @@ it('only evaluates observed, linked, timely archives with matching identity and 
     now,
   );
   expect(report.rows).toHaveLength(1);
+  expect(report.groups).toMatchObject([
+    { season: 2026, initial: 7, evaluated: 1, latest: Date.parse(m.kickoff) },
+  ]);
   expect(report.counts).toEqual({
     total: 7,
     reconstructed: 1,

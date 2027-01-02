@@ -64,7 +64,30 @@ export function reconcileArchives(data: Dataset, records: ArchiveRow[], now = Da
     unconfirmed: 0,
     unlinked: 0,
   };
+  const groups = new Map<
+    string,
+    {
+      competition: string;
+      season: number;
+      initial: number;
+      evaluated: number;
+      latest: number | null;
+    }
+  >();
+  const names = new Map((data.competitions ?? []).map((c) => [c.id, c.name]));
   for (const r of records) {
+    const key = JSON.stringify([r.current.competitionId, r.current.season]);
+    const group = groups.get(key) ?? {
+      competition: names.get(r.current.competitionId) ?? 'Compétition non identifiée',
+      season: r.current.season!,
+      initial: 0,
+      evaluated: 0,
+      latest: null,
+    };
+    groups.set(key, group);
+    group.initial++;
+    const at = r.createdAt.getTime();
+    if (at > 0 && at <= now) group.latest = Math.max(group.latest ?? 0, at);
     const p = r.prediction,
       t = r.target,
       m = index.get(r.matchId);
@@ -142,6 +165,7 @@ export function reconcileArchives(data: Dataset, records: ArchiveRow[], now = Da
       counts.missingEvidence++;
       continue;
     }
+    group.evaluated++;
     rows.push({
       prediction: p,
       homeScore: result.homeScore!,
@@ -150,7 +174,7 @@ export function reconcileArchives(data: Dataset, records: ArchiveRow[], now = Da
       kickoff: m.kickoff,
     });
   }
-  return { state: 'available' as const, rows, counts };
+  return { state: 'available' as const, rows, counts, groups: [...groups.values()] };
 }
 export async function archiveReport(data: Dataset, read = readInitial) {
   if (!process.env.DATABASE_URL) return { state: 'unconfigured' as const };

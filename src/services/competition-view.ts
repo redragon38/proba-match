@@ -1,3 +1,4 @@
+import { observedCoverage } from './competition-coverage';
 import { tableCoverage } from '@/services/table-coverage';
 import { validResult } from '@/prediction-engine/availability';
 import type { Competition, Dataset, Match } from '@/types/football';
@@ -75,6 +76,7 @@ export function competitionView(
         : null,
     },
     current,
+    observed: observedCoverage(matches, season),
     coverage: tableCoverage(data, competition, season, Date.now(), matches),
     table,
     passers: rank('assists', 5),
