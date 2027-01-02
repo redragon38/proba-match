@@ -80,6 +80,20 @@ function revisionOf(match: Match, observedAt: string): ResultRevision {
   };
 }
 
+// PostgreSQL JSONB does not preserve object key order. Compare JSON values
+// without rewriting the stored observation or dropping unknown fields.
+function comparableJson(value: unknown) {
+  return JSON.stringify(value, (_, item) =>
+    item && typeof item === 'object' && !Array.isArray(item)
+      ? Object.fromEntries(
+          Object.keys(item)
+            .sort()
+            .map((key) => [key, item[key]]),
+        )
+      : item,
+  );
+}
+
 /** Timestamp the current score revision when this application ingests it. */
 export function observeResult(
   match: Match,
@@ -92,7 +106,7 @@ export function observeResult(
     revisions.push(revisionOf(previous, previous.resultObservedAt));
   const latest = revisions.at(-1);
   const next = revisionOf(match, observedAt);
-  const comparable = (r: ResultRevision) => JSON.stringify({ ...r, observedAt: undefined });
+  const comparable = (r: ResultRevision) => comparableJson({ ...r, observedAt: undefined });
   if ((!latest && validResult(match)) || (latest && comparable(latest) !== comparable(next)))
     revisions.push(next);
   if (!validResult(match))
@@ -106,7 +120,7 @@ export function observeResult(
     previous.awayId === match.awayId &&
     previous.kickoff === match.kickoff &&
     previous.resultPeriod === match.resultPeriod &&
-    JSON.stringify(previous.scoreBreakdown) === JSON.stringify(match.scoreBreakdown);
+    comparableJson(previous.scoreBreakdown) === comparableJson(match.scoreBreakdown);
   return {
     ...match,
     resultObservedAt: same && previous.resultObservedAt ? previous.resultObservedAt : observedAt,

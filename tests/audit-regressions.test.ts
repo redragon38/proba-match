@@ -60,6 +60,38 @@ describe('Audit: regulation and point-in-time observations', () => {
     expect(resultAvailable(revised, '2026-01-02T12:00:00Z')).toBe(true);
     expect(resultAt(revised, '2026-01-04T12:00:00Z')).toMatchObject({ homeScore: 0, awayScore: 1 });
   });
+  it('treats a JSONB key permutation as the same observation and retains actual corrections', () => {
+    const first = observeResult(
+      {
+        ...base,
+        scoreBreakdown: { fulltime: { home: 1, away: 0 }, halftime: { home: 0, away: 0 } },
+      },
+      undefined,
+      '2026-01-01T15:00:00Z',
+    );
+    const stored: typeof first = JSON.parse(
+      JSON.stringify(first, (_, v) =>
+        v && typeof v === 'object' && !Array.isArray(v)
+          ? Object.fromEntries(Object.entries(v).reverse())
+          : v,
+      ),
+    );
+    const retry = observeResult(first, stored, '2026-01-03T12:00:00Z');
+    expect(retry.resultRevisions).toEqual(stored.resultRevisions);
+    expect(retry.resultObservedAt).toBe(first.resultObservedAt);
+    for (const change of [
+      { neutralVenue: true },
+      { source: 'espn' as const },
+      { awayId: 'other' },
+      { scoreBreakdown: { ...first.scoreBreakdown, halftime: { home: 1, away: 0 } } },
+      { resultPeriod: 'extra-time' as const },
+      { kickoff: '2026-01-01T11:00:00Z' },
+    ]) {
+      const corrected = observeResult({ ...retry, ...change }, retry, '2026-01-04T12:00:00Z');
+      expect(corrected.resultRevisions).toHaveLength(2);
+      expect(corrected.resultRevisions?.[0]).toEqual(stored.resultRevisions?.[0]);
+    }
+  });
   it('a withdrawal does not revive an older final and retries do not add duplicate observations', () => {
     const first = observeResult(base, undefined, '2026-01-01T15:00:00Z');
     const retry = observeResult(first, first, '2026-01-02T12:00:00Z');
