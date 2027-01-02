@@ -153,6 +153,12 @@ export function Dashboard({
       .filter((m) => isUpcoming(m))
       .sort((a, b) => a.kickoff.localeCompare(b.kickoff))
       .slice(0, 4);
+  const nextFixture = full
+    ? undefined
+    : upcoming.find((match) => {
+        const current = live.matches.find((row) => row.id === match.id) ?? match;
+        return current.kickoffKnown !== false && isUpcoming(current);
+      });
   const tabs = [
     { id: 'all', label: 'Tous les matchs' },
     { id: 'live', label: 'En direct' },
@@ -174,7 +180,7 @@ export function Dashboard({
           </div>
         </div>
       ) : (
-        <HomeHeading />
+        <HomeHeading fixture={nextFixture} teams={data.teams} />
       )}
       {!full && <SourceBanner data={data} />}
       <div className="match-section-heading">
@@ -259,7 +265,6 @@ export function Dashboard({
         <section className="live-strip" aria-label="Rencontres en direct">
           <SectionTitle
             title="En direct"
-            eyebrow="LE MATCH SE JOUE MAINTENANT"
             href="/live"
             action="Tout le direct"
           />
@@ -293,6 +298,13 @@ export function Dashboard({
       <div className="dashboard-grid" id={full ? undefined : 'analyses'}>
         <div className="dashboard-main" aria-busy={pending}>
           {pending && <p role="status">Chargement des matchs…</p>}
+          <noscript>
+            <nav className="fallback-links" aria-label="Accès aux rencontres">
+              <Link prefetch={false} href="/matchs">Calendrier</Link>
+              <Link prefetch={false} href="/live">Direct</Link>
+              <Link prefetch={false} href="/competitions">Compétitions</Link>
+            </nav>
+          </noscript>
           <div className="match-filters" role="group" aria-label="Filtrer les matchs">
             {tabs.map((t) => (
               <button

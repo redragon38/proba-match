@@ -20,6 +20,7 @@ import './match-insights.css';
 import './reading.css';
 import './mobile.css';
 import './editorial-design.css';
+import './scoreboard.css';
 
 export const dynamic = 'force-dynamic';
 
