@@ -23,7 +23,14 @@ report(){
  done
 }
 trap report EXIT
-for role in old candidate; do
+allocator=()
+roles=(old candidate)
+case "$LAB_ALLOCATOR" in
+ default) ;;
+ bounded) allocator=(-e MALLOC_ARENA_MAX=2); roles=(candidate) ;;
+ *) exit 2 ;;
+esac
+for role in "${roles[@]}"; do
  ref=${!role}
  git worktree add --detach "$tmp/$role" "$ref"
  docker build -t lab:"$role" -f "$tmp/$role/Dockerfile.worker" "$tmp/$role"
@@ -36,9 +43,9 @@ for role in old candidate; do
  docker run --rm "${common[@]}" lab:driver npm run db:migrate
  docker run --rm "${common[@]}" --memory=1536m lab:driver node --conditions=react-server --import tsx ops/combined/seed.mjs
  common+=(-v "$PWD/ops/combined:/lab:ro")
- docker run -d --name "$role" "${common[@]}" --memory=2g --memory-swap=2g --cpus=2 -e PORT=4176 -e CRON_SECRET -e FOOTBALL_API_KEY -e 'NODE_OPTIONS=--import=/lab/mock.mjs --import=/lab/meter.mjs' lab:"$role"
+ docker run -d --name "$role" "${common[@]}" "${allocator[@]}" --memory=2g --memory-swap=2g --cpus=2 -e PORT=4176 -e CRON_SECRET -e FOOTBALL_API_KEY -e 'NODE_OPTIONS=--import=/lab/mock.mjs --import=/lab/meter.mjs' lab:"$role"
  if [[ $role == candidate ]];then
-  docker run -d --name reader "${common[@]}" --memory=1536m --memory-swap=1536m --cpus=2 -e PORT=4197 -e NODE_OPTIONS=--import=/lab/meter.mjs lab:web
+  docker run -d --name reader "${common[@]}" --memory=1536m --memory-swap=1536m --cpus=2 -e PORT=3000 -e NODE_OPTIONS=--import=/lab/meter.mjs lab:web
  fi
  sleep 3
  timeout 780 docker run --rm "${common[@]}" --memory=768m -e CRON_SECRET lab:driver node ops/combined/cycle.mjs "$role"

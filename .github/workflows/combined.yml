@@ -14,6 +14,10 @@ jobs:
           persist-credentials: false
       - run: bash ops/compat14/run.sh
   combined:
+    strategy:
+      fail-fast: false
+      matrix:
+        allocator: [default, bounded]
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
@@ -21,3 +25,5 @@ jobs:
         with:
           persist-credentials: false
       - run: bash ops/combined/run.sh
+        env:
+          LAB_ALLOCATOR: ${{ matrix.allocator }}

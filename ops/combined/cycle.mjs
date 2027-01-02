@@ -8,7 +8,7 @@ assert.equal(url.pathname, '/proba_match_ci_matrix');
 const baseline = process.argv[2] === 'old';
 const db = new PrismaClient();
 const worker = 'http://127.0.0.1:4176/api/cron/';
-const web = 'http://127.0.0.1:4197';
+const web = 'http://127.0.0.1:3000';
 async function job(path) {
   const start = Date.now();
   const res = await fetch(worker + path, {
