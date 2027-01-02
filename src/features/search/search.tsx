@@ -92,6 +92,9 @@ export function SearchPage({
         {favorites ? 'VOTRE FOOTBALL, AU MÊME ENDROIT' : 'UNE ÉQUIPE, UN JOUEUR, UNE RENCONTRE'}
       </span>
       <h1>{favorites ? 'Mes favoris' : 'Rechercher une équipe, un joueur ou un match'}</h1>
+      {favorites && (
+        <p className="data-note">Vos favoris sont enregistrés dans ce navigateur uniquement, sans compte.</p>
+      )}
       <div className="global-search card">
         <SearchIcon size={21} />
         <label className="sr-only" htmlFor="global-search">

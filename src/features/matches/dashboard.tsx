@@ -56,12 +56,14 @@ export function Dashboard({
     else next.set('page', String(n));
     return '/matchs' + (next.size ? '?' + next.toString() : '');
   };
-  const status = params.get('statut') ?? initialStatus;
+  const status = params.get('statut') || initialStatus;
   const country = params.get('pays') ?? 'all';
   const competition = params.get('competition') ?? 'all';
   function changeFilters(changes: Record<string, string>) {
     const next = new URLSearchParams(params.toString());
     next.delete('page');
+    if (changes.statut) next.delete('status');
+    if (!next.get('date')) next.delete('date');
     next.set('timezone', zone);
     for (const [key, value] of Object.entries(changes)) {
       if (value === 'all') next.delete(key);
@@ -76,7 +78,13 @@ export function Dashboard({
     }
     changeFilters({ statut: value });
   };
-  const setCountry = (value: string) => changeFilters({ pays: value });
+  const setCountry = (value: string) => {
+    const compatible = data.competitions.some((c) => c.id === competition && c.country === value);
+    changeFilters({
+      pays: value,
+      competition: value === 'all' || compatible ? competition : 'all',
+    });
+  };
   const setCompetition = (value: string) => changeFilters({ competition: value });
   const [filters, setFilters] = useState(false);
   const { values } = useFavorites();
@@ -167,7 +175,7 @@ export function Dashboard({
     { id: 'favorites', label: 'Favoris' },
   ];
   return (
-    <div className="page">
+    <div className="page fixtures-board">
       {full && <SourceBanner data={data} />}
       {full ? (
         <div className="page-heading">
@@ -186,7 +194,7 @@ export function Dashboard({
       <div className="match-section-heading">
         <div>
           <h2>
-            {full && !params.has('date')
+            {full && !params.get('date')
               ? 'Le calendrier et les résultats'
               : automaticDate && activeDate !== today
                 ? activeDate < today
@@ -204,10 +212,21 @@ export function Dashboard({
             compétitions
           </span>
         </div>
+        {params.get('date') && (
+          <time className="chosen-date" dateTime={activeDate}>
+            {new Date(activeDate + 'T12:00:00Z').toLocaleDateString('fr-FR', {
+              weekday: 'short',
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            })}
+          </time>
+        )}
         <div className="date-controls">
           {full && (
             <button
-              aria-pressed={!params.has('date')}
+              aria-pressed={!params.get('date')}
               onClick={() => changeFilters({ date: 'all' })}
             >
               Toutes les dates
@@ -226,7 +245,7 @@ export function Dashboard({
             Hier
           </button>
           <button
-            aria-pressed={(!full || params.has('date')) && activeDate === today}
+            aria-pressed={(!full || Boolean(params.get('date'))) && activeDate === today}
             onClick={() => setDate(today)}
           >
             Aujourd’hui
@@ -263,11 +282,7 @@ export function Dashboard({
 
       {!full && live.matches.some((m) => m.status === 'live') && (
         <section className="live-strip" aria-label="Rencontres en direct">
-          <SectionTitle
-            title="En direct"
-            href="/live"
-            action="Tout le direct"
-          />
+          <SectionTitle title="En direct" href="/live" action="Tout le direct" />
           <div className="sport-card-grid">
             {live.matches
               .filter((m) => m.status === 'live')
@@ -300,11 +315,59 @@ export function Dashboard({
           {pending && <p role="status">Chargement des matchs…</p>}
           <noscript>
             <nav className="fallback-links" aria-label="Accès aux rencontres">
-              <Link prefetch={false} href="/matchs">Calendrier</Link>
-              <Link prefetch={false} href="/live">Direct</Link>
-              <Link prefetch={false} href="/competitions">Compétitions</Link>
+              <Link prefetch={false} href="/matchs">
+                Calendrier
+              </Link>
+              <Link prefetch={false} href="/live">
+                Direct
+              </Link>
+              <Link prefetch={false} href="/competitions">
+                Compétitions
+              </Link>
             </nav>
+            <form
+              action="/matchs"
+              method="get"
+              className="fixture-form"
+              aria-label="Sélection du calendrier"
+            >
+              <label>
+                Jour à Paris (facultatif)
+                <input type="date" name="date" defaultValue={params.get('date') ?? ''} />
+              </label>
+              <label>
+                Compétition
+                <select name="competition" defaultValue={competition}>
+                  <option value="all">Toutes les compétitions</option>
+                  {data.competitions.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Rencontres
+                <select name="statut" defaultValue={status === 'favorites' ? 'all' : status}>
+                  <option value="all">Toutes</option>
+                  <option value="finished">Résultats</option>
+                  <option value="scheduled">À venir</option>
+                  <option value="live">En direct</option>
+                  <option value="postponed">Reportées</option>
+                  <option value="cancelled">Annulées</option>
+                  <option value="abandoned">Abandonnées</option>
+                </select>
+              </label>
+              <button className="button" type="submit">
+                Afficher les matchs
+              </button>
+            </form>
           </noscript>
+          {status === 'favorites' && (
+            <p className="data-note">
+              Vos favoris restent dans ce navigateur, sans compte. Le lien ne partage pas vos choix.
+            </p>
+          )}
           <div className="match-filters" role="group" aria-label="Filtrer les matchs">
             {tabs.map((t) => (
               <button
@@ -328,7 +391,8 @@ export function Dashboard({
               aria-expanded={filters}
               onClick={() => setFilters(!filters)}
             >
-              <SlidersHorizontal size={15} />
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              <span className="filter-caption">Filtres</span>
             </button>
           </div>
           {filters && (
@@ -356,11 +420,13 @@ export function Dashboard({
                   onChange={(e) => setCompetition(e.target.value)}
                 >
                   <option value="all">Toutes les compétitions</option>
-                  {data.competitions.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
+                  {data.competitions
+                    .filter((c) => country === 'all' || c.country === country)
+                    .map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
                 </select>
               </label>
               <button
@@ -537,7 +603,12 @@ export function Dashboard({
               {starPlayers.map((p, i) => {
                 const t = data.teams.find((t) => t.id === p.teamId)!;
                 return (
-                  <Link prefetch={false} key={p.id} href={`/joueur/${p.slug}`} className="player-ranking">
+                  <Link
+                    prefetch={false}
+                    key={p.id}
+                    href={`/joueur/${p.slug}`}
+                    className="player-ranking"
+                  >
                     <span className="rank-index">0{i + 1}</span>
                     <span
                       className="player-avatar"

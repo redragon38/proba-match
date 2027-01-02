@@ -199,3 +199,123 @@
     min-height: 40px;
   }
 }
+.fixture-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.fixture-form label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.fixture-form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  min-height: 44px;
+}
+@media (scripting: none) {
+  .fixtures-board
+    :is(.date-controls, .match-filters, .filter-summary, .collapse-competition, .favorite-button) {
+    display: none;
+  }
+}
+.chosen-date {
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.filter-caption {
+  display: none;
+}
+.fixtures-board :is(a, button, select, input):focus-visible,
+.fixtures-board .calendar-picker:focus-within {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+[data-theme='light'] .fixtures-board {
+  --muted: #475963;
+  --green: #07614b;
+}
+[data-theme='light'] .fixtures-board .source-banner.demo {
+  color: #704300;
+}
+@media (max-width: 900px) {
+  .fixtures-board .match-section-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-block: 10px;
+  }
+  .fixtures-board .match-section-heading > div:first-child {
+    display: flex;
+    gap: 4px 10px;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .fixtures-board .match-section-heading h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .fixtures-board .match-section-heading > div > span {
+    margin: 0;
+  }
+  .fixtures-board .source-banner {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .fixtures-board .live-strip {
+    margin-block: 12px;
+  }
+  .fixtures-board .live-strip .section-title {
+    margin: 0 0 6px;
+  }
+  .fixtures-board .live-strip .section-title h2 {
+    margin: 0;
+  }
+  .fixtures-board .date-controls {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .fixtures-board .scoreboard-intro {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .fixtures-board .kickoff-preview {
+    padding-block: 7px;
+  }
+}
+@media (max-width: 719px) {
+  .filter-caption {
+    display: inline;
+  }
+  .fixtures-board .match-filters .filter-toggle {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fixtures-board *,
+  .mobile-bottom * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Use the complete mobile artwork instead of cropping the horizontal wordmark. */
+@media (max-width: 600px) {
+  [data-theme='light'] .brand .brand-light {
+    display: none;
+  }
+  [data-theme='light'] .brand .brand-icon {
+    display: block;
+    border-radius: 12px;
+  }
+}
