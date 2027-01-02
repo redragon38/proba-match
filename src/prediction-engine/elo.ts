@@ -75,34 +75,49 @@ export function eloHistory(
     after.set(`${m.id}:${m.homeId}`, updated.home);
     after.set(`${m.id}:${m.awayId}`, updated.away);
   };
+  // No rating is read between consecutive late insertions. Each would
+  // rebuild the same prefix. Flush before any observable kickoff or append,
+  // including ties (which must retain the original arrival order).
+  let pending = false;
+  const flush = () => {
+    if (!pending) return;
+    pending = false;
+    ratings = new Map();
+    after.clear();
+    lastKickoff = -Infinity;
+    for (const row of [...known.values()].sort(
+      (a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff) || a.id.localeCompare(b.id),
+    )) {
+      apply(row);
+      lastKickoff = Date.parse(row.kickoff);
+    }
+  };
   for (const event of events) {
     const m = event.match;
     if (event.type === 'kickoff') {
+      flush();
       before.set(`${m.id}:${m.homeId}`, ratings.get(m.homeId) ?? initialElo);
       before.set(`${m.id}:${m.awayId}`, ratings.get(m.awayId) ?? initialElo);
       continue;
     }
     const result = regulationResult(m, mode === 'reconstructed');
     const changed = known.has(m.id);
+    // Corrections and withdrawals can invalidate the maximum kickoff.
+    // During a pending run of strictly earlier inserts it stays unchanged.
+    if (changed || !result || Date.parse(m.kickoff) >= lastKickoff) flush();
     if (result) known.set(m.id, result);
     else known.delete(m.id);
     // Chronological re-fold on late observations/corrections. Historical kickoff
     // snapshots above remain what was actually known then, not a revised past.
     if (changed || Date.parse(m.kickoff) < lastKickoff || !result) {
-      ratings = new Map();
-      after.clear();
-      lastKickoff = -Infinity;
-      for (const row of [...known.values()].sort(
-        (a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff) || a.id.localeCompare(b.id),
-      )) {
-        apply(row);
-        lastKickoff = Date.parse(row.kickoff);
-      }
+      pending = true;
+      if (changed || !result) flush();
     } else {
       apply(result);
       lastKickoff = Date.parse(result.kickoff);
     }
   }
+  flush();
   const history = [...matches]
     .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff) || a.id.localeCompare(b.id))
     .flatMap((m) => {

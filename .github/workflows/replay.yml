@@ -1,0 +1,23 @@
+name: Elo reference comparison
+on:
+  push:
+    branches: ['perf/worker-elo-replay']
+permissions:
+  contents: read
+jobs:
+  equivalence:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: |
+          base=fb0197dc08398d1a754fd1941ddf60c0697b8eed
+          git fetch --depth=1 https://github.com/redragon38/proba-match.git "$base"
+          git archive "$base" src/prediction-engine | tar -x -C ..
+          node --import tsx scripts/verify-elo-replay.mjs
