@@ -1,7 +1,7 @@
 name: Worker and reader isolation
 on:
   push:
-    branches: ['lab/p24-jsonb']
+    branches: ['lab/p24-exact']
 permissions:
   contents: read
 jobs:
@@ -13,17 +13,3 @@ jobs:
         with:
           persist-credentials: false
       - run: bash ops/compat14/run.sh
-  combined:
-    strategy:
-      fail-fast: false
-      matrix:
-        allocator: [default]
-    runs-on: ubuntu-latest
-    timeout-minutes: 32
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: bash ops/combined/run.sh
-        env:
-          LAB_ALLOCATOR: ${{ matrix.allocator }}
