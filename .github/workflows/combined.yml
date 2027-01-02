@@ -1,7 +1,7 @@
 name: Worker and reader isolation
 on:
   push:
-    branches: ['lab/p23-profiles']
+    branches: ['lab/p24-jsonb']
 permissions:
   contents: read
 jobs:

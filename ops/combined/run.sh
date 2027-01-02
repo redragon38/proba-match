@@ -47,6 +47,7 @@ for role in "${roles[@]}"; do
   docker run -d --name reader "${common[@]}" --memory=1536m --memory-swap=1536m --cpus=2 -e PORT=3000 -e NODE_OPTIONS=--import=/lab/meter.mjs lab:web
  fi
  sleep 3
+ timeout 180 docker run --rm "${common[@]}" lab:driver node ops/combined/guides.mjs
  timeout 780 docker run --rm "${common[@]}" --memory=768m -e CRON_SECRET lab:driver node ops/combined/cycle.mjs "$role"
  test "$(docker inspect -f '{{.State.Running}} {{.RestartCount}} {{.State.OOMKilled}}' "$role")" = 'true 0 false'
  if [[ $role == old ]];then
@@ -55,3 +56,6 @@ for role in "${roles[@]}"; do
  fi
 done
 test "$(docker inspect -f '{{.State.Running}} {{.RestartCount}} {{.State.OOMKilled}}' reader)" = 'true 0 false'
+for mode in prisma sql sql prisma;do
+ timeout 160 docker run --rm "${common[@]}" --cpus=2 --memory=2g --memory-swap=2g lab:driver node --conditions=react-server --import tsx ops/combined/upsert.mjs "$mode"
+done

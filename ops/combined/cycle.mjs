@@ -57,7 +57,7 @@ try {
   const ingest = 'api-football?date=' + fixture.fixture.date.slice(0, 10);
   let history,
     previous = '';
-  for (let i = 0; i < (baseline ? 1 : 16); i++) {
+  for (let i = 0; i < (baseline ? 1 : 34); i++) {
     const combined = i >= 3;
     console.log('CYCLE', i, Date.now());
     const work = async () => {
