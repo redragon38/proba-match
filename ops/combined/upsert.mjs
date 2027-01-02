@@ -82,7 +82,9 @@ try {
   try {
     await tx((t) => write(t, { bad: '\u0000' }));
   } catch (e) {
-    errorCode = e.code;
+    assert.match(e.name, /^PrismaClient(Unknown|Known)RequestError$/);
+    errorCode = e.code ?? e.name;
+    console.log('REJECTED', mode, errorCode, e.meta?.code ?? 'unclassified');
   }
   assert.ok(errorCode);
   assert.deepEqual(await get(), created);
