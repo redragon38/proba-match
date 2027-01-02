@@ -1,7 +1,7 @@
 name: Worker and reader isolation
 on:
   push:
-    branches: ['lab/p22-worker-memory']
+    branches: ['lab/p23-elo']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        allocator: [default, bounded]
+        allocator: [default]
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:

@@ -3,7 +3,7 @@ set -euo pipefail
 test "${RUNNER_ENVIRONMENT:-}" = github-hosted
 test "${GITHUB_ACTIONS:-}" = true
 old=e6b7cb99be4ad318541daee8211f444a7c028135
-candidate=fb0197dc08398d1a754fd1941ddf60c0697b8eed
+candidate=4087bcb0ce50b11f0c821b25fddca17c9947bf78
 git fetch --depth=1 https://github.com/redragon38/proba-match.git "$old" "$candidate"
 git diff --exit-code "$candidate" HEAD -- prisma package-lock.json
 tmp=$(mktemp -d)
@@ -24,10 +24,9 @@ report(){
 }
 trap report EXIT
 allocator=()
-roles=(old candidate)
+roles=(candidate)
 case "$LAB_ALLOCATOR" in
  default) ;;
- bounded) allocator=(-e MALLOC_ARENA_MAX=2); roles=(candidate) ;;
  *) exit 2 ;;
 esac
 for role in "${roles[@]}"; do

@@ -44,7 +44,7 @@ try {
       homeId = String(1 + j * 18 + h),
       awayId = String(1 + j * 18 + a);
 
-    const id = String(10000 + (33 - Math.floor((i % 306) / 9)) * 225 + j * 9 + (i % 9));
+    const id = String(10000 + i);
     const kickoff = new Date(start - (10 + Math.floor((i % 306) / 9) * 4) * 86400000).toISOString();
     d.matches.push({
       ...live,
