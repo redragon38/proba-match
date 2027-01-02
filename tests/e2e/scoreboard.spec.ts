@@ -88,6 +88,21 @@ test('logo décodé, focus et favoris locaux', async ({ page }) => {
           }),
         )
         .toBe(true);
+      // A width descriptor must agree with the decoded resource, even on a 3x display.
+      const metrics = await logo.evaluate(async (el) => {
+        const img = el as HTMLImageElement;
+        const decoded = new Image();
+        decoded.src = img.currentSrc;
+        await decoded.decode();
+        return {
+          width: img.width,
+          decoded: decoded.naturalWidth,
+          requested: Number(new URL(img.currentSrc).searchParams.get('w')),
+          density: window.devicePixelRatio,
+        };
+      });
+      if (metrics.requested) expect(metrics.decoded).toBe(metrics.requested);
+      expect(metrics.decoded).toBeGreaterThanOrEqual(metrics.width * metrics.density);
     }
   }
   const tab = page.locator('.match-filters button').filter({ hasText: 'Favoris' });

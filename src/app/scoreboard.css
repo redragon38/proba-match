@@ -319,3 +319,12 @@
     border-radius: 12px;
   }
 }
+/* Keep the original 558px and 676px wordmarks at native detail on 3x screens. */
+@media (min-resolution: 2.5dppx) and (min-width: 601px) {
+  .brand .brand-light {
+    max-width: 186px;
+  }
+  .brand .brand-dark {
+    max-width: 225px;
+  }
+}

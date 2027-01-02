@@ -127,7 +127,7 @@ export function Shell({
             alt="Proba Match"
             width={676}
             height={128}
-            sizes="(max-width: 600px) 1px, 236px"
+            unoptimized
             loading="eager"
           />
           <Image
@@ -136,12 +136,12 @@ export function Shell({
             alt="Proba Match"
             width={558}
             height={134}
-            sizes="(max-width: 600px) 1px, 236px"
+            unoptimized
             loading="lazy"
           />
           <Image
             className="brand-icon"
-            src="/brand/proba-match-icon-192.png"
+            src="/brand/proba-match-icon-512.png"
             alt="Proba Match"
             width={48}
             height={48}
