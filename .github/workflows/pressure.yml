@@ -1,0 +1,15 @@
+name: Bounded memory lab
+on:
+  push:
+    branches: ['lab/p2-web-memory']
+permissions:
+  contents: read
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ops/pressure/run.sh
