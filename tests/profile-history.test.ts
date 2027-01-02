@@ -17,6 +17,10 @@ it('keeps complete display history, venue metrics, cards, H2H and unmodified det
       const row = { ...m, lineups: [] };
       delete row.resultRevisions;
       delete row.performances;
+      delete row.fixtureEvidence;
+      delete row.detailPresence;
+      delete row.detailSource;
+      delete row.detailObservedAt;
       return row;
     };
     expect(view.matches).toEqual(full.matches.map(visible));
@@ -41,4 +45,45 @@ it('keeps complete display history, venue metrics, cards, H2H and unmodified det
     }
   }
   expect(data).toEqual(original);
+});
+
+it('retains every historical row and its statistics while leaving source evidence intact', () => {
+  const data = createDemoDataset(new Date('2026-12-15T11:00Z'));
+  const match = data.matches[0];
+  const stamp = match.kickoff;
+  const proof = { venue: { source: 'espn' as const, observedAt: stamp } };
+  const example = {
+    ...match,
+    fixtureEvidence: proof,
+    detailSource: { statistics: 'espn' as const },
+    detailPresence: { statistics: true },
+    detailObservedAt: { statistics: stamp },
+  };
+  data.matches = Array.from({ length: 7650 }, (_, i) => ({
+    ...example,
+    id: String(i),
+    lineups: [],
+    performances: undefined,
+    resultRevisions: undefined,
+  }));
+  for (const ids of [[match.homeId], [match.homeId, match.awayId]]) {
+    const after = profileHistory(data, ids).matches;
+    expect(after.map((m) => m.id)).toEqual(data.matches.map((m) => m.id));
+    expect(
+      after.every(
+        (m) =>
+          m.statistics === example.statistics && m.events === example.events && m.kickoff === stamp,
+      ),
+    ).toBe(true);
+    expect(
+      after.every(
+        (m) => !m.fixtureEvidence && !m.detailPresence && !m.detailSource && !m.detailObservedAt,
+      ),
+    ).toBe(true);
+    expect(
+      data.matches.every(
+        (m) => m.fixtureEvidence === proof && m.detailObservedAt?.statistics === stamp,
+      ),
+    ).toBe(true);
+  }
 });

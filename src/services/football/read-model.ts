@@ -253,6 +253,12 @@ export function profileHistory(data: Dataset, ids: string[]): Dataset {
     const row = { ...match, lineups: [] };
     delete row.performances;
     delete row.resultRevisions;
+    // Ingestion evidence stays on the server and on the separate full
+    // MatchDetail fixture. Historical cards use the underlying values.
+    delete row.fixtureEvidence;
+    delete row.detailPresence;
+    delete row.detailSource;
+    delete row.detailObservedAt;
     return row;
   });
   // Keep all lookup tables for the live match (including event/lineup team IDs).
