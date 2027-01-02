@@ -41,6 +41,11 @@ for role in "${roles[@]}"; do
  common=(--network container:"$pg" -e DATABASE_URL -e LAB_START)
  docker run --rm "${common[@]}" lab:driver npm run db:migrate
  docker run --rm "${common[@]}" --memory=1536m lab:driver node --conditions=react-server --import tsx ops/combined/seed.mjs
+ for profile in distributed concentrated; do
+  for mode in init js read write text text write; do
+   timeout 110 docker run --rm "${common[@]}" --memory=2g --memory-swap=2g --cpus=2 lab:driver node ops/combined/native.mjs "$profile" "$mode"
+  done
+ done
  common+=(-v "$PWD/ops/combined:/lab:ro")
  docker run -d --name "$role" "${common[@]}" "${allocator[@]}" --memory=2g --memory-swap=2g --cpus=2 -e PORT=4176 -e CRON_SECRET -e FOOTBALL_API_KEY -e 'NODE_OPTIONS=--import=/lab/mock.mjs --import=/lab/meter.mjs' lab:"$role"
  if [[ $role == candidate ]];then

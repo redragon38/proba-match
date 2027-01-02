@@ -1,7 +1,7 @@
 name: Worker and reader isolation
 on:
   push:
-    branches: ['lab/p23-elo']
+    branches: ['lab/p23-native']
 permissions:
   contents: read
 jobs:
